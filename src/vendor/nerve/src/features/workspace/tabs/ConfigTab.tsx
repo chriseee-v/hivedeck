@@ -16,7 +16,7 @@ import { useAgents, useAgentsKnown } from '@/vendor/nerve/src/features/sessions/
 import { forgetGatewayRouteAnswer, useGatewayLacks, useGatewayRouteUnsupported, workspaceFilesRouteKey } from '@/vendor/nerve/src/lib/gatewayMethods';
 import { ConfigEditor } from '../config/ConfigEditor';
 import { ConfigIndex } from '../config/ConfigIndex';
-import { FilePage } from '../config/FilePage';
+import { FilePage } from '../config/FilePage.tsx';
 import { preloadMarkdown } from '../config/loadMarkdown';
 import { newFileText } from '../config/newFile';
 import { SkillsPage } from '../config/SkillsPage';
@@ -27,7 +27,7 @@ import { useWorkspaceFiles } from '../hooks/useWorkspaceFiles';
 import { loadReason } from '../panel/loadReason';
 import { usePanel, usePanelLoad, usePanelPage } from '../panel/panelContext';
 import { PANEL_WORDS } from '../panel/panelLoad';
-import { PanelPages } from '../panel/PanelPages';
+import { PanelPages } from '../panel/PanelPages.tsx';
 import { CONFIG_FILES, configFile, configPageId, readConfigPage, type ConfigFile } from './configFiles';
 
 const NO_FILE_CHANGES: FileTreeChangeEvent[] = [];

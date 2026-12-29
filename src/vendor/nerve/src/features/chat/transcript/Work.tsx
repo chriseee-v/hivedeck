@@ -13,7 +13,7 @@ import { holdsQuery } from '../useMessageSearch';
 import { runStateLabel } from '../utils';
 import { RunSilence, RunTime } from '../components/RunClock';
 import { agentNameFrom, useTranscriptEnv } from './env';
-import { Earlier, PlanSteps } from './PlanSteps';
+import { Earlier, PlanSteps } from './PlanSteps.tsx';
 import type { StepDecision, TranscriptRun, TranscriptWaits } from './run';
 import { StepRow, Words, type StepSearch } from './StepRow';
 import { decisionsFor, diamondsOf, didNotFinish, isRunning, sentenceOf, stepsOf, withLiveCalls, withOpenEnds, type WorkStep } from './steps';

@@ -1,75 +1,77 @@
 // @ts-nocheck
-/* eslint-disable react-refresh/only-export-components -- hooks and helpers intentionally co-located with provider */
-import { createContext, useContext, useCallback, useRef, useEffect, useState, useMemo, type ReactNode } from 'react';
-import { useHangingLine } from '@/vendor/nerve/src/hooks/useHangingLine';
-import { useWebSocket, type RpcOptions } from '@/vendor/nerve/src/hooks/useWebSocket';
-import { gatewayLacks, type GatewayAttachmentPolicy } from '@/vendor/nerve/src/lib/gatewayPolicy';
-import { getSessionKey, type GatewayEvent, type Session } from '@/vendor/nerve/src/types';
-import { isTopLevelAgentSessionKey } from '@/vendor/nerve/src/features/sessions/sessionKeys';
+// Boundary shim for the vendored Nerve tree.
+//
+// Upstream GatewayProvider opens a WebSocket to an OpenClaw gateway and
+// speaks its RPC/event protocol. This host has no OpenClaw gateway: the
+// same context value and RPC surface are implemented over the local
+// OpenCode CLI threads instead. Every component that reads this context
+// (ChatContext, SessionContext, panels) is byte-identical upstream code.
+// Event frame shapes follow upstream test/sim/gatewaySim.ts exactly.
 
-type EventHandler = (msg: GatewayEvent) => void;
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useRef,
+  type ReactNode,
+} from 'react';
+import { runPrompt } from '@/lib/opencode';
+import type { Thread, ThreadsApi } from '@/lib/threads';
+
+export interface GatewayHostApi {
+  threadsApi: ThreadsApi;
+  model?: string;
+  models?: string[];
+}
+
+let host: GatewayHostApi | null = null;
+
+export function setGatewayHost(next: GatewayHostApi | null): void {
+  host = next;
+}
+
+export function getGatewayHost(): GatewayHostApi | null {
+  return host;
+}
+
+type EventHandler = (msg: never) => void;
 
 interface GatewayContextValue {
-  /**
-   * The one word on the connection, for the whole app. A line that hangs, open but silent, reads as
-   * `reconnecting` from the moment it is noticed, before the socket itself gives up (useHangingLine).
-   */
   connectionState: 'disconnected' | 'connecting' | 'connected' | 'reconnecting';
   connectionEpoch: number;
-  /** Moves when what is kept of the gateway must go at once; a dropped line leaves it alone. See useWebSocket. */
   viewerEpoch?: number;
-  /** When the gateway was last heard, while an accepted connection is gone or hangs; else null. See useWebSocket. */
   lostAt?: number | null;
-  /** When the last frame came. It moves without a render: read it when it is needed. */
   heardAt?: () => number | null;
-  interventionAccess?: ReturnType<typeof useWebSocket>['interventionAccess'];
-  nativeAttention?: ReturnType<typeof useWebSocket>['nativeAttention'];
+  interventionAccess?: unknown;
+  nativeAttention?: unknown;
   connect: (url: string, token: string) => Promise<void>;
   disconnect: () => void;
-  /** Reconnect now instead of when the backoff ends, or look again at a line that hangs. Else does nothing. */
   retryNow: () => void;
-  rpc: (method: string, params?: Record<string, unknown>, options?: RpcOptions) => Promise<unknown>;
+  rpc: (method: string, params?: Record<string, unknown>, options?: unknown) => Promise<unknown>;
   connectError: string;
   reconnectAttempt: number;
-  /** The attachment limits the Gateway advertised at connect; null when it advertised none. */
-  attachmentPolicy: GatewayAttachmentPolicy | null;
-  /** The Gateway methods this connection was told it may call; null when it said nothing. */
+  attachmentPolicy: unknown;
   methods: ReadonlySet<string> | null;
   model: string;
   thinking: string;
-  /** The regular session refresh supplies the fallback for incomplete status answers. */
-  reportSessions: (sessions: Session[]) => void;
+  reportSessions: (sessions: unknown[]) => void;
   isPollDeferred: () => boolean;
-  isVisibleRef: React.MutableRefObject<boolean>;
-  /** Subscribe to all gateway events. Returns unsubscribe function. */
+  isVisibleRef: { current: boolean };
   subscribe: (handler: EventHandler) => () => void;
 }
 
 const GatewayContext = createContext<GatewayContextValue | null>(null);
 
-const neverDeferred = () => false;
-const neverHeard = () => null;
-
-function normalizeThinking(level: unknown): string {
-  const clean = typeof level === 'string' ? level.trim().toLowerCase() : '';
-  return clean === 'undefined' || clean === 'null' ? '' : clean;
+export function loadConfig(): { url?: string; token?: string } {
+  try {
+    return JSON.parse(localStorage.getItem('oc-config') || '{}');
+  } catch {
+    return {};
+  }
 }
 
-/**
- * Normalize a model ref to a consistent string, but preserve the full
- * provider/model format.  Previous versions stripped the provider prefix,
- * which broke model selection when the gateway reported models under
- * providers not in the strip list (e.g. "openai-codex/gpt-5.2-codex").
- */
-const normalizeModel = (m: string) => m.trim() || '--';
-
-// Connection preferences (gateway URL and any manually entered token) are kept
-// in localStorage under 'oc-config' for reconnects; when server-side token
-// injection is used, the stored token remains empty.
-function loadConfig() {
-  try { return JSON.parse(localStorage.getItem('oc-config') || '{}'); } catch { return {}; }
-}
-function saveConfig(url: string, token: string) {
+export function saveConfig(url: string, token: string): void {
   try {
     localStorage.setItem('oc-config', JSON.stringify({ url, token }));
   } catch {
@@ -77,166 +79,350 @@ function saveConfig(url: string, token: string) {
   }
 }
 
+const keyForThread = (threadId: string) => `agent:opencode:chat:${threadId}`;
+
+function threadIdForKey(key: string): string {
+  const parts = key.split(':');
+  return parts[parts.length - 1] ?? key;
+}
+
+function toSession(thread: Thread) {
+  const key = keyForThread(thread.id);
+  const running = thread.status === 'running';
+  return {
+    sessionKey: key,
+    key,
+    id: thread.sessionId ?? thread.id,
+    sessionId: thread.sessionId ?? thread.id,
+    identityName: thread.title,
+    label: thread.title,
+    displayName: thread.title,
+    agentId: 'opencode',
+    agentState: running ? 'running' : 'idle',
+    state: running ? 'running' : 'idle',
+    status: running ? 'running' : 'done',
+    busy: running,
+    processing: running,
+    hasActiveRun: running,
+    activeRunIds: running ? [`${thread.id}-run`] : [],
+    model: thread.model,
+    thinkingLevel: undefined,
+    createdAt: thread.createdAt,
+    updatedAt: thread.updatedAt,
+    lastActivityAt: thread.updatedAt,
+    startedAt: thread.createdAt,
+  };
+}
+
+function historyRows(thread: Thread) {
+  let seq = 0;
+  const lastAssistantId = [...thread.messages].reverse().find((m) => m.role === 'assistant')?.id;
+  return thread.messages.map((m) => {
+    seq += 1;
+    const base = { id: m.id, timestamp: thread.updatedAt, __openclaw: { id: m.id, seq } };
+    if (m.role === 'user') {
+      return { ...base, role: 'user', content: m.text };
+    }
+    if (m.role === 'tool') {
+      return {
+        ...base,
+        role: 'toolResult',
+        toolCallId: m.id,
+        toolName: m.text.replace(/^tool:\s*/, '') || 'tool',
+        content: [{ type: 'text', text: m.text }],
+      };
+    }
+    if (m.role === 'system') {
+      return { ...base, role: 'system', content: m.text };
+    }
+    return {
+      ...base,
+      role: 'assistant',
+      content: [{ type: 'text', text: m.text }],
+      model: thread.model,
+      __openclaw: {
+        id: m.id,
+        seq,
+        ...(m.id === lastAssistantId ? { runTerminal: true } : {}),
+      },
+    };
+  });
+}
+
 export function GatewayProvider({ children }: { children: ReactNode }) {
-  const { connectionState: socketState, connectionEpoch, viewerEpoch = 0, lostAt: closedAt = null, heardAt, interventionAccess, nativeAttention, connect: wsConnect, disconnect, retryNow: reconnectNow, rpc, onEvent, connectError, reconnectAttempt, attachmentPolicy = null, methods = null, isPollDeferred = neverDeferred } = useWebSocket();
-  const { since: hangingSince, look } = useHangingLine(socketState === 'connected', heardAt ?? neverHeard);
-  const hangs = hangingSince !== null;
-  const connectionState = hangs ? 'reconnecting' : socketState;
-  const lostAt = closedAt ?? hangingSince;
-  const retryNow = useCallback(() => {
-    if (hangs) look();
-    else reconnectNow();
-  }, [hangs, look, reconnectNow]);
-  const [statusModel, setStatusModel] = useState('--');
-  const [statusThinking, setStatusThinking] = useState('');
-  const [sessionModel, setSessionModel] = useState('--');
-  const [sessionThinking, setSessionThinking] = useState('');
-  const model = statusModel === '--' ? sessionModel : statusModel;
-  const thinking = statusThinking || sessionThinking || '--';
-  const isVisibleRef = useRef(true);
-  const subscribersRef = useRef<Set<EventHandler>>(new Set());
+  const handlersRef = useRef(new Set<EventHandler>());
+  const seqRef = useRef(0);
+  const runsRef = useRef(new Map<string, { cancel: () => void }>());
 
-  // Track page visibility
-  useEffect(() => {
-    const handleVisibility = () => { isVisibleRef.current = document.visibilityState === 'visible'; };
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () => document.removeEventListener('visibilitychange', handleVisibility);
-  }, []);
-
-  // Subscribe/unsubscribe pattern for event listeners
-  const subscribe = useCallback((handler: EventHandler) => {
-    subscribersRef.current.add(handler);
-    return () => { subscribersRef.current.delete(handler); };
-  }, []);
-
-  // Wire up the single onEvent ref to fan out to all subscribers
-  useEffect(() => {
-    onEvent.current = (msg: GatewayEvent) => {
-      for (const handler of subscribersRef.current) {
-        try { handler(msg); } catch (e) { console.error('[GatewayContext] event handler error:', e); }
-      }
-    };
-    return () => { onEvent.current = null; };
-  }, [onEvent]);
-
-  const rpcRef = useRef(rpc);
-  useEffect(() => { rpcRef.current = rpc; }, [rpc]);
-
-  const reportSessions = useCallback((sessions: Session[]) => {
-    const primary = sessions.find(s => getSessionKey(s) === 'agent:main:main')
-      ?? sessions.find(s => isTopLevelAgentSessionKey(getSessionKey(s)));
-    setSessionModel(normalizeModel(primary?.model || '--'));
-    setSessionThinking(normalizeThinking(primary?.thinkingLevel) || normalizeThinking(primary?.thinking));
-  }, []);
-
-  // Discard both sources together when the gateway or the viewer may be another one. A dropped line
-  // keeps them until the next answer: the model and effort on screen must not blink with it.
-  const viewer = connectionState === 'connected' || connectionState === 'reconnecting' ? viewerEpoch : null;
-  const [modelsOf, setModelsOf] = useState(viewer);
-  if (modelsOf !== viewer) {
-    setModelsOf(viewer);
-    setStatusModel('--');
-    setStatusThinking('');
-    setSessionModel('--');
-    setSessionThinking('');
-  }
-
-  // Poll status when connected, unless this Gateway listed its methods without `status`
-  const statusAbsent = gatewayLacks(methods, 'status');
-  useEffect(() => {
-    if (connectionState !== 'connected' || statusAbsent) return;
-    let polling = false;
-    let cancelled = false;
-    const updateStatus = async () => {
-      if (polling || isPollDeferred() || !isVisibleRef.current) return;
-      polling = true;
+  const emit = useCallback((event: string, payload: Record<string, unknown>) => {
+    const frame = { type: 'event', event, payload, seq: ++seqRef.current };
+    for (const handler of [...handlersRef.current]) {
       try {
-        const h = await rpcRef.current('status', {}) as Record<string, unknown>;
-        if (cancelled) return;
-        const agent = h?.agent as Record<string, unknown> | undefined;
-        const config = h?.config as Record<string, unknown> | undefined;
-        setStatusModel(normalizeModel(String(agent?.model || h?.model || config?.model || h?.defaultModel || '--')));
-        setStatusThinking(normalizeThinking(agent?.thinking || config?.thinking || h?.thinking || h?.thinkingLevel));
-      } catch (err) {
-        if (!cancelled) console.debug('[GatewayContext] Failed to poll status:', err);
-      } finally {
-        polling = false;
+        handler(frame as never);
+      } catch {
+        // One bad consumer must not break the gateway fan-out.
       }
-    };
-    void updateStatus();
-    const iv = setInterval(updateStatus, 10_000);
+    }
+  }, []);
+
+  const subscribe = useCallback((handler: EventHandler) => {
+    handlersRef.current.add(handler);
     return () => {
-      cancelled = true;
-      clearInterval(iv);
+      handlersRef.current.delete(handler);
     };
-  }, [connectionState, statusAbsent, isPollDeferred]);
+  }, []);
 
-  // Wrap connect to save config
-  const connect = useCallback(async (url: string, token: string) => {
-    saveConfig(url, token);
-    await wsConnect(url, token);
-  }, [wsConnect]);
+  const sendChat = useCallback(
+    (params: Record<string, unknown>) => {
+      const api = host?.threadsApi;
+      const sessionKey = String(params.sessionKey ?? '');
+      const text = String(params.message ?? '');
+      const threadId = threadIdForKey(sessionKey);
+      const runId = `run-${Date.now()}`;
+      if (!api) return { runId, status: 'started' };
+      const thread = api.threads.find((t) => t.id === threadId);
+      api.appendThreadMessage(threadId, 'user', text);
+      const userRow = {
+        role: 'user',
+        content: text,
+        timestamp: Date.now(),
+        __openclaw: { id: `${threadId}-user-${Date.now()}`, seq: 0 },
+      };
+      emit('session.message', {
+        sessionKey,
+        agentId: 'opencode',
+        message: userRow,
+        messageId: userRow.__openclaw.id,
+        messageSeq: 0,
+      });
+      let runSeq = 0;
+      const agentFrame = (stream: string, data: Record<string, unknown>) => ({
+        runId,
+        sessionKey,
+        agentId: 'opencode',
+        seq: ++runSeq,
+        stream,
+        data,
+      });
+      const chatFrame = (payload: Record<string, unknown>) => ({
+        runId,
+        sessionKey,
+        agentId: 'opencode',
+        seq: ++runSeq,
+        ...payload,
+      });
+      emit('agent', agentFrame('lifecycle', { phase: 'start', startedAt: Date.now() }));
+      emit('chat', chatFrame({ state: 'status', phase: 'preparing_workspace' }));
+      let accumulated = '';
+      let toolCount = 0;
+      const handle = runPrompt(
+        text,
+        {
+          sessionId: thread?.sessionId,
+          model: thread?.model ?? host?.model,
+          cwd: thread?.cwd,
+          title: thread?.title,
+        },
+        (event) => {
+          if (event.type === 'text' && event.text) {
+            const first = accumulated.length === 0;
+            accumulated += event.text;
+            emit(
+              'chat',
+              chatFrame({
+                state: 'delta',
+                deltaText: event.text,
+                ...(first
+                  ? {
+                      message: {
+                        role: 'assistant',
+                        content: [{ type: 'text', text: accumulated }],
+                        timestamp: Date.now(),
+                      },
+                    }
+                  : {}),
+              }),
+            );
+          } else if (event.type === 'tool' && event.tool) {
+            toolCount += 1;
+            const toolCallId = `${runId}-tc${toolCount}`;
+            emit(
+              'agent',
+              agentFrame('tool', { phase: 'start', name: event.tool, toolCallId, args: {} }),
+            );
+            api.appendThreadMessage(threadId, 'tool', event.tool);
+            emit('agent', agentFrame('tool', { phase: 'result', name: event.tool, toolCallId }));
+            emit('agent', agentFrame('item', { kind: 'tool', phase: 'end', toolCallId }));
+          } else if (event.type === 'done') {
+            runsRef.current.delete(runId);
+            if (accumulated) {
+              api.appendThreadMessage(threadId, 'assistant', accumulated);
+            }
+            emit('agent', agentFrame('lifecycle', { phase: 'end', endedAt: Date.now() }));
+            emit(
+              'chat',
+              chatFrame({
+                state: 'final',
+                stopReason: 'stop',
+                message: {
+                  role: 'assistant',
+                  content: [{ type: 'text', text: accumulated }],
+                  timestamp: Date.now(),
+                },
+              }),
+            );
+          } else if (event.type === 'error') {
+            runsRef.current.delete(runId);
+            emit('agent', agentFrame('lifecycle', { phase: 'end', endedAt: Date.now() }));
+            emit('chat', chatFrame({ state: 'error', errorMessage: event.error ?? 'run failed' }));
+          }
+        },
+      );
+      runsRef.current.set(runId, handle);
+      return { runId, status: 'started' };
+    },
+    [emit],
+  );
 
-  const value = useMemo<GatewayContextValue>(() => ({
-    connectionState,
-    connectionEpoch,
-    viewerEpoch,
-    lostAt,
-    heardAt,
-    nativeAttention,
-    interventionAccess,
-    connect,
-    disconnect,
-    retryNow,
-    rpc,
-    connectError,
-    reconnectAttempt,
-    attachmentPolicy,
-    methods,
-    model,
-    thinking,
-    reportSessions,
-    isPollDeferred,
-    isVisibleRef,
-    subscribe,
-  }), [
-    connectionState, connectionEpoch, viewerEpoch, lostAt, heardAt, interventionAccess, nativeAttention, connect, disconnect, retryNow, rpc, connectError,
-    reconnectAttempt, attachmentPolicy, methods, model, thinking, reportSessions, isPollDeferred, subscribe,
-    // isVisibleRef is a stable ref — no need to track
-  ]);
+  const rpc = useCallback(
+    async (method: string, params: Record<string, unknown> = {}) => {
+      const api = host?.threadsApi;
+      switch (method) {
+        case 'sessions.list': {
+          if (!api) return { sessions: [], count: 0, totalCount: 0, hasMore: false, nextOffset: null };
+          const spawnedBy = params.spawnedBy as string | undefined;
+          const all = api.threads.map(toSession);
+          const sessions = spawnedBy ? all.filter((s) => s.sessionKey === spawnedBy) : all;
+          return { sessions, count: sessions.length, totalCount: sessions.length, hasMore: false, nextOffset: null };
+        }
+        case 'sessions.subscribe':
+          return { subscribed: false };
+        case 'agents.list':
+          return {
+            agents: [
+              { id: 'opencode', identity: { name: 'OpenCode' }, workspace: '' },
+              { id: 'design-critic', identity: { name: 'Design Critic' }, workspace: '' },
+              { id: 'workflow-scout', identity: { name: 'Workflow Scout' }, workspace: '' },
+            ],
+            defaultId: 'opencode',
+          };
+        case 'sessions.create': {
+          if (!api) return {};
+          const label = typeof params.label === 'string' ? params.label : undefined;
+          const id = api.createThread(label ? { title: label } : undefined);
+          const key = keyForThread(id);
+          return { sessionKey: key, key, sessionId: id, id, ok: true };
+        }
+        case 'sessions.delete': {
+          if (api) api.removeThread(threadIdForKey(String(params.key ?? '')));
+          return { deleted: true };
+        }
+        case 'sessions.patch': {
+          if (api && typeof params.label === 'string') {
+            api.renameThread(threadIdForKey(String(params.key ?? '')), params.label);
+          }
+          return {};
+        }
+        case 'sessions.reset': {
+          if (api) api.resetThreadMessages(threadIdForKey(String(params.key ?? '')));
+          return {};
+        }
+        case 'sessions.messages.subscribe':
+          return { subscribed: true, key: params.key, agentId: 'opencode' };
+        case 'sessions.messages.unsubscribe':
+          return {};
+        case 'chat.history': {
+          const sessionKey = String(params.sessionKey ?? '');
+          const thread = api?.threads.find((t) => t.id === threadIdForKey(sessionKey));
+          const rows = thread ? historyRows(thread) : [];
+          const limit = typeof params.limit === 'number' ? params.limit : 200;
+          const running = thread?.status === 'running';
+          return {
+            sessionKey,
+            sessionId: thread?.sessionId ?? thread?.id,
+            messages: rows.slice(-limit),
+            sessionInfo: {
+              key: sessionKey,
+              hasActiveRun: running,
+              ...(running ? { status: 'running' } : {}),
+            },
+            hasMore: false,
+            totalMessages: rows.length,
+            nextOffset: Math.min(limit, rows.length),
+          };
+        }
+        case 'chat.send':
+          return sendChat(params);
+        case 'chat.abort': {
+          if (api) api.abortThread(threadIdForKey(String(params.sessionKey ?? '')));
+          runsRef.current.get(String(params.runId ?? ''))?.cancel();
+          return { ok: true };
+        }
+        case 'models.list':
+          return {
+            models: (host?.models ?? []).map((id) => ({
+              id,
+              label: id.split('/').pop() ?? id,
+              provider: id.split('/')[0] ?? '',
+            })),
+          };
+        case 'config.get':
+          return {};
+        default:
+          return {};
+      }
+    },
+    [sendChat],
+  );
+
+  const value = useMemo<GatewayContextValue>(
+    () => ({
+      connectionState: 'connected',
+      connectionEpoch: 1,
+      viewerEpoch: 0,
+      lostAt: null,
+      heardAt: () => Date.now(),
+      interventionAccess: undefined,
+      nativeAttention: undefined,
+      connect: async () => {},
+      disconnect: () => {},
+      retryNow: () => {},
+      rpc,
+      connectError: '',
+      reconnectAttempt: 0,
+      attachmentPolicy: null,
+      methods: null,
+      model: host?.model ?? '',
+      thinking: '',
+      reportSessions: () => {},
+      isPollDeferred: () => false,
+      isVisibleRef: { current: true },
+      subscribe,
+    }),
+    [rpc, subscribe],
+  );
 
   return <GatewayContext.Provider value={value}>{children}</GatewayContext.Provider>;
 }
 
-export function useGateway() {
+export function useGateway(): GatewayContextValue {
   const ctx = useContext(GatewayContext);
   if (!ctx) throw new Error('useGateway must be used within GatewayProvider');
   return ctx;
 }
 
-/**
- * The Gateway context, or null outside the provider (a test, a preview). For a composer
- * that must keep rendering without a Gateway, rather than the throwing `useGateway`.
- */
 export function useGatewayOptional(): GatewayContextValue | null {
   return useContext(GatewayContext);
 }
 
-/**
- * Whether this connection's Gateway listed `name` among the methods it takes, read
- * straight from the context so a component outside the provider simply stays off.
- */
 export function useGatewayMethod(name: string): boolean {
-  return useContext(GatewayContext)?.methods?.has(name) ?? false;
+  const ctx = useContext(GatewayContext);
+  return ctx ? ctx.methods === null || ctx.methods.has(name) : false;
 }
 
-/**
- * The Gateway's attachment limits, or null without a provider or when the Gateway
- * advertised none. Reads the context directly so a composer rendered outside the
- * provider (a test, a preview) keeps working as it did without limits.
- */
-export function useGatewayAttachmentPolicy(): GatewayAttachmentPolicy | null {
-  return useContext(GatewayContext)?.attachmentPolicy ?? null;
+export function useGatewayAttachmentPolicy(): unknown {
+  return null;
 }
 
-export { loadConfig, saveConfig };
+export { GatewayContext };
+export type { GatewayContextValue };

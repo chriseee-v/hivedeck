@@ -3,14 +3,14 @@ import '@testing-library/jest-dom';
 import { beforeEach, vi } from 'vitest';
 
 // What has just come up takes no press for a moment. A test presses at once, so only the tests of that rule have it.
-vi.mock('@/lib/freshPress', async (original) => {
+vi.mock('@/vendor/nerve/src/lib/freshPress', async (original) => {
   const all = await original<typeof import('@/vendor/nerve/src/lib/freshPress')>();
   all.FRESH.ms = 0;
   return all;
 });
 
 // Nothing is laid out here, so everything there is counts as on screen. What waits for the eyes has its own tests.
-vi.mock('@/lib/onScreen', () => ({
+vi.mock('@/vendor/nerve/src/lib/onScreen', () => ({
   isOnScreen: () => true,
   showsWholeLine: () => true,
   onceOnScreen: (_: Element, seen: () => void) => {

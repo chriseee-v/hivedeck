@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /**
  * Shared Web Push wire constants and message shapes.
  *

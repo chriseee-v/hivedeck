@@ -177,7 +177,36 @@ export function useThreads() {
     [patch],
   );
 
-  return { threads, createThread, sendToThread, abortThread, removeThread, markRead, markUnread };
+  const renameThread = useCallback(
+    (threadId: string, title: string) => {
+      if (!title.trim()) return;
+      patch(threadId, (t) => ({ ...t, title: title.trim() }));
+    },
+    [patch],
+  );
+
+  const resetThreadMessages = useCallback(
+    (threadId: string) => {
+      patch(threadId, (t) => {
+        const { sessionId: _sessionId, ...rest } = t;
+        return { ...rest, messages: [], status: "idle" as const };
+      });
+    },
+    [patch],
+  );
+
+  return {
+    threads,
+    createThread,
+    sendToThread,
+    abortThread,
+    removeThread,
+    markRead,
+    markUnread,
+    appendThreadMessage: appendMessage,
+    renameThread,
+    resetThreadMessages,
+  };
 }
 
 export type ThreadsApi = ReturnType<typeof useThreads>;

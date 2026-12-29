@@ -19,7 +19,7 @@ import {
   type PushAction,
   type PushKind,
   type PushMessage,
-} from '../../server/lib/push/wire';
+} from './wire';
 
 export {
   CALL_ACTION_ANSWER,

@@ -16,7 +16,7 @@ import { DividerLine } from './DividerLine';
 import { useTranscriptEnv } from './env';
 import { handedBy, type Handed } from './handed';
 import { LineRow } from './LineRow';
-import { PausedPlan } from './PlanSteps';
+import { PausedPlan } from './PlanSteps.tsx';
 import { restOnceDrawn } from './rest';
 import { reportsFailure, rowKey } from './rows';
 import type { TranscriptRun, TranscriptWaits } from './run';

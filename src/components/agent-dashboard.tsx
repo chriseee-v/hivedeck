@@ -72,7 +72,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import CorbelLanding from "@/features/landing/corbel-landing";
 import { T3ThreadPane } from "@/features/chat/t3-thread-pane";
-import { NerveAutomations } from "@/features/automations/nerve-automations";
+import { NerveFullApp } from "@/features/automations/nerve-app";
 import { OpenDesignTab } from "@/features/design/open-design-tab";
 import { ElectronBrowser } from "@/features/browser/electron-browser";
 import { useThreads } from "@/lib/threads";
@@ -1078,13 +1078,7 @@ export function AgentDashboard() {
 
       {view === "automations" && (
         <main className="flex min-w-0 flex-1 flex-col">
-          <NerveAutomations
-            onRunPrompt={(prompt, title) => {
-              const id = threadsApi.createThread({ title, prompt });
-              openThread(id);
-            }}
-            fleetThreads={threadsApi.threads}
-          />
+          <NerveFullApp threadsApi={threadsApi} />
         </main>
       )}
 
@@ -1102,13 +1096,7 @@ export function AgentDashboard() {
 
       {view === "activity" && (
         <main className="flex min-w-0 flex-1 flex-col">
-          <NerveAutomations
-            onRunPrompt={(prompt, title) => {
-              const id = threadsApi.createThread({ title, prompt });
-              openThread(id);
-            }}
-            fleetThreads={threadsApi.threads}
-          />
+          <NerveFullApp threadsApi={threadsApi} />
         </main>
       )}
 
