@@ -855,7 +855,7 @@ function Gauge({ score, scoreD }: { score: number; scoreD: number }) {
   });
   return (
     <div className="relative mx-auto mt-0.5 w-full max-w-[290px]">
-      <svg viewBox="0 0 240 136" className="block h-auto w-full overflow-visible" role="img" aria-label={`Sales score ${score} of 100`}>
+      <svg viewBox="0 0 240 136" className="block h-auto w-full overflow-visible" role="img" aria-label={`Health score ${score} of 100`}>
         <defs>
           <linearGradient id={`${id}g`} x1="0" x2="1" y1="0" y2="0">
             <stop offset="0" style={{ stopColor: "var(--cb-c2)" }} />
@@ -923,8 +923,8 @@ function RevenueChart({ scope }: { scope: Scope }) {
   return (
     <>
       <header className="mb-3.5 flex min-h-8 flex-wrap items-center gap-x-2.5 gap-y-1">
-        <h2 className="flex items-center gap-1.5 text-[15px] font-semibold">Revenue <InfoDot text={`Monthly revenue. November and December ${YEAR} are the forecast.`} /></h2>
-        <span className="cb-faint text-[12.5px] max-sm:order-3 max-sm:w-full">{money(total)} {year === "cur" ? "so far this year" : `in ${YEAR - 1}`}</span>
+        <h2 className="flex items-center gap-1.5 text-[15px] font-semibold">Output <InfoDot text={`Monthly output. November and December ${YEAR} are the forecast.`} /></h2>
+        <span className="cb-faint text-[12.5px] max-sm:order-3 max-sm:w-full">{num(total)} {year === "cur" ? "so far this year" : `in ${YEAR - 1}`}</span>
         <div className="ml-auto">
           <Segmented small label="Year" items={[{ id: "prev", label: String(YEAR - 1) }, { id: "cur", label: String(YEAR) }]} value={year} onChange={(y) => setYear(y as "cur" | "prev")} />
         </div>
@@ -1031,8 +1031,8 @@ function RevenueChart({ scope }: { scope: Scope }) {
                   {isFc(shown) && <em className="rounded-[5px] bg-[rgba(142,195,234,.25)] px-1.5 py-px text-[11px] not-italic">Forecast</em>}
                 </p>
                 <dl className="m-0 grid gap-1">
-                  <div className="flex justify-between gap-[18px]"><dt className="opacity-70">Revenue</dt><dd className="m-0 font-semibold"><Count value={v * 1000} format={money} duration={0.6} /></dd></div>
-                  <div className="flex justify-between gap-[18px]"><dt className="opacity-70">Orders</dt><dd className="m-0 font-semibold"><Count value={(v * 1000) / AOV[scope]} format={num} duration={0.6} /></dd></div>
+                  <div className="flex justify-between gap-[18px]"><dt className="opacity-70">Output</dt><dd className="m-0 font-semibold"><Count value={v * 1000} format={num} duration={0.6} /></dd></div>
+                  <div className="flex justify-between gap-[18px]"><dt className="opacity-70">Threads</dt><dd className="m-0 font-semibold"><Count value={(v * 1000) / AOV[scope]} format={num} duration={0.6} /></dd></div>
                   <div className="flex justify-between gap-[18px]">
                     <dt className="opacity-70">vs last year</dt>
                     <dd className={`m-0 font-semibold ${yoy === null ? "" : yoy >= 0 ? "is-up" : "is-down"}`}>{yoy === null ? "â€”" : `${yoy >= 0 ? "+" : "âˆ’"}${Math.abs(yoy * 100).toFixed(1)}%`}</dd>
@@ -1042,7 +1042,7 @@ function RevenueChart({ scope }: { scope: Scope }) {
             </motion.div>
           </div>
         </div>
-        <p className="sr-only" aria-live="polite">{MONTHS[shown]} {yr}: {money(v * 1000)} revenue{isFc(shown) ? " (forecast)" : ""}.</p>
+        <p className="sr-only" aria-live="polite">{MONTHS[shown]} {yr}: {num(v * 1000)} output{isFc(shown) ? " (forecast)" : ""}.</p>
       </div>
     </>
   );
@@ -1216,9 +1216,9 @@ function DashboardView({ storeName, onGo, toast }: { storeName: string; onGo: (v
         <div className="max-sm:flex-1 max-sm:[&>div]:w-full">
           <Segmented tabs label="Scope" items={SCOPES} value={scope} onChange={setScope} />
         </div>
-        <p className="cb-faint flex items-center gap-1.5 text-[12.5px] max-md:hidden"><Clock size={15} aria-hidden="true" />October {YEAR}, month to date</p>
+        <p className="cb-faint flex items-center gap-1.5 text-[12.5px] max-md:hidden"><Clock size={15} aria-hidden="true" />{MONTHS[MONTH]} {YEAR}, month to date</p>
         <div className="flex gap-2 max-sm:w-full">
-          <button type="button" className="cb-btn max-sm:flex-1" onClick={() => onGo("orders")}><ShoppingCart size={16} aria-hidden="true" />Open orders</button>
+          <button type="button" className="cb-btn max-sm:flex-1" onClick={() => onGo("orders")}><ShoppingCart size={16} aria-hidden="true" />Open threads</button>
           <button type="button" className="cb-btn cb-btn-ink max-sm:flex-1" onClick={doExport}>
             <motion.span key={String(exported)} initial={{ scale: 0.72 }} animate={{ scale: 1 }} transition={{ duration: 0.55, ease: BACK }} className="inline-flex">
               {exported ? <Check size={16} aria-hidden="true" /> : <Download size={16} aria-hidden="true" />}
@@ -1231,7 +1231,7 @@ function DashboardView({ storeName, onGo, toast }: { storeName: string; onGo: (v
       <div className="@container" role="tabpanel" aria-label={SCOPES.find((s) => s.id === scope)?.label}>
         <div className="grid grid-cols-12 gap-4 max-sm:gap-3">
           <section aria-label="Key figures" className="col-span-12 grid grid-cols-2 gap-4 max-sm:gap-2.5 @[760px]:grid-cols-4">
-            <KpiTile i={0} tone="sky" label="Active sales" tip="Value of orders placed but not yet delivered." value={k.active} format={money} delta={k.activeD} more="See threads" onMore={() => onGo("orders")}>
+            <KpiTile i={0} tone="sky" label="Active threads" tip="Threads running or waiting this month." value={k.active} format={num} delta={k.activeD} more="See threads" onMore={() => onGo("orders")}>
               <MiniBars values={last3} delay={0.45} />
             </KpiTile>
             <KpiTile i={1} tone="mint" label="Output" tip="Thread output this month across the scopes shown." value={rev} format={money} delta={(rev - prevRev) / prevRev} more="See threads" onMore={() => onGo("orders")}>
@@ -1312,7 +1312,7 @@ function OrdersView({ orders, onOpen }: { orders: Order[]; onOpen: (id: string) 
   const week = orders.filter((o) => o.placed < 7 * 1440);
   const weekRev = week.reduce((s, o) => s + orderTotal(o), 0);
   const stats = [
-    { label: "Open orders", value: open.length, f: num, meta: `${money(open.reduce((s, o) => s + orderTotal(o), 0))} waiting to ship` },
+    { label: "Open threads", value: open.length, f: num, meta: `${money(open.reduce((s, o) => s + orderTotal(o), 0))} waiting to run` },
     { label: "Ready to ship", value: orders.filter((o) => o.status === "packed").length, f: num, meta: "Packed and labelled" },
     { label: "Output, last 7 days", value: weekRev, f: money, meta: `${week.length} threads` },
     { label: "Average order", value: weekRev / Math.max(1, week.length), f: money2, meta: "Online and in store" },
@@ -3035,7 +3035,7 @@ export default function CorbelDashboard({
               <span className="grid h-10 w-10 flex-none place-items-center rounded-[13px] bg-[var(--cb-pill)] text-[var(--cb-on-pill)]"><Logo className="h-5 w-5" /></span>
               <span className="grid min-w-0 leading-[1.2]">
                 <b className="truncate text-[17px] font-bold tracking-[-0.02em] max-md:text-[15px]">{storeName}</b>
-                <small className="cb-muted whitespace-nowrap text-xs max-xl:hidden">Online and two shops</small>
+                <small className="cb-muted whitespace-nowrap text-xs max-xl:hidden">Threads live · automations scheduled</small>
               </span>
             </button>
             <div ref={tabsWrap} className="relative hidden min-w-0 justify-self-center lg:block">
@@ -3078,10 +3078,10 @@ export default function CorbelDashboard({
                   />
                 </motion.div>
               )}
-              <div className="ml-auto inline-flex h-[34px] items-center gap-[7px] rounded-full bg-[var(--cb-mint)] pl-3 pr-[13px] text-[13.5px] font-semibold text-[#14202a] [.cb[data-palette=mono][data-theme=dark]_&]:bg-[var(--cb-glass-2)] [.cb[data-palette=mono][data-theme=dark]_&]:text-[var(--cb-text)] [.cb[data-palette=mono]:not([data-theme=dark])_&]:shadow-[inset_0_0_0_1px_var(--cb-line)]" title="Shoppers on the website and in the two stores right now">
+              <div className="ml-auto inline-flex h-[34px] items-center gap-[7px] rounded-full bg-[var(--cb-mint)] pl-3 pr-[13px] text-[13.5px] font-semibold text-[#14202a] [.cb[data-palette=mono][data-theme=dark]_&]:bg-[var(--cb-glass-2)] [.cb[data-palette=mono][data-theme=dark]_&]:text-[var(--cb-text)] [.cb[data-palette=mono]:not([data-theme=dark])_&]:shadow-[inset_0_0_0_1px_var(--cb-line)]" title="Threads running right now">
                 <span className="cb-ping relative h-[7px] w-[7px] rounded-full bg-current" aria-hidden="true" />
                 <Odometer value={live} />
-                <span className="sr-only">{num(live)} shoppers live now</span>
+                <span className="sr-only">{num(live)} threads live now</span>
                 <span className="font-medium max-md:hidden">live now</span>
               </div>
             </div>
