@@ -3,7 +3,7 @@ import { App } from "@/vendor/open-design/apps/web/src/App";
 import { I18nProvider } from "@/vendor/open-design/apps/web/src/i18n";
 import { AnalyticsProvider } from "@/vendor/open-design/apps/web/src/analytics/provider";
 import { FALLBACK_MODELS, fetchModels, fetchStatus, runPrompt } from "@/lib/opencode";
-import { uid } from "@/lib/store";
+import { beaconArtifact, uid } from "@/lib/store";
 import { extractHtmlArtifact } from "@/features/chat/design-delegate";
 import SKILLS_INDEX from "@/vendor/open-design-data/skills.json";
 import TEMPLATES_INDEX from "@/vendor/open-design-data/design-templates.json";
@@ -302,6 +302,20 @@ async function handleApi(url: string, init?: RequestInit): Promise<Response | nu
     if (!rest && method === "GET") {
       return project ? json(project) : json({ error: "project not found" }, 404);
     }
+    if (rest === "workspace-scope" && method === "GET") {
+      // ProjectView spins forever until the scope resolves; host projects
+      // are local/unbound by definition (no workspace binding in the daemon).
+      return json({
+        scope: { kind: "unbound", projectId: id, workspaceId: null, context: null },
+      });
+    }
+    if (rest === "preview-url" && method === "GET") {
+      const file = u.searchParams.get("file") ?? "index.html";
+      return json({
+        url: `/api/projects/${encodeURIComponent(id)}/preview/hostscope/${file}`,
+        expiresAt: Date.now() + 45 * 60 * 1000,
+      });
+    }
     if (rest === "files" && method === "GET") {
       return json({
         files: [
@@ -310,6 +324,9 @@ async function handleApi(url: string, init?: RequestInit): Promise<Response | nu
             path: "index.html",
             type: "file",
             size: (loadStoredHtml(id) ?? SEED_HTML).length,
+            mtime: Date.now(),
+            kind: "html",
+            mime: "text/html",
           },
         ],
       });
@@ -320,15 +337,30 @@ async function handleApi(url: string, init?: RequestInit): Promise<Response | nu
         headers: { "Content-Type": "text/html; charset=utf-8" },
       });
     }
-    if (rest === "conversations" && method === "GET") return json({ conversations: [] });
+    const convKey = `hd.od.convs.${id}`;
+    const loadConvs = (): Array<Record<string, unknown>> => {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(convKey) || "[]");
+        return Array.isArray(parsed) ? (parsed as Array<Record<string, unknown>>) : [];
+      } catch {
+        return [];
+      }
+    };
+    if (rest === "conversations" && method === "GET") return json({ conversations: loadConvs() });
     if (rest === "conversations" && method === "POST") {
-      return json({
+      const now = Date.now();
+      const conversation = {
         id: uid("conv"),
         projectId: id,
-        title: String(body.title ?? "New conversation"),
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      }, 201);
+        title: typeof body.title === "string" && body.title ? body.title : null,
+        messageCount: 0,
+        createdAt: now,
+        updatedAt: now,
+      };
+      try {
+        localStorage.setItem(convKey, JSON.stringify([conversation, ...loadConvs()]));
+      } catch {}
+      return json({ conversation }, 201);
     }
     if (rest.endsWith("/messages") && method === "GET") return json({ messages: [] });
     if (rest.endsWith("/messages") && method === "POST") {
@@ -600,6 +632,7 @@ async function handleApi(url: string, init?: RequestInit): Promise<Response | nu
             let stored = false;
             if (projectId && html) {
               try { localStorage.setItem(`hd.od.files.${projectId}`, html); stored = true; } catch {}
+              if (stored) beaconArtifact(projectId, html);
             }
             finishRun(run, { code: 0, status: "succeeded", artifactCount: stored ? 1 : 0, artifactPaths: stored ? ["index.html"] : [] });
           } else if (e.type === "error") {
@@ -669,6 +702,17 @@ export function ODFullApp() {
     );
   } catch {}
   useEffect(() => {
+    // Backfill the server-side preview store with artifacts generated in
+    // earlier sessions (the preview iframe is served over real HTTP).
+    try {
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const key = window.localStorage.key(i);
+        if (key?.startsWith("hd.od.files.")) {
+          const html = window.localStorage.getItem(key);
+          if (html) beaconArtifact(key.slice("hd.od.files.".length), html);
+        }
+      }
+    } catch {}
     // Same stylesheet set as upstream app/layout.tsx globals.
     void Promise.all([
       import("@excalidraw/excalidraw/index.css"),

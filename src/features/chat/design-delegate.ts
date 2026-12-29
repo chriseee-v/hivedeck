@@ -1,5 +1,5 @@
 import { runPrompt } from "@/lib/opencode";
-import { uid } from "@/lib/store";
+import { beaconArtifact, uid } from "@/lib/store";
 
 export interface DesignDelegation {
   projectId: string;
@@ -56,6 +56,7 @@ export function startDesignDelegation(
         try {
           localStorage.setItem(`hd.od.files.${projectId}`, html);
         } catch {}
+        beaconArtifact(projectId, html);
         onDone({ projectId, projectName, html });
       }
       if (e.type === "error") {
