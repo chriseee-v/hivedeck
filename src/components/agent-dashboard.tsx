@@ -20,6 +20,7 @@ import {
   Lock,
   MessageSquare,
   MessageSquareReply,
+  Moon,
   MoreHorizontal,
   Palette,
   PanelRight,
@@ -34,6 +35,7 @@ import {
   Smile,
   Sparkles,
   Star,
+  Sun,
   UserCheck,
   UserPlus,
   Users,
@@ -178,6 +180,32 @@ function GlobalNav({
   onView: (view: HiveView) => void;
   runningCount: number;
 }) {
+  // Supabase palette themes: dark by default (:root/.dark), light via .light.
+  const [isLight, setIsLight] = useState(
+    () =>
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("light"),
+  );
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("hd.theme") === "light") {
+        document.documentElement.classList.add("light");
+        document.documentElement.classList.remove("dark");
+        setIsLight(true);
+      }
+    } catch {}
+  }, []);
+  const toggleTheme = () => {
+    const next = !isLight;
+    setIsLight(next);
+    const root = document.documentElement;
+    root.classList.toggle("light", next);
+    root.classList.toggle("dark", !next);
+    try {
+      localStorage.setItem("hd.theme", next ? "light" : "dark");
+    } catch {}
+  };
+
   const items: { view: HiveView; label: string; icon: typeof Home }[] = [
     { view: "today", label: "Today", icon: Home },
     { view: "chat", label: "Chat", icon: MessageSquare },
@@ -220,6 +248,12 @@ function GlobalNav({
         })}
       </div>
       <div className="mt-auto flex flex-col items-center gap-1">
+        <IconButton
+          label={isLight ? "Switch to dark theme" : "Switch to light theme"}
+          onClick={toggleTheme}
+        >
+          {isLight ? <Moon className="size-5" /> : <Sun className="size-5" />}
+        </IconButton>
         <IconButton label="Help" onClick={() => toast.info("Help center is coming soon.")}>
           <CircleHelp className="size-5" />
         </IconButton>
