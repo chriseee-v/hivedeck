@@ -271,3 +271,33 @@ select {
 .hover\:text-primary:hover {
   color: var(--chart-1);
 }
+
+/*
+ * Host primary rail sizing. OD/Nerve vendor CSS is unlayered and beats
+ * Tailwind's layered utilities, so pin the rail geometry explicitly
+ * (specificity above bare-element vendor rules):
+ */
+nav[aria-label="Primary navigation"] button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+nav[aria-label="Primary navigation"] button > span {
+  font-size: 10px;
+  line-height: 1.2;
+  max-width: 44px;
+  overflow: visible;
+}
+
+/*
+ * Open Design paints its ground on body (base.css: background var(--bg-app))
+ * and lets every shell container go transparent above it. Inside the host,
+ * the shell's dark canvas sits between body and OD, so paint OD's ground
+ * token on its mount root instead — flips with OD's own theme tokens.
+ */
+.od-host-root {
+  background: var(--bg-app);
+}

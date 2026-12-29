@@ -1,0 +1,23 @@
+// @ts-nocheck
+import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
+import * as Atom from "effect/reactivity/Atom";
+
+import { environmentPresentations } from "@/vendor/t3code-app/apps/web/src/state/presentation";
+import { serverEnvironment } from "@/vendor/t3code-app/apps/web/src/state/server";
+
+/**
+ * Whether this environment offers "Share with guest": the user may create links there, and its
+ * Guest links beta is on (Settings > Labs). The server refuses links while the beta is off.
+ * Guests arrive through T3 Connect, so a policy that turns Connect off hides sharing too.
+ */
+export const canShareWithGuestAtom = Atom.family((environmentId: EnvironmentId) =>
+  Atom.make((get) => {
+    const serverConfig = get(environmentPresentations.serverConfigsAtom).get(environmentId);
+    return (
+      get(serverEnvironment.createGuestShare.permissionAtom(environmentId)) &&
+      serverConfig?.settings.guestSharingEnabled === true &&
+      managedCapabilityDenial(serverConfig.managedPolicy, "connect") === undefined
+    );
+  }).pipe(Atom.withLabel(`guest-share:available:${environmentId}`)),
+);

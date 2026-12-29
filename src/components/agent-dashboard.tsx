@@ -73,7 +73,7 @@ import { Switch } from "@/components/ui/switch";
 import CorbelLanding from "@/features/landing/corbel-landing";
 import { T3ThreadPane } from "@/features/chat/t3-thread-pane";
 import { NerveFullApp } from "@/features/automations/nerve-app";
-import { OpenDesignTab } from "@/features/design/open-design-tab";
+import { ODFullApp } from "@/features/design/od-app";
 import { ElectronBrowser } from "@/features/browser/electron-browser";
 import { useThreads } from "@/lib/threads";
 import type { HiveView } from "@/features/views";
@@ -1084,7 +1084,7 @@ export function AgentDashboard() {
 
       {view === "design" && (
         <main className="flex min-w-0 flex-1 flex-col">
-          <OpenDesignTab />
+          <ODFullApp />
         </main>
       )}
 

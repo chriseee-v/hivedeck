@@ -17,7 +17,7 @@ import { isElectron, runPrompt } from "@/lib/opencode";
 // Exact upstream Open Design preview modal (vendored verbatim). Its global
 // CSS (tokens/primitives/composio/tools) is loaded lazily on Preview open so
 // bare-element rules in those sheets never restyle the host app.
-import { PreviewModal } from "@/vendor/open-design/src/components/PreviewModal";
+import { PreviewModal } from "@/vendor/open-design/apps/web/src/components/PreviewModal";
 
 function loadPreviewCss() {
   return Promise.all([

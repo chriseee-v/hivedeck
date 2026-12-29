@@ -1,0 +1,25 @@
+// @ts-nocheck
+import {
+  createAccessEnvironmentsAtom,
+  refreshAccessEnvironment,
+} from "@/vendor/t3code-app/packages/client-runtime/src/access-matrix";
+import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
+
+import { appAtomRegistry } from "../../rpc/atomRegistry";
+import { authEnvironment } from "../../state/auth";
+import { environmentPresentations } from "../../state/presentation";
+import { environmentSession } from "../../state/session";
+
+const accessReads = {
+  sessionStateAtom: environmentSession.sessionStateAtom,
+  accessChanges: authEnvironment.accessChanges,
+};
+
+/** Who can reach each environment this client knows, for every part of Sharing & access. */
+export const accessEnvironmentsAtom = createAccessEnvironmentsAtom({
+  presentationsAtom: environmentPresentations.presentationsAtom,
+  ...accessReads,
+});
+
+export const refreshAccess = (environmentId: EnvironmentId) =>
+  refreshAccessEnvironment(appAtomRegistry, accessReads, environmentId);

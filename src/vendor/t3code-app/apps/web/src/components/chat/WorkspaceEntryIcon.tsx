@@ -1,0 +1,45 @@
+// @ts-nocheck
+import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
+import { formatAttachmentSize } from "@/vendor/t3code-app/packages/client-runtime/src/state/attachments";
+import { useFormattingLocale } from "@/vendor/t3code-app/apps/web/src/i18n/I18nProvider";
+import { useMessages } from "gt-react";
+
+import { useFileMetadata } from "../../hooks/useFileMetadata";
+import { TooltipPath } from "../ui/tooltip";
+import { PierreEntryIcon } from "./PierreEntryIcon";
+
+export function WorkspaceEntryIcon(props: {
+  path: string;
+  environmentId?: EnvironmentId | null | undefined;
+  cwd?: string | undefined;
+  theme: "light" | "dark";
+}) {
+  const metadata = useFileMetadata(props.environmentId, props.path, props.cwd);
+  return (
+    <PierreEntryIcon
+      pathValue={props.path}
+      kind={metadata?.kind === "directory" ? "directory" : "file"}
+      mimeType={metadata?.mimeType}
+      theme={props.theme}
+    />
+  );
+}
+
+export function WorkspaceEntryTooltip(props: {
+  path: string;
+  label?: string;
+  environmentId?: EnvironmentId | null | undefined;
+  cwd?: string | undefined;
+}) {
+  const metadata = useFileMetadata(props.environmentId, props.path, props.cwd);
+  const messages = useMessages();
+  const locale = useFormattingLocale();
+  return (
+    <>
+      <TooltipPath>{props.label ?? props.path}</TooltipPath>
+      {metadata?.byteLength === undefined
+        ? null
+        : ` · ${formatAttachmentSize(metadata.byteLength, messages, locale)}`}
+    </>
+  );
+}
