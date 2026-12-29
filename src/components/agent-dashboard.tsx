@@ -70,10 +70,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
-import CorbelLanding from "@/features/landing/corbel-landing";
+
 import { T3ThreadPane } from "@/features/chat/t3-thread-pane";
 // Heavy vendor views load on demand only: statically importing them made
 // every cold reload transform ~2000 extra modules (multi-second loads).
+import { T3Sidebar } from "@/features/chat/t3-sidebar";
+
+const CorbelLanding = lazy(() => import("@/features/landing/corbel-landing"));
 const T3ChatView = lazy(() =>
   import("@/features/chat/t3-chat").then((m) => ({ default: m.T3ChatView })),
 );
@@ -1083,7 +1086,9 @@ export function AgentDashboard() {
 
       {view === "today" && (
         <main className="flex min-w-0 flex-1 flex-col overflow-y-auto">
-          <CorbelLanding />
+          <Suspense fallback={null}>
+            <CorbelLanding />
+          </Suspense>
         </main>
       )}
 
@@ -1121,6 +1126,11 @@ export function AgentDashboard() {
 
       {view === "chat" && (
         <>
+          <T3Sidebar
+            threadsApi={threadsApi}
+            activeThreadId={activeThreadId}
+            onSelectThread={setActiveThreadId}
+          />
           <main className="flex min-w-0 flex-1 flex-col">
             <Suspense fallback={null}>
               <T3ChatView

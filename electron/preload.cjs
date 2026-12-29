@@ -1,4 +1,4 @@
-const { contextBridge, ipcRenderer } = require("electron");
+const { contextBridge, ipcRenderer, webUtils } = require("electron");
 
 contextBridge.exposeInMainWorld("hiveDeck", {
   isElectron: true,
@@ -7,7 +7,11 @@ contextBridge.exposeInMainWorld("hiveDeck", {
   opencodeModels: () => ipcRenderer.invoke("opencode:models"),
   opencodeSessions: () => ipcRenderer.invoke("opencode:sessions"),
   runOpencode: (req) => ipcRenderer.invoke("opencode:run", req),
+  hostInfo: () => ipcRenderer.invoke("host:info"),
+  hostOpenPath: (p) => ipcRenderer.invoke("host:openPath", p),
+  gitDiffstat: (cwd) => ipcRenderer.invoke("git:diffstat", cwd),
   abortOpencode: (runId) => ipcRenderer.invoke("opencode:abort", runId),
+  getPathForFile: (file) => webUtils.getPathForFile(file),
   onOpencodeEvent: (cb) => {
     const listener = (_e, payload) => cb(payload);
     ipcRenderer.on("opencode:event", listener);

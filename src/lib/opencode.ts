@@ -11,6 +11,8 @@
 export type OpenCodeEvent = {
   runId: string;
   type: "text" | "thinking" | "tool" | "step" | "done" | "error";
+  tokens?: { input?: number; output?: number; reasoning?: number };
+  output?: string;
   text?: string;
   tool?: string;
   sessionId?: string;
@@ -46,8 +48,15 @@ export type HiveDeckBridge = {
     model?: string;
     cwd?: string;
     title?: string;
+    files?: string[];
   }) => Promise<{ runId: string }>;
+  getPathForFile?: (file: File) => string;
   abortOpencode: (runId: string) => Promise<boolean>;
+  hostInfo?: () => Promise<{ hostname: string; username: string }>;
+  hostOpenPath?: (p: string) => Promise<boolean>;
+  gitDiffstat?: (
+    cwd?: string,
+  ) => Promise<{ available: boolean; insertions: number; deletions: number }>;
   onOpencodeEvent: (cb: (e: OpenCodeEvent) => void) => () => void;
   browserShow: (bounds: BrowserBounds) => Promise<boolean>;
   browserHide: () => Promise<boolean>;
@@ -129,7 +138,7 @@ export async function fetchSessions(): Promise<string[]> {
  */
 export function runPrompt(
   prompt: string,
-  opts: { sessionId?: string; model?: string; cwd?: string; title?: string },
+  opts: { sessionId?: string; model?: string; cwd?: string; title?: string; files?: string[] },
   onEvent: (e: OpenCodeEvent) => void,
 ): { runId: string; cancel: () => void } {
   const bridge = getBridge();
@@ -170,6 +179,7 @@ export function runPrompt(
   let cancelled = false;
   const words = text.split(/(?<=\s)/);
   onEvent({ runId, type: "tool", tool: "demo:echo" });
+  onEvent({ runId, type: "thinking", text: "Demo thinking: reading the request before answering. " });
   const timer = window.setInterval(() => {
     if (cancelled) return;
     if (i >= words.length) {

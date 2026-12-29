@@ -2,18 +2,23 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEven
 import {
   Bot,
   ChevronDown,
+  ChevronRight,
+  Folder,
+  FolderOpen,
+  GitFork,
   LoaderCircle,
+  Paperclip,
   PanelRightClose,
   Plus,
   Send,
+  Server,
   Square,
   Trash2,
-  Wrench,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { fetchModels, isElectron, pickDefaultModel } from "@/lib/opencode";
+import { fetchModels, getBridge, isElectron, pickDefaultModel } from "@/lib/opencode";
 import type { Thread, ThreadsApi } from "@/lib/threads";
 // Exact upstream T3 Code thread row (vendored verbatim, preview mode).
 import { SidebarThreadRow } from "@/vendor/t3code/components/sidebar/SidebarThreadRow";
@@ -22,11 +27,12 @@ import { DEFAULT_SIDEBAR_ROW_LAYOUT } from "@/vendor/t3code/client-runtime/threa
 import { HOST_ENVIRONMENT_ID } from "@/vendor/t3code/state/environments";
 import { I18nProvider } from "@/vendor/t3code/i18n/I18nProvider";
 import { AppAtomRegistryProvider } from "@/vendor/t3code/rpc/atomRegistry";
+import { collectAttachments, withAttachments, type Attachment } from "./attachments";
 import "@/vendor/t3code/t3-theme.css";
 
 const T3ModelPicker = lazy(() => import("./t3-model-picker"));
 
-const PROVIDER_ENTRIES = new Map([
+export const PROVIDER_ENTRIES = new Map([
   [
     "opencode",
     {
@@ -51,6 +57,87 @@ function relTime(ts: number) {
   if (s < 3600) return `${Math.floor(s / 60)}m`;
   if (s < 86400) return `${Math.floor(s / 3600)}h`;
   return `${Math.floor(s / 86400)}d`;
+}
+
+/** Maps a host OpenCode thread onto the exact T3 sidebar row's shell shape. */
+export function threadToSidebarShell(
+  t: Thread,
+  opts: { isActive: boolean; fallbackModel?: string; rootThreadId?: string },
+): SidebarThreadSummary {
+  const updatedIso = new Date(t.updatedAt).toISOString();
+  const runStatus = t.status === "running" ? "running" : t.status === "error" ? "failed" : null;
+  return {
+    environmentId: HOST_ENVIRONMENT_ID,
+    id: t.id,
+    projectId: "hivedeck",
+    title: t.title,
+    providerInstanceId: "opencode",
+    modelSelection: {
+      instanceId: "opencode",
+      model: t.model ?? opts.fallbackModel ?? "opencode-go/deepseek-v4.1-flash",
+    },
+    runtimeMode: "full-access",
+    interactionMode: "default",
+    branch: null,
+    worktreePath: t.cwd ?? null,
+    lineage: {
+      parentThreadId: t.parentThreadId ?? null,
+      relationshipToParent: null,
+      rootThreadId: opts.rootThreadId ?? t.id,
+    },
+    forkedFrom: null,
+    linkOrigin: null,
+    delegatedFrom: null,
+    handoff: null,
+    workflowRun: null,
+    activeProviderThreadId: t.sessionId ?? t.id,
+    latestRun: runStatus
+      ? {
+          runId: `${t.id}-run`,
+          status: runStatus,
+          requestedAt: updatedIso,
+          startedAt: updatedIso,
+          completedAt: runStatus === "running" ? null : updatedIso,
+          assistantMessageId: null,
+        }
+      : null,
+    runtime: runStatus
+      ? {
+          status: runStatus,
+          activeRunId: runStatus === "running" ? `${t.id}-run` : null,
+          providerInstanceId: "opencode",
+          providerName: "OpenCode",
+          lastError: runStatus === "failed" ? "Run failed" : null,
+          updatedAt: updatedIso,
+        }
+      : null,
+    hasPendingApprovals: false,
+    hasPendingUserInput: false,
+    hasActionableProposedPlan: false,
+    pendingBackgroundTasks: [],
+    providerInstanceHistory: [],
+    goal: null,
+    itemCount: t.messages.length,
+    visibleItemCount: t.messages.length,
+    createdAt: new Date(t.createdAt).toISOString(),
+    updatedAt: updatedIso,
+    archivedAt: null,
+    settledOverride: null,
+    settledAt: null,
+    unsettledAt: null,
+    snoozedUntil: null,
+    pinnedAt: null,
+    pinOrderKey: null,
+    activeOrderKey: null,
+    deletedAt: null,
+    pullRequests: [],
+    latestUserMessageAt: updatedIso,
+    lastVisitedAt: opts.isActive ? updatedIso : null,
+    source: {
+      pendingRuntimeRequest: null,
+      latestRunQuiet: false,
+    } as unknown as SidebarThreadSummary["source"],
+  };
 }
 
 function StatusDot({ status }: { status: Thread["status"] }) {
@@ -90,7 +177,9 @@ export function T3ThreadPane({
   const [models, setModels] = useState<string[]>([]);
   const [modelsLive, setModelsLive] = useState(false);
   const [listOpen, setListOpen] = useState(true);
+  const [attachments, setAttachments] = useState<Attachment[]>([]);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let alive = true;
@@ -130,9 +219,61 @@ export function T3ThreadPane({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active?.id]);
 
+  const [hostInfo, setHostInfo] = useState<{ hostname: string; username: string }>({
+    hostname: "",
+    username: "",
+  });
+  const [diffstat, setDiffstat] = useState<{ insertions: number; deletions: number } | null>(null);
+
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
-  }, [active?.messages.length, active?.messages.at(-1)?.text]);
+    let alive = true;
+    void getBridge()
+      ?.hostInfo?.()
+      .then((info) => {
+        if (alive && info) setHostInfo(info);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    void getBridge()
+      ?.gitDiffstat?.(active?.cwd)
+      .then((d) => {
+        if (alive) setDiffstat(d?.available ? d : null);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active?.id, active?.cwd]);
+
+  const parentThread = active?.parentThreadId
+    ? (threads.find((t) => t.id === active.parentThreadId) ?? null)
+    : null;
+  const rootIdOf = (t: Thread): string => {
+    let cur = t;
+    const seen = new Set<string>();
+    while (cur.parentThreadId && !seen.has(cur.id)) {
+      seen.add(cur.id);
+      const p = threads.find((x) => x.id === cur.parentThreadId);
+      if (!p) break;
+      cur = p;
+    }
+    return cur.id;
+  };
+  const previousAgents = active
+    ? threads.filter((t) => t.id !== active.id && rootIdOf(t) === rootIdOf(active)).length
+    : 0;
+  const projectName = active?.cwd
+    ? (active.cwd.split(/[\\/]/).filter(Boolean).at(-1) ?? active.cwd)
+    : "agent-workflow-hub";
+  const contextTokens = (active?.tokensIn ?? 0) + (active?.tokensOut ?? 0);
+  const modelChip = String(active?.model ?? model ?? "").split("/").pop() || "OpenCode";
 
   function newThread() {
     const id = createThread(model ? { model } : undefined);
@@ -143,13 +284,23 @@ export function T3ThreadPane({
   function send() {
     const text = draft.trim();
     if (!text) return;
+    const prepared = withAttachments(text, attachments);
     if (!active) {
-      const id = createThread({ prompt: text, ...(model ? { model } : {}) });
+      const id = createThread({ ...(model ? { model } : {}) });
       onSelectThread(id);
+      sendToThread(id, prepared.prompt, model || undefined, prepared.files);
     } else {
-      sendToThread(active.id, text, model || undefined);
+      sendToThread(active.id, prepared.prompt, model || undefined, prepared.files);
     }
     setDraft("");
+    setAttachments([]);
+  }
+
+  function onFiles(chosen: FileList | null) {
+    if (!chosen || chosen.length === 0) return;
+    void collectAttachments(chosen).then((atts) =>
+      setAttachments((prev) => [...prev, ...atts]),
+    );
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
@@ -377,95 +528,120 @@ export function T3ThreadPane({
         )}
       </div>
 
-      <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
         {!active ? (
           <div className="flex h-full flex-col items-center justify-center text-center">
             <Bot className="size-8 text-muted-foreground" />
             <p className="mt-3 text-sm font-medium">No thread selected</p>
             <p className="mt-1 max-w-[240px] text-xs text-muted-foreground">
-              Create a thread and send a prompt to the local OpenCode CLI.
+              Select or create a thread to see its details.
             </p>
           </div>
         ) : (
-          <div className="space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="min-w-0 truncate text-sm font-semibold">{active.title}</h3>
-              {active.status === "running" ? (
-                <button
-                  type="button"
-                  onClick={() => abortThread(active.id)}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-md border border-destructive/40 px-2 py-1 text-[11px] font-medium text-destructive hover:bg-destructive/10"
-                >
-                  <Square className="size-3" /> Stop
-                </button>
-              ) : (
-                <span className="shrink-0 font-mono text-[10px] uppercase text-muted-foreground">
-                  {active.status}
+          <div className="space-y-1">
+            <div className="flex items-center gap-2.5 px-1 py-1.5 text-[13px]">
+              <Server className="size-4 shrink-0 text-muted-foreground" />
+              <span className="truncate">{hostInfo.username || hostInfo.hostname || "Local"}</span>
+            </div>
+            <div className="flex items-center gap-2.5 px-1 py-1.5 text-[13px]">
+              <Folder className="size-4 shrink-0 text-muted-foreground" />
+              <span>Local checkout</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => void getBridge()?.hostOpenPath?.(active.cwd ?? ".")}
+              className="flex w-full items-center gap-2.5 rounded-md px-1 py-1.5 text-left text-[13px] transition-colors hover:bg-secondary/60"
+            >
+              <FolderOpen className="size-4 shrink-0 text-amber-400" />
+              <span>Open in File Explorer</span>
+              <ChevronDown className="ml-auto size-4 shrink-0 text-muted-foreground" />
+            </button>
+            <button
+              type="button"
+              onClick={() => toast.info("Project scripts are configured per thread in thread settings")}
+              className="flex w-full items-center gap-2.5 rounded-md px-1 py-1.5 text-left text-[13px] transition-colors hover:bg-secondary/60"
+            >
+              <Plus className="size-4 shrink-0 text-muted-foreground" />
+              <span>Add project script</span>
+            </button>
+            <div className="mx-1 my-2 h-px bg-border" />
+            <div className="flex items-center gap-2.5 px-1 py-1.5 text-[13px]">
+              <Folder className="size-4 shrink-0 text-amber-400" />
+              <span className="min-w-0 truncate">{projectName}</span>
+              {diffstat && (
+                <span className="ml-auto flex shrink-0 items-center gap-1.5 font-mono text-[11px]">
+                  <span className="text-emerald-400">+{diffstat.insertions}</span>
+                  <span className="text-red-400">-{diffstat.deletions}</span>
                 </span>
               )}
             </div>
+            <button
+              type="button"
+              onClick={() => toast.info("One local checkout is attached to this thread")}
+              className="flex w-full items-center gap-2.5 rounded-md px-1 py-1.5 text-left text-[13px] text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
+            >
+              <Plus className="size-4 shrink-0" />
+              <span>Other repositories…</span>
+            </button>
+            <div className="mx-1 my-2 h-px bg-border" />
+            <div className="flex items-center justify-between px-1 py-1">
+              <span className="text-[11px] font-medium text-muted-foreground">Lineage</span>
+              <GitFork className="size-3.5 text-muted-foreground" />
+            </div>
+            <button
+              type="button"
+              disabled={!parentThread}
+              onClick={() => parentThread && onSelectThread(parentThread.id)}
+              className="flex w-full items-center gap-2.5 rounded-md px-1 py-1.5 text-left text-[13px] transition-colors hover:bg-secondary/60 disabled:opacity-50"
+            >
+              <Bot className="size-4 shrink-0 text-muted-foreground" />
+              <span>Previous agents</span>
+              <span className="ml-auto flex items-center gap-1 text-muted-foreground">
+                {previousAgents}
+                <ChevronRight className="size-3.5" />
+              </span>
+            </button>
+            {parentThread && (
+              <p className="px-1 pb-1 text-[11px] text-muted-foreground">
+                Spawned from: {parentThread.title}
+              </p>
+            )}
             {children.length > 0 && (
               <div>
-                <p className="pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <p className="px-1 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                   Subagents ({children.length})
                 </p>
                 {children.map(threadRow)}
               </div>
             )}
-            {active.messages.length === 0 && (
-              <p className="text-xs text-muted-foreground">
-                Nothing here yet — describe the task below.
-              </p>
-            )}
-            {active.messages.map((m) =>
-              m.role === "tool" ? (
+            <div className="mx-1 my-2 h-px bg-border" />
+            <div className="flex items-center gap-2.5 px-1 py-1.5 text-[13px]">
+              <Bot className="size-4 shrink-0 text-muted-foreground" />
+              <span>OpenCode</span>
+              <span className="ml-auto truncate font-mono text-[11px] text-muted-foreground">
+                {modelChip}
+              </span>
+            </div>
+            <div className="px-1 py-1">
+              <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                <span>Context</span>
+                <span>{Math.round(contextTokens / 1000)}k / 1m</span>
+              </div>
+              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-secondary">
                 <div
-                  key={m.id}
-                  className="flex items-center gap-2 rounded-md border bg-secondary/60 px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground"
-                >
-                  <Wrench className="size-3.5 shrink-0" />
-                  <span className="truncate">{m.text}</span>
-                  <span className="ml-auto shrink-0">{m.time}</span>
-                </div>
-              ) : m.role === "system" ? (
-                <p key={m.id} className="font-mono text-[11px] text-muted-foreground">
-                  {m.text}
-                </p>
-              ) : m.role === "thinking" ? (
-                <div key={m.id} className="rounded-md px-2.5 py-2 text-muted-foreground">
-                  <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider">
-                    Thinking · {m.time}
-                  </p>
-                  <p className="whitespace-pre-wrap text-[12px] italic leading-5">{m.text}</p>
-                </div>
-              ) : (
-                <article key={m.id} className={cn(m.role === "user" && "text-right")}>
-                  <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    {m.role === "user" ? "You" : "OpenCode"} · {m.time}
-                  </p>
-                  <p
-                    className={cn(
-                      "whitespace-pre-wrap text-[13px] leading-5",
-                      m.role === "user"
-                        ? "inline-block rounded-lg bg-primary/10 px-3 py-2 text-left"
-                        : "text-foreground/90",
-                    )}
-                  >
-                    {m.text}
-                  </p>
-                </article>
-              ),
-            )}
+                  className="h-full rounded-full bg-foreground/70 transition-all"
+                  style={{ width: `${Math.min(100, (contextTokens / 1_000_000) * 100)}%` }}
+                />
+              </div>
+            </div>
             {active.status === "running" && (
-              <p className="flex items-center gap-2 text-xs text-muted-foreground">
-                <LoaderCircle className="size-3.5 animate-spin text-success" /> OpenCode is running
-                this thread…
+              <p className="flex items-center gap-2 px-1 py-1.5 text-xs text-muted-foreground">
+                <LoaderCircle className="size-3.5 animate-spin text-success" /> Running
               </p>
             )}
           </div>
         )}
       </div>
-
       <div className="shrink-0 border-t p-3">
         <div className="flex items-center gap-2 pb-2">
           <Suspense
@@ -477,21 +653,41 @@ export function T3ThreadPane({
           >
             <T3ModelPicker models={models} model={model} onChange={setModel} />
           </Suspense>
-          {active?.sessionId && (
-            <button
-              type="button"
-              title="Clear session (next message starts a fresh OpenCode session)"
-              onClick={() => {
-                toast.info("Session kept — use New thread for a fresh session");
-              }}
-              className="inline-flex h-8 items-center gap-1 rounded-md border px-2 font-mono text-[10px] text-muted-foreground hover:text-foreground"
-            >
-              <X className="size-3" />
-              {active.sessionId.slice(0, 12)}…
-            </button>
-          )}
+
         </div>
         <div className="rounded-xl border bg-background shadow-xs focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/10">
+          {attachments.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 px-3 pt-2">
+              {attachments.map((a, i) => (
+                <span
+                  key={`${a.name}-${i}`}
+                  className="inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-0.5 text-[11px] text-muted-foreground"
+                >
+                  <Paperclip className="size-3" />
+                  <span className="max-w-32 truncate">{a.name}</span>
+                  <button
+                    type="button"
+                    aria-label={`Remove ${a.name}`}
+                    onClick={() => setAttachments((prev) => prev.filter((_, j) => j !== i))}
+                    className="hover:text-foreground"
+                  >
+                    <X className="size-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
+          <input
+            ref={fileInputRef}
+            type="file"
+            multiple
+            className="hidden"
+            aria-label="Attach files"
+            onChange={(e) => {
+              onFiles(e.target.files);
+              e.target.value = "";
+            }}
+          />
           <textarea
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
@@ -506,6 +702,15 @@ export function T3ThreadPane({
             className="max-h-36 min-h-16 w-full resize-none bg-transparent px-3.5 py-3 text-sm leading-5 outline-hidden placeholder:text-muted-foreground"
           />
           <div className="flex items-center justify-between border-t px-2 py-1.5">
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              aria-label="Attach files"
+              title="Attach files"
+              className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              <Paperclip className="size-4" />
+            </button>
             <span className="px-1 text-[10px] text-muted-foreground">
               {active?.status === "running"
                 ? "Runs in background — switch threads freely"

@@ -33,7 +33,7 @@ export default function CorbelLanding(props: Partial<typeof settings> = {}) {
   const dark = usePageDark();
   const palette = PALETTES.find((p) => p === s.palette) ?? "mono";
   return (
-    <div className="min-h-screen w-full">
+    <div className="min-h-screen w-full [content-visibility:auto]">
       <CorbelDashboard
         storeName={s.storeName}
         ownerName={s.ownerName}

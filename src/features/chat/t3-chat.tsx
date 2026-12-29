@@ -1,25 +1,89 @@
-import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentPropsWithoutRef,
+  type KeyboardEvent,
+} from "react";
 import {
   Bot,
   ChevronDown,
   ChevronRight,
   LoaderCircle,
+  Paperclip,
   PanelRight,
   Send,
   Square,
   Wrench,
+  X,
 } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { cn } from "@/lib/utils";
 import { fetchModels, isElectron, pickDefaultModel } from "@/lib/opencode";
 import type { ThreadMessage, ThreadsApi } from "@/lib/threads";
+import { collectAttachments, withAttachments, type Attachment } from "./attachments";
 
 const T3ModelPicker = lazy(() => import("./t3-model-picker"));
+
+const mdComponents = {
+  pre: ({ children }: ComponentPropsWithoutRef<"pre">) => (
+    <pre className="my-2 overflow-x-auto rounded-lg bg-secondary/70 p-3 font-mono text-xs leading-5">
+      {children}
+    </pre>
+  ),
+  code: ({ className, children }: ComponentPropsWithoutRef<"code">) => {
+    const block = /language-/.test(className ?? "");
+    return (
+      <code className={block ? undefined : "rounded bg-secondary px-1 py-0.5 font-mono text-[12px]"}>
+        {children}
+      </code>
+    );
+  },
+  a: ({ href, children }: ComponentPropsWithoutRef<"a">) => (
+    <a
+      href={href}
+      className="text-primary underline underline-offset-2"
+      onClick={(e) => {
+        if (href) {
+          e.preventDefault();
+          window.open(href, "_blank");
+        }
+      }}
+    >
+      {children}
+    </a>
+  ),
+  p: ({ children }: ComponentPropsWithoutRef<"p">) => <p className="my-1.5 leading-6">{children}</p>,
+  h1: ({ children }: ComponentPropsWithoutRef<"h1">) => (
+    <h1 className="mb-1.5 mt-3 text-[15px] font-semibold">{children}</h1>
+  ),
+  h2: ({ children }: ComponentPropsWithoutRef<"h2">) => (
+    <h2 className="mb-1.5 mt-3 text-sm font-semibold">{children}</h2>
+  ),
+  h3: ({ children }: ComponentPropsWithoutRef<"h3">) => (
+    <h3 className="mb-1 mt-2.5 text-[13px] font-semibold">{children}</h3>
+  ),
+  ul: ({ children }: ComponentPropsWithoutRef<"ul">) => (
+    <ul className="my-1.5 list-disc space-y-0.5 pl-5">{children}</ul>
+  ),
+  ol: ({ children }: ComponentPropsWithoutRef<"ol">) => (
+    <ol className="my-1.5 list-decimal space-y-0.5 pl-5">{children}</ol>
+  ),
+  li: ({ children }: ComponentPropsWithoutRef<"li">) => <li className="leading-6">{children}</li>,
+  blockquote: ({ children }: ComponentPropsWithoutRef<"blockquote">) => (
+    <blockquote className="my-2 border-l-2 border-border pl-3 text-muted-foreground">{children}</blockquote>
+  ),
+};
 
 /**
  * T3-style chat page: conversation timeline (thinking / tool / text
  * streaming from the OpenCode backend), docked composer with the exact
- * T3 model/provider picker, and subagent spawning. The threads pane
- * stays on the right (exact T3 thread rows, running vs previous).
+ * T3 model/provider picker. Subagents are spawned by the main agent
+ * itself (its task tool / child sessions become child threads).
+ * The conversation list lives on the left; details on the right.
  */
 export function T3ChatView({
   threadsApi,
@@ -36,13 +100,17 @@ export function T3ChatView({
   onToggleThreads: () => void;
   runningNow: number;
 }) {
-  const { threads, createThread, sendToThread, abortThread, spawnSubagent } = threadsApi;
+  const { threads, createThread, sendToThread, abortThread } = threadsApi;
   const [draft, setDraft] = useState("");
   const [model, setModel] = useState("");
   const [models, setModels] = useState<string[]>([]);
-  const [subagentMode, setSubagentMode] = useState(false);
-  const [collapsedThinking, setCollapsedThinking] = useState<ReadonlySet<string>>(new Set());
+  const [openThinking, setOpenThinking] = useState<ReadonlySet<string>>(new Set());
+  const [closedThinking, setClosedThinking] = useState<ReadonlySet<string>>(new Set());
+  const [expandedTools, setExpandedTools] = useState<ReadonlySet<string>>(new Set());
+  const [attachments, setAttachments] = useState<Attachment[]>([]);
+  const [now, setNow] = useState(() => Date.now());
   const scrollRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let alive = true;
@@ -69,20 +137,39 @@ export function T3ChatView({
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
   }, [active?.messages.length, active?.messages.at(-1)?.text]);
 
+  const isRunning = active?.status === "running";
+  useEffect(() => {
+    if (!isRunning) return;
+    const id = window.setInterval(() => setNow(Date.now()), 500);
+    return () => window.clearInterval(id);
+  }, [isRunning]);
+
   function send() {
     const text = draft.trim();
     if (!text) return;
-    if (subagentMode && active) {
-      const childId = spawnSubagent(active.id, text, model || undefined);
-      onSelectThread(childId);
-      setSubagentMode(false);
-    } else if (active) {
-      sendToThread(active.id, text, model || undefined);
+    const prepared = withAttachments(text, attachments);
+    if (active) {
+      sendToThread(active.id, prepared.prompt, model || undefined, prepared.files);
     } else {
-      const id = createThread({ prompt: text, ...(model ? { model } : {}) });
+      const id = createThread({ ...(model ? { model } : {}) });
       onSelectThread(id);
+      sendToThread(id, prepared.prompt, model || undefined, prepared.files);
     }
     setDraft("");
+    setAttachments([]);
+  }
+
+  function onFiles(chosen: FileList | null) {
+    if (!chosen || chosen.length === 0) return;
+    void collectAttachments(chosen).then((atts) =>
+      setAttachments((prev) => [...prev, ...atts]),
+    );
+  }
+
+  function stopAll() {
+    for (const t of threads) {
+      if (t.status === "running") abortThread(t.id);
+    }
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
@@ -92,8 +179,26 @@ export function T3ChatView({
     }
   }
 
-  function toggleThinking(id: string) {
-    setCollapsedThinking((prev) => {
+  function toggleThinking(id: string, currentlyCollapsed: boolean) {
+    if (currentlyCollapsed) {
+      setOpenThinking((prev) => new Set(prev).add(id));
+      setClosedThinking((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+    } else {
+      setClosedThinking((prev) => new Set(prev).add(id));
+      setOpenThinking((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+    }
+  }
+
+  function toggleTool(id: string) {
+    setExpandedTools((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
@@ -103,18 +208,39 @@ export function T3ChatView({
 
   const renderMessage = (m: ThreadMessage) => {
     if (m.role === "tool") {
+      const expanded = expandedTools.has(m.id);
       return (
-        <div
-          key={m.id}
-          className="flex items-center gap-2 rounded-md border bg-secondary/60 px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground"
-        >
-          <Wrench className="size-3.5 shrink-0" />
-          <span className="truncate">{m.text}</span>
-          <span className="ml-auto shrink-0">{m.time}</span>
+        <div key={m.id}>
+          <div
+            className={cn(
+              "flex items-center gap-2 rounded-md border bg-secondary/60 px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground",
+              m.output && "cursor-pointer",
+            )}
+            onClick={m.output ? () => toggleTool(m.id) : undefined}
+            role={m.output ? "button" : undefined}
+            aria-expanded={m.output ? expanded : undefined}
+          >
+            <Wrench className="size-3.5 shrink-0" />
+            <span className="truncate">{m.text}</span>
+            {m.output &&
+              (expanded ? (
+                <ChevronDown className="ml-auto size-3.5 shrink-0" />
+              ) : (
+                <ChevronRight className="ml-auto size-3.5 shrink-0" />
+              ))}
+            <span className={cn("shrink-0", m.output && "ml-0")}>{m.time}</span>
+          </div>
+          {expanded && m.output && (
+            <pre className="mt-1 max-h-64 overflow-auto whitespace-pre-wrap rounded-md bg-secondary/40 px-2.5 py-2 font-mono text-[11px] leading-5 text-muted-foreground">
+              {m.output}
+            </pre>
+          )}
         </div>
       );
     }
     if (m.role === "system") {
+      // Legacy stored step markers are not conversation content.
+      if (m.text.startsWith("step_")) return null;
       return (
         <p key={m.id} className="font-mono text-[11px] text-muted-foreground">
           {m.text}
@@ -122,17 +248,22 @@ export function T3ChatView({
       );
     }
     if (m.role === "thinking") {
-      const collapsed = collapsedThinking.has(m.id);
+      const settled = m.endedAt !== undefined;
+      const collapsed = settled ? !openThinking.has(m.id) : closedThinking.has(m.id);
+      const durSec = m.ts ? Math.max(0, Math.round(((m.endedAt ?? now) - m.ts) / 1000)) : null;
+      const label = settled
+        ? `Thought for ${durSec ?? 0}s`
+        : `Thinking${durSec !== null && durSec > 0 ? ` · ${durSec}s` : "…"}`;
       return (
         <div key={m.id} className="rounded-md px-2.5 py-2 text-muted-foreground">
           <button
             type="button"
-            onClick={() => toggleThinking(m.id)}
+            onClick={() => toggleThinking(m.id, collapsed)}
             aria-expanded={!collapsed}
             className="mb-1 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider hover:text-foreground"
           >
             {collapsed ? <ChevronRight className="size-3" /> : <ChevronDown className="size-3" />}
-            Thinking · {m.time}
+            {label}
           </button>
           {!collapsed && (
             <p className="whitespace-pre-wrap text-[12px] italic leading-5">{m.text}</p>
@@ -153,8 +284,10 @@ export function T3ChatView({
       );
     }
     return (
-      <article key={m.id}>
-        <p className="whitespace-pre-wrap text-[13px] leading-5 text-foreground/90">{m.text}</p>
+      <article key={m.id} className="text-[13px] leading-6 text-foreground/90">
+        <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
+          {m.text}
+        </ReactMarkdown>
       </article>
     );
   };
@@ -175,23 +308,30 @@ export function T3ChatView({
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onToggleThreads}
-          aria-pressed={threadsOpen}
-          className={cn(
-            "flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-primary transition-colors hover:bg-primary/10",
-            threadsOpen && "bg-primary/10",
-          )}
-        >
-          <PanelRight className="size-4" />
-          Threads
+        <div className="flex shrink-0 items-center gap-1.5">
           {runningNow > 0 && (
-            <span className="rounded-full bg-success px-1.5 py-px text-[9px] font-bold text-white">
-              {runningNow}
-            </span>
+            <button
+              type="button"
+              onClick={stopAll}
+              className="flex h-8 items-center gap-1.5 rounded-md border border-destructive/40 px-2.5 text-xs font-medium text-destructive transition-colors hover:bg-destructive/10"
+            >
+              <Square className="size-3.5" />
+              Stop all ({runningNow})
+            </button>
           )}
-        </button>
+          <button
+            type="button"
+            onClick={onToggleThreads}
+            aria-pressed={threadsOpen}
+            className={cn(
+              "flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-primary transition-colors hover:bg-primary/10",
+              threadsOpen && "bg-primary/10",
+            )}
+          >
+            <PanelRight className="size-4" />
+            Details
+          </button>
+        </div>
       </header>
 
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
@@ -203,8 +343,8 @@ export function T3ChatView({
               </span>
               <h2 className="mt-4 text-base font-semibold">What should we build?</h2>
               <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-                Start a conversation with the local OpenCode agent. Pick a model below, or spawn a
-                subagent to work in parallel.
+                Start a conversation with the local OpenCode agent. Pick a model below — the agent
+                can spawn subagents in parallel when a task needs them.
               </p>
             </div>
           ) : (
@@ -221,17 +361,47 @@ export function T3ChatView({
       <div className="shrink-0 px-4 pb-4 pt-2 sm:px-6">
         <div className="mx-auto w-full max-w-3xl">
           <div className="rounded-xl border bg-background shadow-xs focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/10">
+            {attachments.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 px-3 pt-2">
+                {attachments.map((a, i) => (
+                  <span
+                    key={`${a.name}-${i}`}
+                    className="inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-0.5 text-[11px] text-muted-foreground"
+                  >
+                    <Paperclip className="size-3" />
+                    <span className="max-w-40 truncate">{a.name}</span>
+                    <button
+                      type="button"
+                      aria-label={`Remove ${a.name}`}
+                      onClick={() => setAttachments((prev) => prev.filter((_, j) => j !== i))}
+                      className="hover:text-foreground"
+                    >
+                      <X className="size-3" />
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple
+              className="hidden"
+              aria-label="Attach files"
+              onChange={(e) => {
+                onFiles(e.target.files);
+                e.target.value = "";
+              }}
+            />
             <textarea
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={onKeyDown}
               aria-label="Message OpenCode"
               placeholder={
-                subagentMode
-                  ? "Describe the subagent's task… (Enter spawns it)"
-                  : active
-                    ? `Message ${active.title}… (Enter to send)`
-                    : "Start a new conversation… (Enter to send)"
+                active
+                  ? `Message ${active.title}… (Enter to send)`
+                  : "Start a new conversation… (Enter to send)"
               }
               rows={2}
               className="max-h-36 min-h-14 w-full resize-none bg-transparent px-3.5 py-3 text-sm leading-5 outline-hidden placeholder:text-muted-foreground"
@@ -239,17 +409,12 @@ export function T3ChatView({
             <div className="flex items-center gap-1.5 border-t px-2 py-1.5">
               <button
                 type="button"
-                onClick={() => setSubagentMode((v) => !v)}
-                aria-pressed={subagentMode}
-                disabled={!active}
-                title="Spawn a subagent thread from this conversation"
-                className={cn(
-                  "flex h-7 items-center gap-1.5 rounded-md px-2 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground disabled:opacity-40",
-                  subagentMode && "bg-primary/10 text-primary hover:bg-primary/10 hover:text-primary",
-                )}
+                onClick={() => fileInputRef.current?.click()}
+                aria-label="Attach files"
+                title="Attach files"
+                className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >
-                <Bot className="size-3.5" />
-                Subagent
+                <Paperclip className="size-4" />
               </button>
               <Suspense
                 fallback={<span className="px-1 font-mono text-[11px] text-muted-foreground">{model || "model…"}</span>}

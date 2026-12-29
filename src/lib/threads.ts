@@ -7,6 +7,9 @@ export type ThreadMessage = {
   role: "user" | "assistant" | "thinking" | "tool" | "system";
   text: string;
   time: string;
+  ts?: number;
+  output?: string;
+  endedAt?: number;
 };
 
 export type Thread = {
@@ -17,6 +20,8 @@ export type Thread = {
   cwd?: string;
   /** Set when this thread was spawned as a subagent of another thread. */
   parentThreadId?: string;
+  tokensIn?: number;
+  tokensOut?: number;
   status: "running" | "idle" | "error";
   createdAt: number;
   updatedAt: number;
@@ -50,12 +55,35 @@ export function useThreads() {
     setThreads((prev) => prev.map((t) => (t.id === id ? fn(t) : t)));
   }, [setThreads]);
 
+  const threadsRef = useRef<Thread[]>(threads);
+  useEffect(() => {
+    threadsRef.current = threads;
+  }, [threads]);
+
+  const closeThinking = (messages: ThreadMessage[]): ThreadMessage[] => {
+    const last = messages[messages.length - 1];
+    if (last?.role === "thinking" && !last.endedAt) {
+      return [...messages.slice(0, -1), { ...last, endedAt: Date.now() }];
+    }
+    return messages;
+  };
+
   const appendMessage = useCallback(
-    (threadId: string, role: ThreadMessage["role"], text: string) => {
+    (threadId: string, role: ThreadMessage["role"], text: string, output?: string) => {
       patch(threadId, (t) => ({
         ...t,
         updatedAt: Date.now(),
-        messages: [...t.messages, { id: uid("m"), role, text, time: timeOf(Date.now()) }],
+        messages: [
+          ...(role === "thinking" ? t.messages : closeThinking(t.messages)),
+          {
+            id: uid("m"),
+            role,
+            text,
+            time: timeOf(Date.now()),
+            ts: Date.now(),
+            ...(output ? { output } : {}),
+          },
+        ],
       }));
     },
     [patch],
@@ -64,12 +92,12 @@ export function useThreads() {
   const streamText = useCallback(
     (threadId: string, text: string, role: "assistant" | "thinking" = "assistant") => {
       patch(threadId, (t) => {
-        const messages = [...t.messages];
+        const messages = role === "thinking" ? [...t.messages] : closeThinking([...t.messages]);
         const last = messages[messages.length - 1];
         if (last?.role === role) {
           messages[messages.length - 1] = { ...last, text: last.text + text };
         } else {
-          messages.push({ id: uid("m"), role, text, time: timeOf(Date.now()) });
+          messages.push({ id: uid("m"), role, text, time: timeOf(Date.now()), ts: Date.now() });
         }
         return { ...t, updatedAt: Date.now(), messages };
       });
@@ -77,8 +105,61 @@ export function useThreads() {
     [patch],
   );
 
+  // Subagents are spawned by the main agent (its task/subagent tool calls and
+  // child OpenCode sessions), never by the user directly: child sessions
+  // routed by sessionID become child threads under their parent.
+  const findOrCreateChildThread = useCallback(
+    (parentId: string, sessionId?: string, title?: string): string => {
+      const all = threadsRef.current;
+      const parent = all.find((t) => t.id === parentId);
+      const existing =
+        all.find((t) => t.parentThreadId === parentId && sessionId && t.sessionId === sessionId) ??
+        (!sessionId
+          ? all.find((t) => t.parentThreadId === parentId && t.status === "running" && !t.sessionId)
+          : undefined);
+      if (existing) return existing.id;
+      const child: Thread = {
+        id: uid("thread"),
+        title: title?.trim() ? title.trim().slice(0, 64) : "Subagent",
+        parentThreadId: parentId,
+        ...(sessionId ? { sessionId } : {}),
+        ...(parent?.cwd ? { cwd: parent.cwd } : {}),
+        ...(parent?.model ? { model: parent.model } : {}),
+        status: "running",
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        unread: false,
+        tokensIn: 0,
+        tokensOut: 0,
+        messages: [],
+      };
+      threadsRef.current = [child, ...all];
+      setThreads((prev) => (prev.some((t) => t.id === child.id) ? prev : [child, ...prev]));
+      return child.id;
+    },
+    [setThreads],
+  );
+
+  const resolveEventThread = useCallback(
+    (parentId: string, eventSessionId?: string): string => {
+      if (!eventSessionId) return parentId;
+      const parent = threadsRef.current.find((t) => t.id === parentId);
+      if (!parent) return parentId;
+      if (!parent.sessionId) {
+        patch(parentId, (t) => ({ ...t, sessionId: eventSessionId }));
+        threadsRef.current = threadsRef.current.map((t) =>
+          t.id === parentId ? { ...t, sessionId: eventSessionId } : t,
+        );
+        return parentId;
+      }
+      if (eventSessionId === parent.sessionId) return parentId;
+      return findOrCreateChildThread(parentId, eventSessionId);
+    },
+    [findOrCreateChildThread, patch],
+  );
+
   const sendToThread = useCallback(
-    (threadId: string, prompt: string, model?: string) => {
+    (threadId: string, prompt: string, model?: string, files?: string[]) => {
       const trimmed = prompt.trim();
       if (!trimmed) return;
       const wasEmpty = (threads.find((t) => t.id === threadId)?.messages.length ?? 0) === 0;
@@ -100,34 +181,59 @@ export function useThreads() {
           ...(runModel ? { model: runModel } : {}),
           ...(thread?.cwd ? { cwd: thread.cwd } : {}),
           ...(thread?.title ? { title: thread.title } : {}),
+          ...(files && files.length > 0 ? { files } : {}),
         },
         (event: OpenCodeEvent) => {
+          const targetId = resolveEventThread(threadId, event.sessionId);
           if (event.type === "text" && event.text) {
-            streamText(threadId, event.text);
+            streamText(targetId, event.text);
           } else if (event.type === "thinking" && event.text) {
-            streamText(threadId, event.text, "thinking");
+            streamText(targetId, event.text, "thinking");
           } else if (event.type === "tool") {
-            appendMessage(threadId, "tool", event.tool ?? "tool call");
+            const toolName = event.tool ?? "tool call";
+            const isSubagentTool =
+              /subagent|task/i.test(toolName) || /subagent/i.test(event.text ?? "");
+            if (isSubagentTool && targetId === threadId) {
+              findOrCreateChildThread(threadId, undefined, event.text || "Subagent");
+            }
+            appendMessage(targetId, "tool", toolName, event.output);
           } else if (event.type === "step") {
-            appendMessage(threadId, "system", event.text ?? "step");
+            // Step markers are not conversation content; only accumulate usage.
+            if (event.tokens) {
+              patch(targetId, (t) => ({
+                ...t,
+                tokensIn: (t.tokensIn ?? 0) + (event.tokens?.input ?? 0),
+                tokensOut: (t.tokensOut ?? 0) + (event.tokens?.output ?? 0),
+              }));
+            }
+            if (event.text === "step_finish" && targetId !== threadId) {
+              patch(targetId, (t) => ({ ...t, status: "idle", updatedAt: Date.now() }));
+            }
           } else if (event.type === "done") {
             cancels.current.delete(threadId);
             patch(threadId, (t) => ({
               ...t,
               status: "idle",
               updatedAt: Date.now(),
+              messages: closeThinking(t.messages),
               ...(event.sessionId ? { sessionId: event.sessionId } : {}),
             }));
+            // Any still-running children of this run settle with it.
+            for (const child of threadsRef.current) {
+              if (child.parentThreadId === threadId && child.status === "running") {
+                patch(child.id, (t) => ({ ...t, status: "idle", messages: closeThinking(t.messages) }));
+              }
+            }
           } else if (event.type === "error") {
             cancels.current.delete(threadId);
-            patch(threadId, (t) => ({ ...t, status: "error" }));
-            appendMessage(threadId, "system", `Run failed: ${event.error ?? "unknown error"}`);
+            patch(targetId, (t) => ({ ...t, status: "error" }));
+            appendMessage(targetId, "system", `Run failed: ${event.error ?? "unknown error"}`);
           }
         },
       );
       cancels.current.set(threadId, handle.cancel);
     },
-    [appendMessage, patch, streamText, threads],
+    [appendMessage, patch, streamText, threads, resolveEventThread, findOrCreateChildThread],
   );
 
   const createThread = useCallback(
@@ -142,6 +248,8 @@ export function useThreads() {
         createdAt: Date.now(),
         updatedAt: Date.now(),
         unread: false,
+        tokensIn: 0,
+        tokensOut: 0,
         messages: [],
       };
       setThreads((prev) => [thread, ...prev]);

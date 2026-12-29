@@ -67,6 +67,9 @@ ipcMain.handle("opencode:run", (event, req) => {
   if (req.sessionId) args.push("--session", String(req.sessionId));
   if (req.model) args.push("--model", String(req.model));
   if (req.title) args.push("--title", String(req.title));
+  if (Array.isArray(req.files)) {
+    for (const f of req.files) if (f) args.push("--file", String(f));
+  }
   args.push(String(req.prompt || ""));
   let child;
   try {
@@ -94,9 +97,9 @@ ipcMain.handle("opencode:run", (event, req) => {
     if (obj.sessionID || part.sessionID) sessionId = obj.sessionID || part.sessionID;
     if (type === "text" && (part.text || obj.text)) {
       emittedText = true;
-      send({ type: "text", text: part.text || obj.text });
+      send({ type: "text", text: part.text || obj.text, sessionId });
     } else if (type === "reasoning" && (part.text || obj.text)) {
-      send({ type: "thinking", text: part.text || obj.text });
+      send({ type: "thinking", text: part.text || obj.text, sessionId });
     } else if (type === "error") {
       // Provider/CLI failures arrive as error events; report once and stop
       // the run instead of leaving the thread hanging in "running".
@@ -104,15 +107,21 @@ ipcMain.handle("opencode:run", (event, req) => {
         errored = true;
         const message =
           (obj.error && (obj.error.message || obj.error.type)) || "OpenCode run failed";
-        send({ type: "error", error: String(message) });
+        send({ type: "error", error: String(message), sessionId });
         try {
           child.kill();
         } catch {}
       }
     } else if (/tool/.test(type)) {
-      send({ type: "tool", tool: part.tool || obj.tool || type, text: part.state?.title || obj.tool || "" });
+      send({
+        type: "tool",
+        tool: part.tool || obj.tool || type,
+        text: part.state?.title || obj.tool || "",
+        output: part.state?.output || obj.output,
+        sessionId,
+      });
     } else if (/step/.test(type)) {
-      send({ type: "step", text: type });
+      send({ type: "step", text: type, tokens: part.tokens || obj.tokens, sessionId });
     }
   };
   child.stdout.on("data", (d) => {
@@ -140,6 +149,35 @@ ipcMain.handle("opencode:run", (event, req) => {
     }
   });
   return { runId };
+});
+// ---------- Host / git info for the T3 details panel ----------
+ipcMain.handle("host:info", () => {
+  const os = require("os");
+  let username = "";
+  try {
+    username = os.userInfo().username || "";
+  } catch {}
+  return { hostname: os.hostname(), username };
+});
+ipcMain.handle("host:openPath", (_e, p) => {
+  const target = String(p || "");
+  if (target) shell.openPath(target).catch(() => undefined);
+  return true;
+});
+ipcMain.handle("git:diffstat", (_e, cwd) => {
+  const dir = String(cwd || process.cwd());
+  return new Promise((resolve) => {
+    execFile("git", ["-C", dir, "diff", "--shortstat", "HEAD"], { timeout: 15000, windowsHide: true }, (err, stdout) => {
+      if (err) return resolve({ available: false, insertions: 0, deletions: 0 });
+      const ins = stdout.match(/(\d+) insertion/);
+      const del = stdout.match(/(\d+) deletion/);
+      resolve({
+        available: true,
+        insertions: ins ? Number(ins[1]) : 0,
+        deletions: del ? Number(del[1]) : 0,
+      });
+    });
+  });
 });
 ipcMain.handle("opencode:abort", (_e, runId) => {
   const child = runs.get(runId);
