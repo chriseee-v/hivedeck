@@ -24,7 +24,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { cn } from "@/lib/utils";
 import { fetchModels, isElectron, pickDefaultModel } from "@/lib/opencode";
-import type { ThreadMessage, ThreadsApi } from "@/lib/threads";
+import type { PendingQuestion, ThreadMessage, ThreadsApi } from "@/lib/threads";
 import { collectAttachments, withAttachments, type Attachment } from "./attachments";
 import { startDesignDelegation } from "./design-delegate";
 
@@ -87,6 +87,126 @@ const mdComponents = {
  * itself (its task tool / child sessions become child threads).
  * The conversation list lives on the left; details on the right.
  */
+/** Interactive agent question (OpenCode serve form): options + custom answer. */
+function QuestionCard({
+  pending,
+  onSubmit,
+  onDismiss,
+}: {
+  pending: PendingQuestion;
+  onSubmit: (answer: Record<string, string | string[]>) => void;
+  onDismiss: () => void;
+}) {
+  const [selected, setSelected] = useState<Record<string, string[]>>({});
+  const [custom, setCustom] = useState<Record<string, string>>({});
+  const toggle = (key: string, value: string, multi: boolean) =>
+    setSelected((prev) =>
+      multi
+        ? {
+            ...prev,
+            [key]: prev[key]?.includes(value)
+              ? prev[key].filter((v) => v !== value)
+              : [...(prev[key] ?? []), value],
+          }
+        : { ...prev, [key]: [value] },
+    );
+  const submit = () => {
+    const answer: Record<string, string | string[]> = {};
+    for (const f of pending.fields) {
+      const c = (custom[f.key] ?? "").trim();
+      if (c) answer[f.key] = c;
+      else {
+        const s = selected[f.key] ?? [];
+        if (s.length) answer[f.key] = f.type === "multiselect" ? s : s.join(", ");
+      }
+    }
+    onSubmit(answer);
+  };
+  return (
+    <div className="mb-3 space-y-4 rounded-xl border border-primary/40 bg-card p-4 shadow-xs">
+      <div className="flex items-center gap-2">
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-primary">
+          Agent question
+        </span>
+        <span className="min-w-0 flex-1" />
+        <button
+          type="button"
+          aria-label="Dismiss question"
+          onClick={onDismiss}
+          className="flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        >
+          <X className="size-3.5" />
+        </button>
+      </div>
+      {pending.fields.map((f) => {
+        const multi = f.type === "multiselect";
+        const showCustom = f.custom === true || (f.options ?? []).length === 0;
+        return (
+          <div key={f.key} className="space-y-2">
+            {f.header && (
+              <span className="inline-block rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
+                {f.header}
+              </span>
+            )}
+            <p className="text-sm font-medium text-foreground">{f.question}</p>
+            {(f.options ?? []).length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {(f.options ?? []).map((o) => {
+                  const isSel = (selected[f.key] ?? []).includes(o.value);
+                  return (
+                    <button
+                      key={o.value}
+                      type="button"
+                      aria-pressed={isSel}
+                      onClick={() => toggle(f.key, o.value, multi)}
+                      className={cn(
+                        "rounded-lg border px-3 py-1.5 text-left text-sm transition-colors",
+                        isSel
+                          ? "border-primary bg-primary/10 text-primary"
+                          : "border-border bg-background text-foreground hover:bg-secondary",
+                      )}
+                    >
+                      <span className="font-medium">{o.label}</span>
+                      {o.description && o.description !== o.label && (
+                        <span className="block text-xs text-muted-foreground">{o.description}</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            {showCustom && (
+              <input
+                value={custom[f.key] ?? ""}
+                onChange={(e) => setCustom((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                placeholder="Type your own answer…"
+                aria-label={`Custom answer for ${f.header || f.question}`}
+                className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm outline-hidden placeholder:text-muted-foreground focus:border-primary/50 focus:ring-2 focus:ring-primary/10"
+              />
+            )}
+          </div>
+        );
+      })}
+      <div className="flex items-center gap-2 pt-1">
+        <button
+          type="button"
+          onClick={submit}
+          className="h-9 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          Send answers
+        </button>
+        <button
+          type="button"
+          onClick={onDismiss}
+          className="h-9 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        >
+          Skip
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function T3ChatView({
   threadsApi,
   activeThreadId,
@@ -102,7 +222,15 @@ export function T3ChatView({
   onToggleThreads: () => void;
   runningNow: number;
 }) {
-  const { threads, createThread, sendToThread, abortThread, appendThreadMessage } = threadsApi;
+  const {
+    threads,
+    createThread,
+    sendToThread,
+    abortThread,
+    appendThreadMessage,
+    replyToQuestion,
+    rejectQuestion,
+  } = threadsApi;
   const [draft, setDraft] = useState("");
   const [model, setModel] = useState("");
   const [models, setModels] = useState<string[]>([]);
@@ -129,7 +257,7 @@ export function T3ChatView({
 
   const active =
     threads.find((t) => t.id === activeThreadId) ??
-    threads.find((t) => t.source !== "nerve") ??
+    threads.find((t) => t.source !== "nerve" && !t.parentThreadId) ??
     null;
   const children = active ? threads.filter((t) => t.parentThreadId === active.id) : [];
 
@@ -168,14 +296,14 @@ export function T3ChatView({
       const targetId = active?.id ?? createThread({ ...(model ? { model } : {}) });
       if (!active) onSelectThread(targetId);
       appendThreadMessage(targetId, "user", designBrief);
-      appendThreadMessage(targetId, "tool", "design agent");
+      appendThreadMessage(targetId, "tool", "Open Design");
       startDesignDelegation(designBrief, ({ projectName, html }) => {
         appendThreadMessage(
           targetId,
           "system",
           html
-            ? `Design agent created "${projectName}" — open the Design tab to view it.`
-            : `Design agent failed for "${projectName}".`,
+            ? `Open Design created "${projectName}" - open the Design tab to view it.`
+            : `Open Design failed for "${projectName}".`,
         );
       });
       setDraft("");
@@ -396,6 +524,13 @@ export function T3ChatView({
 
       <div className="shrink-0 px-4 pb-4 pt-2 sm:px-6">
         <div className="mx-auto w-full max-w-3xl">
+          {active?.pendingQuestion && (
+            <QuestionCard
+              pending={active.pendingQuestion}
+              onSubmit={(answer) => replyToQuestion(active.id, answer)}
+              onDismiss={() => rejectQuestion(active.id)}
+            />
+          )}
           <div className="rounded-xl border bg-background shadow-xs focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/10">
             {attachments.length > 0 && (
               <div className="flex flex-wrap gap-1.5 px-3 pt-2">

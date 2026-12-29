@@ -13,8 +13,8 @@ function opencodeCmd() {
 function spawnOpencode(args, opts = {}) {
   // stdin must be ignored: with an open pipe stdin, `opencode run` waits
   // for EOF before emitting anything (the prompt travels via argv instead).
-  const env = { ...process.env };
-  delete env.ELECTRON_RUN_AS_NODE;
+  const env = opts.env ? { ...opts.env } : { ...process.env };
+  if (!opts.env) delete env.ELECTRON_RUN_AS_NODE;
   const stdio = ["ignore", "pipe", "pipe"];
   // .cmd shims on Windows need a shell; args are quoted for cmd.exe.
   if (isWin) {
@@ -44,6 +44,289 @@ function execOpencode(args, timeout = 20000) {
 
 const runs = new Map(); // runId -> child
 
+// ---------- OpenCode serve (preferred run path) ----------
+// Long-lived `opencode serve` gives us the HTTP/SSE API the CLI run mode
+// lacks: interactive question (form) prompts, permission replies, and
+// structured streaming. Falls back to CLI spawn when unavailable.
+const crypto = require("crypto");
+const net = require("net");
+let ocServe = null; // { base, password, child, ready: Promise<boolean> }
+const serveRuns = new Map(); // runId -> { sessionId, win }
+const sessionRuns = new Map(); // sessionID -> runId (includes subagent children)
+const serveToolNames = new Map(); // tool call id -> tool name
+const reasoningSeen = new Set(); // `${sessionID}:${assistantMessageID}:${ordinal}` streamed via delta
+
+function serveAuth(password) {
+  return "Basic " + Buffer.from(`opencode:${password}`).toString("base64");
+}
+
+async function serveRequest(method, pathStr, body, directory) {
+  if (!ocServe) throw new Error("opencode serve unavailable");
+  const headers = { Authorization: serveAuth(ocServe.password) };
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (directory) headers["x-opencode-directory"] = directory;
+  const res = await fetch(ocServe.base + pathStr, {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const text = await res.text();
+  let json = null;
+  try {
+    json = JSON.parse(text);
+  } catch {}
+  return { ok: res.ok, status: res.status, json, text };
+}
+
+function freePort() {
+  return new Promise((resolve, reject) => {
+    const s = net.createServer();
+    s.on("error", reject);
+    s.listen(0, "127.0.0.1", () => {
+      const p = s.address().port;
+      s.close(() => resolve(p));
+    });
+  });
+}
+
+async function ensureServe() {
+  if (ocServe) {
+    if (await ocServe.ready) return ocServe;
+    ocServe = null;
+  }
+  const password = crypto.randomBytes(24).toString("base64url");
+  let port;
+  try {
+    port = await freePort();
+  } catch {
+    return null;
+  }
+  const env = { ...process.env };
+  delete env.ELECTRON_RUN_AS_NODE;
+  delete env.OPENCODE_SERVER_PASSWORD; // 1.x var; v2 reads OPENCODE_PASSWORD
+  env.OPENCODE_PASSWORD = password;
+  let child;
+  try {
+    child = spawnOpencode(["serve", "--port", String(port), "--hostname", "127.0.0.1"], { env });
+  } catch {
+    return null;
+  }
+  const base = `http://127.0.0.1:${port}`;
+  const ready = (async () => {
+    const deadline = Date.now() + 20000;
+    while (Date.now() < deadline) {
+      try {
+        const res = await fetch(base + "/api/global/health", {
+          headers: { Authorization: serveAuth(password) },
+        });
+        if (res.ok) {
+          connectServeEvents(base, password);
+          return true;
+        }
+      } catch {}
+      await new Promise((r) => setTimeout(r, 400));
+    }
+    try {
+      child.kill();
+    } catch {}
+    return false;
+  })();
+  ocServe = { base, password, child, ready };
+  return (await ready) ? ocServe : null;
+}
+
+function connectServeEvents(base, password) {
+  (async () => {
+    try {
+      const res = await fetch(base + "/api/event", {
+        headers: { Authorization: serveAuth(password), Accept: "text/event-stream" },
+      });
+      if (!res.ok || !res.body) return;
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let buf = "";
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let idx;
+        while ((idx = buf.indexOf("\n\n")) >= 0) {
+          const frame = buf.slice(0, idx);
+          buf = buf.slice(idx + 2);
+          const data = frame
+            .split("\n")
+            .filter((l) => l.startsWith("data:"))
+            .map((l) => l.slice(5).trimStart())
+            .join("\n");
+          if (!data) continue;
+          try {
+            routeServeEvent(JSON.parse(data));
+          } catch {}
+        }
+      }
+    } catch {}
+  })();
+}
+
+function routeServeEvent(evt) {
+  const type = evt.type || "";
+  const props = evt.properties || evt.data || {};
+  const sessionId = props.sessionID || props.sessionId || props.form?.sessionID || undefined;
+  // Subagent sessions: learn parentage from session.created so their events
+  // route to the parent run (renderer then files them under the child thread).
+  if (type === "session.created") {
+    const sess = props.session || props;
+    const childId = sess && sess.id;
+    const parentId = sess && sess.parentID;
+    if (childId && parentId && sessionRuns.has(parentId)) {
+      sessionRuns.set(childId, sessionRuns.get(parentId));
+    }
+    return;
+  }
+  let runId = sessionId ? sessionRuns.get(sessionId) : undefined;
+  if (!runId && sessionRuns.size === 1) runId = [...sessionRuns.values()][0];
+  if (!runId) return;
+  const entry = serveRuns.get(runId);
+  const win = entry && entry.win;
+  const send = (payload) => {
+    if (win && !win.isDestroyed()) win.webContents.send("opencode:event", { runId, ...payload });
+  };
+  const finishRun = () => {
+    serveRuns.delete(runId);
+    for (const [sid, rid] of [...sessionRuns.entries()]) {
+      if (rid === runId) sessionRuns.delete(sid);
+    }
+  };
+
+  if (type === "session.text.delta" && typeof props.delta === "string") {
+    send({ type: "text", text: props.delta, sessionId });
+  } else if (type === "session.reasoning.delta" && typeof props.delta === "string") {
+    reasoningSeen.add(`${sessionId}:${props.assistantMessageID}:${props.ordinal ?? 0}`);
+    send({ type: "thinking", text: props.delta, sessionId });
+  } else if (type === "session.reasoning.ended" && typeof props.text === "string" && props.text) {
+    const key = `${sessionId}:${props.assistantMessageID}:${props.ordinal ?? 0}`;
+    if (!reasoningSeen.has(key)) send({ type: "thinking", text: props.text, sessionId });
+  } else if (type === "session.tool.input.started" && props.id) {
+    if (props.name) serveToolNames.set(props.id, props.name);
+    send({ type: "tool", tool: props.name || "tool", toolCallId: props.id, sessionId });
+  } else if (type === "session.tool.called" && props.id) {
+    const name = serveToolNames.get(props.id) || props.name || "tool";
+    send({ type: "tool", tool: name, toolCallId: props.id, sessionId });
+  } else if (type === "session.tool.success" || type === "session.tool.failed") {
+    const name = serveToolNames.get(props.id) || props.name || "tool";
+    const output = Array.isArray(props.content)
+      ? props.content.map((c) => (typeof c?.text === "string" ? c.text : "")).join("")
+      : typeof props.error === "string"
+        ? props.error
+        : undefined;
+    send({
+      type: "tool",
+      tool: name,
+      toolCallId: props.id,
+      ...(output ? { output } : {}),
+      sessionId,
+    });
+    if (props.id) serveToolNames.delete(props.id);
+  } else if (type === "session.step.ended") {
+    send({
+      type: "step",
+      text: "step_finish",
+      tokens: props.tokens
+        ? { input: props.tokens.input, output: props.tokens.output, reasoning: props.tokens.reasoning }
+        : undefined,
+      sessionId,
+    });
+  } else if (type === "form.created" && props.form) {
+    const form = props.form;
+    send({
+      type: "question",
+      question: {
+        id: form.id,
+        sessionId: form.sessionID || sessionId,
+        title: form.title || "",
+        fields: (form.fields || []).map((f) => ({
+          key: f.key,
+          header: f.title || "",
+          question: f.description || f.title || "",
+          type: f.type || "string",
+          options: (f.options || []).map((o) => ({
+            label: o.label || o.value,
+            description: o.description || undefined,
+            value: o.value,
+          })),
+          custom: f.custom === true,
+          required: f.required === true,
+        })),
+      },
+      sessionId,
+    });
+  } else if (type === "form.replied" || type === "form.cancelled") {
+    send({ type: "questionDone", questionId: props.id, sessionId });
+  } else if (type === "permission.asked") {
+    // Parity with `opencode run --auto`: approve once, never block the run.
+    const requestId = props.id || props.requestID;
+    if (sessionId && requestId) {
+      serveRequest("POST", `/api/session/${sessionId}/permission/${requestId}/reply`, {
+        decision: "once",
+      }).catch(() => undefined);
+    }
+  } else if (type === "session.execution.succeeded") {
+    send({ type: "done", sessionId });
+    finishRun();
+  } else if (type === "session.execution.failed" || type === "session.error") {
+    const message =
+      (props.error && (props.error.message || props.error.data?.message)) || "OpenCode run failed";
+    send({ type: "error", error: String(message), sessionId });
+    finishRun();
+  }
+}
+
+async function startServeRun(req, send, runId, win) {
+  if (!(await ensureServe())) return false;
+  const directory = req.cwd ? String(req.cwd) : process.cwd();
+  let sessionId = req.sessionId ? String(req.sessionId) : undefined;
+  if (!sessionId) {
+    const created = await serveRequest(
+      "POST",
+      "/api/session",
+      { title: req.title ? String(req.title) : "Hivedeck thread" },
+      directory,
+    );
+    sessionId = created.json?.data?.id || created.json?.id;
+    if (!sessionId) return false;
+  }
+  sessionRuns.set(sessionId, runId);
+  serveRuns.set(runId, { sessionId, win });
+  const body = { text: String(req.prompt || "") };
+  if (req.model) {
+    const modelStr = String(req.model);
+    const slash = modelStr.indexOf("/");
+    if (slash > 0) {
+      body.model = { providerID: modelStr.slice(0, slash), modelID: modelStr.slice(slash + 1) };
+    }
+  }
+  if (Array.isArray(req.files) && req.files.length) {
+    body.files = req.files.filter(Boolean).map((f) => ({ uri: String(f) }));
+  }
+  try {
+    const resp = await serveRequest("POST", `/api/session/${sessionId}/prompt`, body, directory);
+    if (!resp.ok) {
+      send({
+        type: "error",
+        error: `OpenCode serve prompt failed (${resp.status}): ${resp.json?.message || resp.text.slice(0, 200)}`,
+        sessionId,
+      });
+      serveRuns.delete(runId);
+      sessionRuns.delete(sessionId);
+    }
+  } catch (e) {
+    send({ type: "error", error: String(e && e.message ? e.message : e), sessionId });
+    serveRuns.delete(runId);
+    sessionRuns.delete(sessionId);
+  }
+  return true;
+}
+
 ipcMain.handle("opencode:status", async () => {
   const out = await execOpencode(["--version"], 8000);
   const version = out.trim().split(/\r?\n/)[0];
@@ -67,12 +350,17 @@ ipcMain.handle("opencode:sessions", async () => {
   const out = await execOpencode(["session", "list"], 30000);
   return out.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).slice(0, 100);
 });
-ipcMain.handle("opencode:run", (event, req) => {
+ipcMain.handle("opencode:run", async (event, req) => {
   const runId = typeof req.runId === "string" && req.runId ? req.runId : `run-${Date.now()}`;
   const win = BrowserWindow.fromWebContents(event.sender);
   const send = (payload) => {
     if (win && !win.isDestroyed()) win.webContents.send("opencode:event", { runId, ...payload });
   };
+  // Preferred path: long-lived serve API (interactive questions work).
+  // Falls back to CLI spawn below when serve cannot start.
+  try {
+    if (await startServeRun(req, send, runId, win)) return { runId };
+  } catch {}
   const args = ["run", "--format", "json", "--auto"];
   if (req.sessionId) args.push("--session", String(req.sessionId));
   if (req.model) args.push("--model", String(req.model));
@@ -189,7 +477,16 @@ ipcMain.handle("git:diffstat", (_e, cwd) => {
     });
   });
 });
-ipcMain.handle("opencode:abort", (_e, runId) => {
+ipcMain.handle("opencode:abort", async (_e, runId) => {
+  const sr = serveRuns.get(runId);
+  if (sr) {
+    try {
+      await serveRequest("POST", `/api/session/${sr.sessionId}/abort`, {});
+    } catch {}
+    serveRuns.delete(runId);
+    sessionRuns.delete(sr.sessionId);
+    return true;
+  }
   const child = runs.get(runId);
   if (!child) return false;
   try {
@@ -198,6 +495,34 @@ ipcMain.handle("opencode:abort", (_e, runId) => {
   } catch {
     return false;
   }
+});
+ipcMain.handle("opencode:questionReply", async (_e, req) => {
+  try {
+    const resp = await serveRequest(
+      "POST",
+      `/api/session/${req.sessionId}/form/${req.formId}/reply`,
+      { answer: req.answer || {} },
+    );
+    return { ok: resp.ok, status: resp.status };
+  } catch (e) {
+    return { ok: false, error: String(e && e.message ? e.message : e) };
+  }
+});
+ipcMain.handle("opencode:questionReject", async (_e, req) => {
+  try {
+    const resp = await serveRequest(
+      "DELETE",
+      `/api/session/${req.sessionId}/form/${req.formId}`,
+    );
+    return { ok: resp.ok, status: resp.status };
+  } catch (e) {
+    return { ok: false, error: String(e && e.message ? e.message : e) };
+  }
+});
+app.on("before-quit", () => {
+  try {
+    ocServe?.child?.kill();
+  } catch {}
 });
 
 // ---------- Embedded browser (WebContentsView, from hive.ai desktop) ----------

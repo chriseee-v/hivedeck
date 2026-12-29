@@ -66,10 +66,13 @@ export function T3Sidebar({
 
   const matches = (t: Thread) =>
     !query.trim() || t.title.toLowerCase().includes(query.trim().toLowerCase());
+  // Orphans (parent deleted) surface as roots instead of vanishing.
+  const isRoot = (t: Thread) =>
+    !t.parentThreadId || !threads.some((p) => p.id === t.parentThreadId);
   const running = useMemo(
     () =>
       threads.filter(
-        (t) => !t.parentThreadId && t.source !== "nerve" && t.status === "running" && matches(t),
+        (t) => isRoot(t) && t.source !== "nerve" && t.status === "running" && matches(t),
       ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [threads, query],
@@ -77,7 +80,7 @@ export function T3Sidebar({
   const previous = useMemo(
     () =>
       threads.filter(
-        (t) => !t.parentThreadId && t.source !== "nerve" && t.status !== "running" && matches(t),
+        (t) => isRoot(t) && t.source !== "nerve" && t.status !== "running" && matches(t),
       ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [threads, query],

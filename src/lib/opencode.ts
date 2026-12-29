@@ -8,15 +8,28 @@
  * In a plain browser there is no bridge, so a clearly-labelled demo
  * stream is used instead — no fake "live" claims.
  */
+export type QuestionField = {
+  key: string;
+  header: string;
+  question: string;
+  type?: string;
+  options?: { label: string; description?: string; value: string }[];
+  custom?: boolean;
+  required?: boolean;
+};
+
 export type OpenCodeEvent = {
   runId: string;
-  type: "text" | "thinking" | "tool" | "step" | "done" | "error";
+  type: "text" | "thinking" | "tool" | "step" | "done" | "error" | "question" | "questionDone";
   tokens?: { input?: number; output?: number; reasoning?: number };
   output?: string;
   text?: string;
   tool?: string;
+  toolCallId?: string;
   sessionId?: string;
   error?: string;
+  question?: { id: string; sessionId?: string; title?: string; fields: QuestionField[] };
+  questionId?: string;
 };
 
 export type BrowserBounds = { x: number; y: number; width: number; height: number };
@@ -52,6 +65,12 @@ export type HiveDeckBridge = {
   }) => Promise<{ runId: string }>;
   getPathForFile?: (file: File) => string;
   abortOpencode: (runId: string) => Promise<boolean>;
+  questionReply?: (req: {
+    sessionId: string;
+    formId: string;
+    answer: Record<string, string | string[]>;
+  }) => Promise<{ ok: boolean }>;
+  questionReject?: (req: { sessionId: string; formId: string }) => Promise<{ ok: boolean }>;
   hostInfo?: () => Promise<{ hostname: string; username: string }>;
   hostOpenPath?: (p: string) => Promise<boolean>;
   gitDiffstat?: (
@@ -177,11 +196,55 @@ export function runPrompt(
   const text = `Demo agent response (no Electron bridge detected).\n\nYou asked: ${prompt.slice(0, 280)}${prompt.length > 280 ? "…" : ""}\n\nRun the Electron app (\`npm run electron:dev\`) to execute this prompt for real with the local OpenCode CLI.`;
   let i = 0;
   let cancelled = false;
+  let askedDemoQuestion = false;
   const words = text.split(/(?<=\s)/);
   onEvent({ runId, type: "tool", tool: "demo:echo" });
   onEvent({ runId, type: "thinking", text: "Demo thinking: reading the request before answering. " });
+  let awaitingDemoAnswer = false;
   const timer = window.setInterval(() => {
     if (cancelled) return;
+    // Demo questions pause the stream until the user answers the card
+    // (replyToQuestion sets window.__demoQuestionAnswered).
+    if (awaitingDemoAnswer) {
+      if (!(window as unknown as { __demoQuestionAnswered?: boolean }).__demoQuestionAnswered) {
+        return;
+      }
+      awaitingDemoAnswer = false;
+      onEvent({ runId, type: "text", text: "Thanks — noted (demo). " });
+    }
+    // Demo-only: exercise the interactive question card without Electron.
+    if (
+      !askedDemoQuestion &&
+      i >= Math.floor(words.length / 2) &&
+      /\b(color|colour|choose|preference)\b/i.test(prompt)
+    ) {
+      askedDemoQuestion = true;
+      awaitingDemoAnswer = true;
+      (window as unknown as { __demoQuestionAnswered?: boolean }).__demoQuestionAnswered = false;
+      onEvent({
+        runId,
+        type: "question",
+        sessionId: opts.sessionId ?? "demo-session",
+        question: {
+          id: "demo-question-1",
+          sessionId: opts.sessionId ?? "demo-session",
+          title: "Questions",
+          fields: [
+            {
+              key: "q0",
+              header: "Color scheme",
+              question: "Which color scheme should I use?",
+              type: "string",
+              custom: true,
+              options: [
+                { label: "Sunset orange", description: "Warm orange tones", value: "Sunset orange" },
+                { label: "Ocean blue", description: "Cool blue tones", value: "Ocean blue" },
+              ],
+            },
+          ],
+        },
+      });
+    }
     if (i >= words.length) {
       window.clearInterval(timer);
       onEvent({

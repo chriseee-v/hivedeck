@@ -1011,6 +1011,18 @@ export function AgentDashboard() {
   const [threadsOpen, setThreadsOpen] = useState(true);
   const runningNow = threadsApi.threads.filter((t) => t.status === "running").length;
 
+  // If the active thread was deleted, clear the selection instead of
+  // leaving the chat pane showing a stale conversation.
+  useEffect(() => {
+    if (
+      activeThreadId &&
+      threadsApi.threads.length > 0 &&
+      !threadsApi.threads.some((t) => t.id === activeThreadId)
+    ) {
+      setActiveThreadId(null);
+    }
+  }, [threadsApi.threads, activeThreadId]);
+
   function openThread(id: string) {
     setActiveThreadId(id);
     setThreadsOpen(true);

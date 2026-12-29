@@ -462,6 +462,45 @@ async function handleApi(url: string, init?: RequestInit): Promise<Response | nu
     }
     return json({ designSystems: BUILTIN_SYSTEMS });
   }
+  if (path.startsWith("/api/marketplaces")) {
+    // The Plugins page builds its available catalog from marketplaces
+    // (manifest.plugins), not from the installed list. Serve the real
+    // upstream marketplace entries as the official marketplace manifest.
+    const official = {
+      id: "official",
+      url: "",
+      trust: "official",
+      manifest: {
+        name: "OpenDesign official",
+        plugins: (await loadPlugins())
+          .filter((p) => !p["hidden"])
+          .map((p) => ({
+            name: String(p["name"] || p["id"] || ""),
+            title: p["title"],
+            description: p["description"],
+            version: p["version"],
+            source: String(p["source"] || ""),
+            tags: p["tags"],
+            capabilitiesSummary: p["capabilitiesSummary"],
+          })),
+      },
+    };
+    if (method === "GET") return json({ marketplaces: [official] });
+    if (method === "POST" && /\/refresh$/.test(path))
+      return json({ ok: true, message: "Marketplace source refreshed.", marketplace: official });
+    if (method === "POST")
+      return json({
+        ok: true,
+        message: "Marketplace source added.",
+        marketplace: {
+          id: "custom",
+          url: String(body["url"] || ""),
+          trust: String(body["trust"] || "trusted"),
+          manifest: { name: "Custom", plugins: [] },
+        },
+      });
+    return json({ ok: true });
+  }
   if (path.startsWith("/api/plugins")) {
     const applyMatch = path.match(/^\/api\/plugins\/(.+)\/apply$/);
     if (applyMatch && method === "POST") {
@@ -477,7 +516,9 @@ async function handleApi(url: string, init?: RequestInit): Promise<Response | nu
         inputs: [],
       });
     }
-    if (method === "GET") return json({ plugins: await loadPlugins() });
+    // Installed list: nothing is installed in the host shim (records are
+    // strict-schema; the catalog lives in /api/marketplaces instead).
+    if (method === "GET") return json({ plugins: [] });
     return json({ ok: true });
   }
   if (path.startsWith("/api/codex-pets")) return json({ pets: [] });
@@ -677,6 +718,48 @@ async function handleApi(url: string, init?: RequestInit): Promise<Response | nu
   return json({ ok: true });
 }
 
+let odPatchedFetch: typeof window.fetch | null = null;
+let odOriginalFetch: typeof window.fetch | null = null;
+
+// Installed synchronously during ODFullApp's first render (not in an
+// effect): OD's boot effects run before this component's effects, and its
+// first agents/health fetches raced ahead of the patch to the real server
+// (406/HTML), leaving OD with an empty agent list ("No agents detected").
+function ensureOdFetchPatch() {
+  if (odPatchedFetch || typeof window === "undefined") return;
+  const originalFetch = window.fetch.bind(window);
+  const patched = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    try {
+      const rawUrl =
+        typeof input === "string"
+          ? input
+          : input instanceof URL
+            ? input.href
+            : input.url;
+      const handled = await handleApi(rawUrl, init);
+      if (handled) return handled;
+    } catch {
+      // An /api/* failure must never fall through to the network (the
+      // host server would SSR-404 slowly and pin OD's boot gates).
+      try {
+        const checkUrl =
+          typeof input === "string"
+            ? input
+            : input instanceof URL
+              ? input.href
+              : input.url;
+        if (new URL(checkUrl, window.location.origin).pathname.startsWith("/api/")) {
+          return json({});
+        }
+      } catch {}
+    }
+    return originalFetch(input as never, init);
+  };
+  odOriginalFetch = originalFetch;
+  odPatchedFetch = patched as typeof window.fetch;
+  window.fetch = odPatchedFetch;
+}
+
 export function ODFullApp() {
   // Upstream EntryShell defaults its nav rail collapsed (0-wide track, labels
   // hidden). Seed its persisted preference open before first mount so the
@@ -701,7 +784,11 @@ export function ODFullApp() {
       }),
     );
   } catch {}
+  ensureOdFetchPatch();
   useEffect(() => {
+    // Re-install after StrictMode's simulated unmount cleanup restored the
+    // native fetch (render-time install alone does not re-run on remount).
+    ensureOdFetchPatch();
     // Backfill the server-side preview store with artifacts generated in
     // earlier sessions (the preview iframe is served over real HTTP).
     try {
@@ -723,37 +810,12 @@ export function ODFullApp() {
       import("@/vendor/open-design/apps/web/src/components/ProductionCampaignBadge.module.css"),
       import("@/vendor/open-design/apps/web/src/components/OnboardingWelcome.module.css"),
     ]).catch(() => undefined);
-    const originalFetch = window.fetch.bind(window);
-    const patched = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
-      try {
-        const rawUrl =
-          typeof input === "string"
-            ? input
-            : input instanceof URL
-              ? input.href
-              : input.url;
-        const handled = await handleApi(rawUrl, init);
-        if (handled) return handled;
-      } catch {
-        // An /api/* failure must never fall through to the network (the
-        // host server would SSR-404 slowly and pin OD's boot gates).
-        try {
-          const checkUrl =
-            typeof input === "string"
-              ? input
-              : input instanceof URL
-                ? input.href
-                : input.url;
-          if (new URL(checkUrl, window.location.origin).pathname.startsWith("/api/")) {
-            return json({});
-          }
-        } catch {}
-      }
-      return originalFetch(input as never, init);
-    };
-    window.fetch = patched as typeof window.fetch;
     return () => {
-      window.fetch = originalFetch;
+      if (odPatchedFetch && window.fetch === odPatchedFetch && odOriginalFetch) {
+        window.fetch = odOriginalFetch;
+        odPatchedFetch = null;
+        odOriginalFetch = null;
+      }
     };
   }, []);
 

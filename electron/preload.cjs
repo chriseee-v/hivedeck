@@ -11,6 +11,8 @@ contextBridge.exposeInMainWorld("hiveDeck", {
   hostOpenPath: (p) => ipcRenderer.invoke("host:openPath", p),
   gitDiffstat: (cwd) => ipcRenderer.invoke("git:diffstat", cwd),
   abortOpencode: (runId) => ipcRenderer.invoke("opencode:abort", runId),
+  questionReply: (req) => ipcRenderer.invoke("opencode:questionReply", req),
+  questionReject: (req) => ipcRenderer.invoke("opencode:questionReject", req),
   getPathForFile: (file) => webUtils.getPathForFile(file),
   onOpencodeEvent: (cb) => {
     const listener = (_e, payload) => cb(payload);

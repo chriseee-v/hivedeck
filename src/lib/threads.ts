@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
-import { runPrompt, type OpenCodeEvent } from "@/lib/opencode";
+import { getBridge, runPrompt, type OpenCodeEvent } from "@/lib/opencode";
 import { uid } from "@/lib/store";
 import { startDesignDelegation } from "@/features/chat/design-delegate";
 
@@ -11,6 +11,24 @@ export type ThreadMessage = {
   ts?: number;
   output?: string;
   endedAt?: number;
+  toolCallId?: string;
+};
+
+export type QuestionFieldOption = { label: string; description?: string; value: string };
+export type QuestionField = {
+  key: string;
+  header: string;
+  question: string;
+  type?: string;
+  options?: QuestionFieldOption[];
+  custom?: boolean;
+  required?: boolean;
+};
+export type PendingQuestion = {
+  id: string;
+  sessionId?: string | undefined;
+  title?: string | undefined;
+  fields: QuestionField[];
 };
 
 export type Thread = {
@@ -26,6 +44,8 @@ export type Thread = {
   tokensIn?: number;
   tokensOut?: number;
   status: "running" | "idle" | "error";
+  /** Interactive agent question awaiting the user's answer (serve form). */
+  pendingQuestion?: PendingQuestion | undefined;
   createdAt: number;
   updatedAt: number;
   unread: boolean;
@@ -132,7 +152,13 @@ export function useThreads() {
   };
 
   const appendMessage = useCallback(
-    (threadId: string, role: ThreadMessage["role"], text: string, output?: string) => {
+    (
+      threadId: string,
+      role: ThreadMessage["role"],
+      text: string,
+      output?: string,
+      toolCallId?: string,
+    ) => {
       patch(threadId, (t) => ({
         ...t,
         updatedAt: Date.now(),
@@ -145,6 +171,7 @@ export function useThreads() {
             time: timeOf(Date.now()),
             ts: Date.now(),
             ...(output ? { output } : {}),
+            ...(toolCallId ? { toolCallId } : {}),
           },
         ],
       }));
@@ -265,7 +292,43 @@ export function useThreads() {
             if (isSubagentTool && targetId === threadId) {
               findOrCreateChildThread(threadId, undefined, event.text || "Subagent");
             }
-            appendMessage(targetId, "tool", toolName, event.output);
+            // Serve streams one tool call as started→called→success events;
+            // update the existing row (by call id) instead of duplicating it.
+            const existingTool = event.toolCallId
+              ? threadsRef.current
+                  .find((t) => t.id === targetId)
+                  ?.messages.find((m) => m.toolCallId === event.toolCallId)
+              : undefined;
+            if (existingTool) {
+              patch(targetId, (t) => ({
+                ...t,
+                messages: t.messages.map((m) =>
+                  m.id === existingTool.id
+                    ? { ...m, text: toolName || m.text, ...(event.output ? { output: event.output } : {}) }
+                    : m,
+                ),
+              }));
+            } else {
+              appendMessage(targetId, "tool", toolName, event.output, event.toolCallId);
+            }
+          } else if (event.type === "question" && event.question) {
+            const q = event.question;
+            patch(targetId, (t) => ({
+              ...t,
+              pendingQuestion: {
+                id: q.id,
+                sessionId: q.sessionId || event.sessionId || t.sessionId,
+                title: q.title,
+                fields: q.fields,
+              },
+            }));
+            appendMessage(targetId, "tool", "question");
+          } else if (event.type === "questionDone") {
+            patch(targetId, (t) =>
+              t.pendingQuestion?.id === event.questionId
+                ? { ...t, pendingQuestion: undefined }
+                : t,
+            );
           } else if (event.type === "step") {
             // Step markers are not conversation content; only accumulate usage.
             if (event.tokens) {
@@ -284,6 +347,7 @@ export function useThreads() {
               ...t,
               status: "idle",
               updatedAt: Date.now(),
+              pendingQuestion: undefined,
               messages: closeThinking(t.messages),
               ...(event.sessionId ? { sessionId: event.sessionId } : {}),
             }));
@@ -299,27 +363,33 @@ export function useThreads() {
             const lastAssistant = [...(threadNow?.messages ?? [])]
               .reverse()
               .find((m) => m.role === "assistant");
-            const marker = lastAssistant?.text.match(/DESIGN_TASK:\s*(.+)/);
-            const brief = marker?.[1]?.trim();
+            // Line-anchored: the routing note itself mentions the marker
+            // mid-sentence; only a reply line dedicated to it delegates.
+            const marker = lastAssistant?.text.match(/^\s*DESIGN_TASK:\s*(.+)$/m);
+            const rawBrief = marker?.[1]?.trim();
+            const brief =
+              rawBrief && !rawBrief.startsWith("<") && !/exactly one line/i.test(rawBrief)
+                ? rawBrief
+                : undefined;
             if (brief) {
               const key = `${threadId}:${brief}`;
               if (!delegatedDesignTasks.current.has(key)) {
                 delegatedDesignTasks.current.add(key);
-                appendMessage(threadId, "tool", "design agent");
+                appendMessage(threadId, "tool", "Open Design");
                 startDesignDelegation(brief, ({ projectName, html }) => {
                   appendMessage(
                     threadId,
                     "system",
                     html
-                      ? `Design agent created "${projectName}" — open the Design tab to view it.`
-                      : `Design agent failed for "${projectName}".`,
+                      ? `Open Design created "${projectName}" - open the Design tab to view it.`
+                      : `Open Design failed for "${projectName}".`,
                   );
                 });
               }
             }
           } else if (event.type === "error") {
             cancels.current.delete(threadId);
-            patch(targetId, (t) => ({ ...t, status: "error" }));
+            patch(targetId, (t) => ({ ...t, status: "error", pendingQuestion: undefined }));
             appendMessage(targetId, "system", `Run failed: ${event.error ?? "unknown error"}`);
           }
         },
@@ -377,7 +447,25 @@ export function useThreads() {
     (threadId: string) => {
       cancels.current.get(threadId)?.();
       cancels.current.delete(threadId);
-      setThreads((prev) => prev.filter((t) => t.id !== threadId));
+      // Cascade to descendants: deleting a parent must not strand its
+      // subagent threads in the store (invisible in the sidebar, still
+      // shown in the chat pane via fallback selection).
+      setThreads((prev) => {
+        const kill = new Set([threadId]);
+        let grew = true;
+        while (grew) {
+          grew = false;
+          for (const t of prev) {
+            if (t.parentThreadId && kill.has(t.parentThreadId) && !kill.has(t.id)) {
+              kill.add(t.id);
+              grew = true;
+              cancels.current.get(t.id)?.();
+              cancels.current.delete(t.id);
+            }
+          }
+        }
+        return prev.filter((t) => !kill.has(t.id));
+      });
     },
     [setThreads],
   );
@@ -425,6 +513,58 @@ export function useThreads() {
     [createThread, threads],
   );
 
+  const replyToQuestion = useCallback(
+    (threadId: string, answer: Record<string, string | string[]>) => {
+      try {
+        (window as unknown as { __demoQuestionAnswered?: boolean }).__demoQuestionAnswered = true;
+      } catch {}
+      const thread = threadsRef.current.find((t) => t.id === threadId);
+      const pending = thread?.pendingQuestion;
+      if (!pending) return;
+      const bridge = getBridge();
+      const sessionId = pending.sessionId || thread?.sessionId || "";
+      if (bridge?.questionReply) {
+        void bridge
+          .questionReply({ sessionId, formId: pending.id, answer })
+          .catch(() => undefined);
+      }
+      patch(threadId, (t) => ({ ...t, pendingQuestion: undefined }));
+      const summary = pending.fields
+        .map((f) => {
+          const v = answer[f.key];
+          const val = Array.isArray(v) ? v.join(", ") : v;
+          return val ? `${f.question} -> ${val}` : null;
+        })
+        .filter(Boolean)
+        .join("\n");
+      appendMessage(
+        threadId,
+        "system",
+        summary ? `You answered the agent's question:\n${summary}` : "Question dismissed.",
+      );
+    },
+    [appendMessage, patch],
+  );
+
+  const rejectQuestion = useCallback(
+    (threadId: string) => {
+      try {
+        (window as unknown as { __demoQuestionAnswered?: boolean }).__demoQuestionAnswered = true;
+      } catch {}
+      const thread = threadsRef.current.find((t) => t.id === threadId);
+      const pending = thread?.pendingQuestion;
+      if (!pending) return;
+      const bridge = getBridge();
+      const sessionId = pending.sessionId || thread?.sessionId || "";
+      if (bridge?.questionReject) {
+        void bridge.questionReject({ sessionId, formId: pending.id }).catch(() => undefined);
+      }
+      patch(threadId, (t) => ({ ...t, pendingQuestion: undefined }));
+      appendMessage(threadId, "system", "Question dismissed.");
+    },
+    [appendMessage, patch],
+  );
+
   return {
     threads,
     createThread,
@@ -437,6 +577,8 @@ export function useThreads() {
     appendThreadMessage: appendMessage,
     renameThread,
     resetThreadMessages,
+    replyToQuestion,
+    rejectQuestion,
   };
 }
 

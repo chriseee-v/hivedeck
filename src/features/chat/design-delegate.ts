@@ -48,7 +48,7 @@ export function startDesignDelegation(
       "",
       brief,
     ].join("\n"),
-    { title: "Design agent" },
+    { title: "Open Design" },
     (e) => {
       if (e.type === "text" && e.text) out += e.text;
       if (e.type === "done") {
