@@ -14,14 +14,21 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { uid, useStored } from "@/lib/store";
 import { isElectron, runPrompt } from "@/lib/opencode";
-// Exact upstream Open Design preview modal + its global CSS (vendored verbatim).
+// Exact upstream Open Design preview modal (vendored verbatim). Its global
+// CSS (tokens/primitives/composio/tools) is loaded lazily on Preview open so
+// bare-element rules in those sheets never restyle the host app.
 import { PreviewModal } from "@/vendor/open-design/src/components/PreviewModal";
-import "@/vendor/open-design/src/styles/tokens.css";
-import "@/vendor/open-design/src/styles/primitives.css";
-import "@/vendor/open-design/src/styles/share-tokens.css";
-import "@/vendor/open-design/src/styles/entrance.css";
-import "@/vendor/open-design/src/styles/viewer/composio.css";
-import "@/vendor/open-design/src/styles/viewer/tools.css";
+
+function loadPreviewCss() {
+  return Promise.all([
+    import("@/vendor/open-design/src/styles/tokens.css"),
+    import("@/vendor/open-design/src/styles/primitives.css"),
+    import("@/vendor/open-design/src/styles/share-tokens.css"),
+    import("@/vendor/open-design/src/styles/entrance.css"),
+    import("@/vendor/open-design/src/styles/viewer/composio.css"),
+    import("@/vendor/open-design/src/styles/viewer/tools.css"),
+  ]);
+}
 
 // Open Design tab (nexu-io/open-design), adapted to OpenCode-only:
 // pick a design system + template + skill, prompt the local OpenCode CLI,
@@ -408,7 +415,9 @@ export function OpenDesignTab() {
               <button
                 type="button"
                 disabled={!active}
-                onClick={() => setPreviewOpen(true)}
+                onClick={() => {
+                  void loadPreviewCss().then(() => setPreviewOpen(true));
+                }}
                 className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-2.5 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
               >
                 <Monitor className="size-3.5" /> Preview

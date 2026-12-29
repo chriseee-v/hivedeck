@@ -28,8 +28,10 @@ import { COLUMNS, type TaskStatus } from "@/vendor/nerve/src/features/kanban/typ
 import type { ShownTask } from "@/vendor/nerve/src/features/kanban/lib/taskState";
 import type { TaskBoard } from "@/vendor/nerve/src/features/kanban/hooks/useTaskBoard";
 import type { TaskMoves } from "@/vendor/nerve/src/features/kanban/hooks/useTaskMoves";
-// Nerve surface CSS (models.css, type/parts/motion, tasks.css) is imported
-// centrally in src/styles.css so Tailwind v4 processes its @utility rules.
+import "@/vendor/nerve/src/features/models/models.css";
+import "@/vendor/nerve/src/styles/type.css";
+import "@/vendor/nerve/src/styles/parts.css";
+import "@/vendor/nerve/src/features/kanban/tasks.css";
 
 // Nerve (openclaw-nerve) operating layer, adapted to OpenCode-only:
 // Desk (approvals/questions waiting on you) · Crons table · Kanban board.

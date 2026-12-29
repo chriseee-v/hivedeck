@@ -115,13 +115,14 @@ const DEFAULT_LINKS: QL[] = [
 
 const pct = (a: number, b: number) => Math.round((a / b) * 100);
 function Bar({ label, value }: { label: string; value: number }) {
+  const clamped = Math.min(100, Math.max(0, Math.round(value)));
   return (
     <div className="flex items-center gap-3 font-mono text-[11px]">
-      <div className="h-2.5 w-40 bg-card">
-        <div className="h-full bg-foreground" style={{ width: `${value}%` }} />
+      <div className="h-2.5 w-40 overflow-hidden bg-card">
+        <div className="h-full bg-foreground" style={{ width: `${clamped}%` }} />
       </div>
       <span className="text-muted-foreground">
-        {label} {value}%
+        {label} {clamped}%
       </span>
     </div>
   );
@@ -190,7 +191,7 @@ export function HiveLanding({
   const d = now;
   const dayPct = d ? pct(d.getHours() * 60 + d.getMinutes(), 1440) : 0;
   const monthPct = d
-    ? pct(d.getDate(), new Date(d.getFullYear(), d.getMonth() + 1).getDate())
+    ? pct(d.getDate(), new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())
     : 0;
   const yearPct = d
     ? pct(d.getTime() - new Date(d.getFullYear(), 0, 1).getTime(), 365 * 864e5)
@@ -239,7 +240,7 @@ export function HiveLanding({
           <div className="mb-3 flex items-center font-mono text-[11px] text-muted-foreground">
             SECTIONS<span className="ml-auto">HIVEDECK / 01</span>
           </div>
-          <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+          <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0">
             {cards.map((c) => {
               const Icon = c.Icon;
               return (

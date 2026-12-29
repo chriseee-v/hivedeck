@@ -4,11 +4,6 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "./vendor/nerve/src/styles/type.css";
-@import "./vendor/nerve/src/styles/parts.css";
-@import "./vendor/nerve/src/styles/motion.css";
-@import "./vendor/nerve/src/features/models/models.css";
-@import "./vendor/nerve/src/features/kanban/tasks.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -253,4 +248,26 @@
     background-color: var(--color-primary);
     color: var(--color-primary-foreground);
   }
+}
+
+/*
+ * Host resilience against vendored global CSS (Nerve parts/type, Open Design
+ * primitives style bare button/input/textarea elements). Element-level
+ * resets only: class-based vendor styles still win where they apply.
+ * Redis: --primary is a dark fill, so primary-colored text uses the accent
+ * (chart-1: lime on dark canvas, maroon on light) per the design system.
+ */
+input,
+textarea,
+select {
+  background-color: transparent;
+  color: inherit;
+}
+
+.text-primary {
+  color: var(--chart-1);
+}
+
+.hover\:text-primary:hover {
+  color: var(--chart-1);
 }
