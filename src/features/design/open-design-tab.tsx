@@ -14,6 +14,14 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { uid, useStored } from "@/lib/store";
 import { isElectron, runPrompt } from "@/lib/opencode";
+// Exact upstream Open Design preview modal + its global CSS (vendored verbatim).
+import { PreviewModal } from "@/vendor/open-design/src/components/PreviewModal";
+import "@/vendor/open-design/src/styles/tokens.css";
+import "@/vendor/open-design/src/styles/primitives.css";
+import "@/vendor/open-design/src/styles/share-tokens.css";
+import "@/vendor/open-design/src/styles/entrance.css";
+import "@/vendor/open-design/src/styles/viewer/composio.css";
+import "@/vendor/open-design/src/styles/viewer/tools.css";
 
 // Open Design tab (nexu-io/open-design), adapted to OpenCode-only:
 // pick a design system + template + skill, prompt the local OpenCode CLI,
@@ -134,6 +142,7 @@ export function OpenDesignTab() {
   const [generating, setGenerating] = useState(false);
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const [showCode, setShowCode] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
   const cancelRef = useRef<(() => void) | null>(null);
 
   const active = projects.find((p) => p.id === activeId) ?? projects[0] ?? null;
@@ -398,6 +407,14 @@ export function OpenDesignTab() {
             <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
+                disabled={!active}
+                onClick={() => setPreviewOpen(true)}
+                className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-2.5 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
+              >
+                <Monitor className="size-3.5" /> Preview
+              </button>
+              <button
+                type="button"
                 onClick={() => setShowCode((v) => !v)}
                 className={cn(
                   "inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
@@ -484,6 +501,17 @@ export function OpenDesignTab() {
           </div>
         </section>
       </div>
+
+      {previewOpen && active && (
+        <PreviewModal
+          title={active.name}
+          subtitle={`${active.system} · ${templateLabel}`}
+          views={[{ id: "main", label: "Preview", html: active.html }]}
+          exportTitleFor={() => active.name}
+          onClose={() => setPreviewOpen(false)}
+          designWidth={device === "mobile" ? 390 : 1280}
+        />
+      )}
     </div>
   );
 }

@@ -1,0 +1,601 @@
+// @ts-nocheck
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { ArrowLeft, ArrowRight, Bot, GitBranch } from 'lucide-react';
+import { fetchGatewayRoute, useGatewayLacks, useGatewayRouteUnsupported, useSubagentSpawnAbsent } from '@/vendor/nerve/src/lib/gatewayMethods';
+import { isGatewayUnsupported } from '@/vendor/nerve/src/lib/gatewayPolicy';
+import { Lamp } from '@/vendor/nerve/src/components/ui/Lamp';
+import { TextBox } from '@/vendor/nerve/src/components/ui/input';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/vendor/nerve/src/components/ui/dialog';
+import { Button } from '@/vendor/nerve/src/components/ui/button';
+import { InlineSelect } from '@/vendor/nerve/src/components/ui/InlineSelect';
+import type { InlineSelectOption } from '@/vendor/nerve/src/components/ui/InlineSelect';
+import { useSessionContext, type SpawnSessionOpts, type SubagentCleanupMode } from '@/vendor/nerve/src/contexts/SessionContext';
+import { getSessionKey } from '@/vendor/nerve/src/types';
+import { inheritedModelLabels } from '@/vendor/nerve/src/lib/inheritedModel';
+import { modelDisplay, modelOptionLabels, type ModelLabelSource } from '@/vendor/nerve/src/lib/modelLabels';
+import { thinkingLevelsForSession, type ThinkingLevel } from '@/vendor/nerve/src/lib/thinkingLevels';
+import { nativeAgentChoosesEffort, nativeEffortText, NATIVE_EFFORT_LABEL } from '@/vendor/nerve/src/lib/nativeModelSelection';
+import {
+  getRootAgentId,
+  getRootAgentSessionKey,
+  getSessionDisplayLabel,
+  getTopLevelAgentSessions,
+} from './sessionKeys';
+
+const INHERITED_THINKING_VALUE = 'thinkingDefault';
+
+type ThinkingSelection = typeof INHERITED_THINKING_VALUE | ThinkingLevel;
+
+const AFTER_RUN_OPTIONS: InlineSelectOption[] = [
+  { value: 'keep', label: 'Keep' },
+  { value: 'delete', label: 'Delete' },
+];
+const INHERITED_MODEL_VALUE = 'primary';
+
+// Flat choice plates: neutral hover, no lift, no glow
+const CHOICE_CARD = 'surface-plate flex min-h-[13.3333rem] cursor-pointer flex-col gap-[0.8rem] p-[1.0667rem] text-left disabled:cursor-default disabled:opacity-[0.42]';
+const CHOICE_ICON = 'flex size-[2.1333rem] shrink-0 items-center justify-center rounded-[0.2667rem] border border-edge-soft text-muted-foreground';
+const CHOICE_POINTS = 'type-small grid list-disc gap-x-4 gap-y-0.5 pl-4 marker:text-edge sm:grid-cols-2';
+const SELECT_TRIGGER = 'w-full';
+
+type ModelThinkingLevel = { id: string; label?: string };
+type ModelEntry = ModelLabelSource & {
+  role?: string;
+  thinkingLevels?: ModelThinkingLevel[];
+  thinkingDefault?: string;
+};
+type ModelCatalogResponse = {
+  models?: Array<Omit<ModelEntry, 'label'> & { label?: string }>;
+  error?: string | null;
+  source?: string;
+};
+type SpawnMode = 'root' | 'subagent' | null;
+
+function deriveAlias(id: string): string {
+  return id.includes('/') ? id.split('/', 2)[1] : id;
+}
+
+interface SpawnAgentDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSpawn: (opts: SpawnSessionOpts) => Promise<void | boolean>;
+}
+
+/** Two-step session wizard for new top-level agents and subagents. */
+export function SpawnAgentDialog({ open, onOpenChange, onSpawn }: SpawnAgentDialogProps) {
+  const { sessions, currentSession, agentName: defaultAgentName } = useSessionContext();
+
+  const [mode, setMode] = useState<SpawnMode>(null);
+  const [task, setTask] = useState('');
+  const [label, setLabel] = useState('');
+  const [agentNameInput, setAgentNameInput] = useState('');
+  const [parentRootKey, setParentRootKey] = useState('');
+  const [model, setModel] = useState<string>('');
+  const [thinking, setThinking] = useState<ThinkingSelection>(INHERITED_THINKING_VALUE);
+  const [cleanup, setCleanup] = useState<SubagentCleanupMode>('keep');
+  const [spawning, setSpawning] = useState(false);
+  const [fetchedModels, setFetchedModels] = useState<ModelEntry[]>([]);
+  const [modelLoadError, setModelLoadError] = useState('');
+  // The gateway has no catalog to give ("not available"): the session starts on its default model
+  const [catalogUnavailable, setCatalogUnavailable] = useState(false);
+  // That answer holds for one connection; when it clears, an open dialog reads its catalog again.
+  // On a gateway with a catalog it never changes, so nothing is read again there.
+  const catalogRouteUnsupported = useGatewayRouteUnsupported('/api/gateway/models');
+  const [spawnError, setSpawnError] = useState('');
+
+  const rootSessions = useMemo(
+    () => getTopLevelAgentSessions(sessions),
+    [sessions],
+  );
+  const hasRootAgents = rootSessions.length > 0;
+  // A new top-level agent needs agents.create; a gateway that lists its methods without it offers none.
+  const createAgentAbsent = useGatewayLacks('agents.create');
+  const subagentAbsent = useSubagentSpawnAbsent();
+  const currentRootKey = getRootAgentSessionKey(currentSession)
+    || (rootSessions[0] ? getSessionKey(rootSessions[0]) : '');
+
+  const effectiveParentRootKey = parentRootKey || currentRootKey;
+  const subagentRootId = mode === 'subagent' && effectiveParentRootKey
+    ? getRootAgentId(effectiveParentRootKey)
+    : null;
+  const modelCatalogUrl = subagentRootId && subagentRootId !== 'main'
+    ? `/api/gateway/models?agentId=${encodeURIComponent(subagentRootId)}`
+    : '/api/gateway/models';
+
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    setFetchedModels([]);
+    setModelLoadError('');
+    setCatalogUnavailable(false);
+
+    (async () => {
+      try {
+        const res = await fetchGatewayRoute(modelCatalogUrl);
+        if (!res.ok) {
+          if (!cancelled) setModelLoadError('The models did not load, so nothing can be started yet. Close this window and open it again.');
+          return;
+        }
+        const data = await res.json() as ModelCatalogResponse;
+        if (cancelled) return;
+        // No catalog on this gateway: the dialog offers the default model, with no error
+        if (isGatewayUnsupported(data)) {
+          setCatalogUnavailable(true);
+          return;
+        }
+        const models = Array.isArray(data.models)
+          ? data.models.map((entry) => ({
+              id: entry.id,
+              label: entry.label || deriveAlias(entry.id),
+              provider: entry.provider,
+              name: entry.name,
+              alias: entry.alias,
+              providerName: entry.providerName,
+              runtime: entry.runtime,
+              role: entry.role,
+              thinkingLevels: Array.isArray(entry.thinkingLevels) ? entry.thinkingLevels : undefined,
+              thinkingDefault: typeof entry.thinkingDefault === 'string' ? entry.thinkingDefault : undefined,
+            }))
+          : [];
+        setFetchedModels(models);
+        setModelLoadError(typeof data.error === 'string' ? data.error : '');
+      } catch {
+        if (!cancelled) setModelLoadError('The models did not load, so nothing can be started yet. Close this window and open it again.');
+      }
+    })();
+
+    return () => { cancelled = true; };
+  }, [open, modelCatalogUrl, catalogRouteUnsupported]);
+
+  // The inherited option names the primary model when the catalog says which it is, as the chat
+  // header does: its own text on the closed select, "<text> (primary)" in the list.
+  const inheritedModel = useMemo(() => {
+    const primary = fetchedModels.find((entry) => entry.role === 'primary');
+    return inheritedModelLabels(primary ? modelDisplay(primary).short : null);
+  }, [fetchedModels]);
+
+  // Every option reads `<Harness> - <Model>`, the same text as the chat header's list.
+  const modelOptions = useMemo<InlineSelectOption[]>(() => {
+    if (fetchedModels.length === 0) {
+      return catalogUnavailable ? [{ value: INHERITED_MODEL_VALUE, label: inheritedModel.option }] : [];
+    }
+    const labels = modelOptionLabels(fetchedModels, [inheritedModel.option]);
+    return [
+      { value: INHERITED_MODEL_VALUE, label: inheritedModel.option },
+      ...fetchedModels.map((entry) => ({
+        value: entry.id,
+        label: labels.get(entry.id) ?? entry.label,
+      })),
+    ];
+  }, [catalogUnavailable, fetchedModels, inheritedModel]);
+
+  const visibleModelOptions = useMemo<InlineSelectOption[]>(() => {
+    if (modelOptions.length > 0) return modelOptions;
+    return [{ value: '', label: 'No models' }];
+  }, [modelOptions]);
+
+  // The gateway reports thinking levels per model. When the selection is inherited, the primary
+  // model defines them (the one the spawned session will actually run).
+  const selectedModelEntry = useMemo<ModelEntry | null>(() => {
+    if (fetchedModels.length === 0) return null;
+    if (model === INHERITED_MODEL_VALUE || model === '') {
+      // Without a known primary the inherited model's levels are unknown; do not
+      // pretend row 0 is what the spawned session will run.
+      return fetchedModels.find((entry) => entry.role === 'primary') ?? null;
+    }
+    return fetchedModels.find((entry) => entry.id === model) ?? null;
+  }, [fetchedModels, model]);
+
+  // A native agent that chooses its own effort (Antigravity) has no level to offer, so the select is
+  // unavailable and the spawn carries none. Without this it would offer every level OpenClaw knows.
+  const nativeEffortReason = useMemo(() => {
+    if (!selectedModelEntry || !nativeAgentChoosesEffort(selectedModelEntry)) return null;
+    const shown = modelDisplay(selectedModelEntry);
+    return nativeEffortText(shown.harness, shown.name);
+  }, [selectedModelEntry]);
+
+  const thinkingOptions = useMemo<InlineSelectOption[]>(() => {
+    if (nativeEffortReason) return [{ value: INHERITED_THINKING_VALUE, label: NATIVE_EFFORT_LABEL }];
+    const levels = thinkingLevelsForSession(selectedModelEntry);
+    return [
+      { value: INHERITED_THINKING_VALUE, label: 'Default' },
+      ...levels.map((level) => ({ value: level.id, label: level.label })),
+    ];
+  }, [selectedModelEntry, nativeEffortReason]);
+
+  const thinkingDefaultHint = nativeEffortReason
+    ?? (selectedModelEntry?.thinkingDefault
+      ? `The gateway's default is ${selectedModelEntry.thinkingDefault}`
+      : undefined);
+
+  const defaultModelId = useMemo(
+    () => (fetchedModels.length > 0 || catalogUnavailable ? INHERITED_MODEL_VALUE : ''),
+    [catalogUnavailable, fetchedModels],
+  );
+
+  useEffect(() => {
+    if (fetchedModels.length === 0) {
+      const only = catalogUnavailable ? INHERITED_MODEL_VALUE : '';
+      if (model !== only) setModel(only);
+      return;
+    }
+
+    const hasValidSelection = model === INHERITED_MODEL_VALUE || fetchedModels.some((entry) => entry.id === model);
+    if (!hasValidSelection) {
+      setModel(defaultModelId);
+    }
+  }, [catalogUnavailable, defaultModelId, fetchedModels, model]);
+
+  // A level the newly selected model does not offer must not leak into the spawn payload.
+  useEffect(() => {
+    if (thinking === INHERITED_THINKING_VALUE) return;
+    if (!thinkingOptions.some((option) => option.value === thinking)) {
+      setThinking(INHERITED_THINKING_VALUE);
+    }
+  }, [thinking, thinkingOptions]);
+
+  useEffect(() => {
+    if (!open) return;
+    if (parentRootKey && rootSessions.some((session) => getSessionKey(session) === parentRootKey)) {
+      return;
+    }
+    setParentRootKey(currentRootKey);
+  }, [open, parentRootKey, rootSessions, currentRootKey]);
+
+  const rootOptions = useMemo<InlineSelectOption[]>(() => {
+    return rootSessions.map((session) => ({
+      value: getSessionKey(session),
+      label: getSessionDisplayLabel(session, defaultAgentName),
+    }));
+  }, [defaultAgentName, rootSessions]);
+
+  const reset = useCallback(() => {
+    setMode(null);
+    setTask('');
+    setLabel('');
+    setAgentNameInput('');
+    setParentRootKey(currentRootKey);
+    setModel(defaultModelId);
+    setThinking(INHERITED_THINKING_VALUE);
+    setCleanup('keep');
+    setModelLoadError('');
+    setSpawnError('');
+  }, [currentRootKey, defaultModelId]);
+
+  const handleLaunch = useCallback(async () => {
+    if (!mode || !task.trim() || !model.trim()) return;
+    if (mode === 'root' && !agentNameInput.trim()) return;
+    if (mode === 'subagent' && !parentRootKey.trim()) return;
+
+    setSpawning(true);
+    setSpawnError('');
+    const spawnModel = model === INHERITED_MODEL_VALUE ? undefined : model;
+    const spawnThinking = thinking === INHERITED_THINKING_VALUE || nativeEffortReason ? undefined : thinking;
+    try {
+      const spawnResult = mode === 'root'
+        ? await onSpawn({
+            kind: 'root',
+            agentName: agentNameInput.trim(),
+            task: task.trim(),
+            model: spawnModel,
+            thinking: spawnThinking,
+          })
+        : await onSpawn({
+            kind: 'subagent',
+            parentSessionKey: parentRootKey,
+            task: task.trim(),
+            label: label.trim() || undefined,
+            model: spawnModel,
+            thinking: spawnThinking,
+            cleanup,
+          });
+
+      if (spawnResult !== false) {
+        reset();
+        onOpenChange(false);
+      }
+    } catch (err) {
+      console.error('Failed to create session:', err);
+      setSpawnError(err instanceof Error ? err.message : 'It could not be started. Try again.');
+    } finally {
+      setSpawning(false);
+    }
+  }, [agentNameInput, cleanup, label, mode, model, nativeEffortReason, onOpenChange, onSpawn, parentRootKey, reset, task, thinking]);
+
+  const handleCancel = useCallback(() => {
+    if (spawning) return;
+    reset();
+    onOpenChange(false);
+  }, [onOpenChange, reset, spawning]);
+
+  const handleBack = useCallback(() => {
+    if (spawning) return;
+    setMode(null);
+    setSpawnError('');
+  }, [spawning]);
+
+  const rootNamePreview = agentNameInput.trim() || 'New agent';
+  const disableLaunch = spawning
+    || !mode
+    || !task.trim()
+    || !model.trim()
+    || (mode === 'root' && !agentNameInput.trim())
+    || (mode === 'subagent' && !parentRootKey.trim());
+
+  return (
+    <Dialog open={open} onOpenChange={(value) => { if (!value) handleCancel(); }}>
+      <DialogContent
+        className={
+          mode === null
+            ? 'max-h-[calc(100dvh-1.067rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] overflow-y-auto overscroll-contain sm:max-h-[min(100dvh-4rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px),54rem)] sm:overflow-y-auto sm:max-w-[min(48rem,calc(100%-2rem-env(safe-area-inset-left,0px)-env(safe-area-inset-right,0px)))]'
+            : 'max-h-[calc(100dvh-1.067rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] overflow-y-auto overscroll-contain sm:max-h-[min(100dvh-4rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px),54rem)] sm:overflow-y-auto sm:max-w-[min(36rem,calc(100%-2rem-env(safe-area-inset-left,0px)-env(safe-area-inset-right,0px)))]'
+        }
+      >
+        {mode === null ? (
+          <>
+            <DialogHeader>
+              <DialogTitle>
+                Start an agent
+              </DialogTitle>
+              <DialogDescription className="max-w-[60ch]">
+                A new agent has a chat and subagents of its own. A subagent does one thing for an agent you have.
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => setMode('root')}
+                disabled={createAgentAbsent}
+                title={createAgentAbsent ? 'Not available on this gateway' : undefined}
+                data-lift="near"
+                className={CHOICE_CARD}
+              >
+                <div className="flex items-center gap-3">
+                  <span className={CHOICE_ICON}>
+                    <Bot size={16} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="type-card">New agent</div>
+                    <div className="type-small">On its own</div>
+                  </div>
+                </div>
+
+                <p className="type-text text-muted-foreground">
+                  Another agent beside the ones you have, with its own chat, its own subagents and its own crons.
+                </p>
+
+                <ul className={CHOICE_POINTS}>
+                  <li>A main chat of its own</li>
+                  <li>Subagents of its own</li>
+                  <li>Rename or delete it later</li>
+                  <li>Good for a separate role</li>
+                </ul>
+
+                <div className="mt-auto flex items-center justify-between border-t border-border pt-[0.6667rem]">
+                  <span className="text-muted-foreground">Starts beside the others</span>
+                  <span className="flex items-center gap-1 text-heading">
+                    Continue
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (!hasRootAgents || subagentAbsent) return;
+                  setMode('subagent');
+                }}
+                disabled={!hasRootAgents || subagentAbsent}
+                title={subagentAbsent ? 'Not available on this gateway' : undefined}
+                data-lift="near"
+                className={CHOICE_CARD}
+              >
+                <div className="flex items-center gap-3">
+                  <span className={CHOICE_ICON}>
+                    <GitBranch size={16} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="type-card">New subagent</div>
+                    <div className="type-small">For one of your agents</div>
+                  </div>
+                </div>
+
+                <p className="type-text text-muted-foreground">
+                  A helper under an agent you have. What it finds stays with that agent.
+                </p>
+
+                <ul className={CHOICE_POINTS}>
+                  <li>Pick whose work it is</li>
+                  <li>Good for audits, single tasks and help on the side</li>
+                </ul>
+
+                <div className="mt-auto flex items-center justify-between border-t border-border pt-[0.6667rem]">
+                  <span className="text-muted-foreground">
+                    {hasRootAgents ? 'Works for an agent you have' : 'Needs an agent first'}
+                  </span>
+                  <span className="flex items-center gap-1 text-heading">
+                    {hasRootAgents ? 'Continue' : 'Not yet'}
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </div>
+
+                {!hasRootAgents && (
+                  <div className="type-small">
+                    Create an agent first, then come back here.
+                  </div>
+                )}
+              </button>
+            </div>
+
+            <DialogFooter className="gap-3 sm:items-center sm:justify-between">
+              <p className="type-small">
+                Agents stay. Subagents are there for one piece of work.
+              </p>
+              <Button type="button" variant="outline" onClick={handleCancel}>
+                Cancel
+              </Button>
+            </DialogFooter>
+          </>
+        ) : (
+          <>
+            <DialogHeader>
+              <div className="-ml-[0.6rem] flex items-center gap-2">
+                <Button type="button" variant="quiet" size="small" onClick={handleBack} disabled={spawning}>
+                  <ArrowLeft size={14} aria-hidden="true" />
+                  Back
+                </Button>
+              </div>
+              <DialogTitle>
+                {mode === 'root' ? 'New agent' : 'New subagent'}
+              </DialogTitle>
+              <DialogDescription>
+                {mode === 'root'
+                  ? 'Name it, then give it a first task, a model and how hard it thinks.'
+                  : 'Pick whose subagent it is, then its task, its model and how hard it thinks.'}
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="flex flex-col gap-3">
+              {mode === 'root' ? (
+                <div>
+                  <label className="type-small mb-[0.4rem] block">Agent name</label>
+                  <input
+                    type="text"
+                    value={agentNameInput}
+                    onChange={(e) => setAgentNameInput(e.target.value)}
+                    placeholder="Reviewer"
+                    className="field"
+                  />
+                  <p className="type-small mt-[0.4rem]">
+                    Its chat and its subagents go by this name.
+                  </p>
+                </div>
+              ) : (
+                <div>
+                  <label className="type-small mb-[0.4rem] block">Works for</label>
+                  <InlineSelect
+                    value={parentRootKey}
+                    onChange={setParentRootKey}
+                    options={rootOptions.length > 0 ? rootOptions : [{ value: '', label: 'No agent yet' }]}
+                    ariaLabel="Select parent agent"
+                    disabled={spawning || rootOptions.length === 0}
+                    triggerClassName={SELECT_TRIGGER}
+                    inline
+                  />
+                  <p className="type-small mt-[0.4rem]">
+                    It stays with this agent and reports back to it.
+                  </p>
+                </div>
+              )}
+
+              <div>
+                <label className="type-small mb-[0.4rem] block">
+                  {mode === 'root' ? `First task for ${rootNamePreview}` : 'Task'}
+                </label>
+                <TextBox
+                  value={task}
+                  onChange={(e) => setTask(e.target.value)}
+                  placeholder={mode === 'root' ? 'What should this new agent start working on?' : 'What should this subagent do?'}
+                  rows={3}
+                  className="min-h-[8.8rem]"
+                />
+              </div>
+
+              {mode === 'subagent' && (
+                <div>
+                  <label className="type-small mb-[0.4rem] block">Label (optional)</label>
+                  <input
+                    type="text"
+                    value={label}
+                    onChange={(e) => setLabel(e.target.value)}
+                    placeholder="audit-sign-in"
+                    data-face="mono"
+                    className="field"
+                  />
+                </div>
+              )}
+
+              {mode === 'subagent' && (
+                <div>
+                  <label className="type-small mb-[0.4rem] block">After run</label>
+                  <InlineSelect
+                    value={cleanup}
+                    onChange={(value) => setCleanup(value as SubagentCleanupMode)}
+                    options={AFTER_RUN_OPTIONS}
+                    ariaLabel="After run"
+                    disabled={spawning}
+                    triggerClassName={SELECT_TRIGGER}
+                    inline
+                  />
+                  <p className="type-small mt-[0.4rem]">
+                    Keep leaves it in the list. Delete takes it away when its run ends.
+                  </p>
+                </div>
+              )}
+
+              <div className="flex flex-wrap gap-3">
+                <div className="min-w-[10rem] flex-1">
+                  <label className="type-small mb-[0.4rem] block">Model</label>
+                  <InlineSelect
+                    value={model}
+                    onChange={setModel}
+                    options={visibleModelOptions}
+                    displayLabel={(model || defaultModelId) === INHERITED_MODEL_VALUE ? inheritedModel.button : undefined}
+                    ariaLabel="Select model"
+                    disabled={spawning || modelOptions.length === 0}
+                    triggerClassName={SELECT_TRIGGER}
+                    inline
+                  />
+                </div>
+                <div className="min-w-[10rem] flex-1">
+                  <label className="type-small mb-[0.4rem] block">Thinking</label>
+                  <InlineSelect
+                    value={thinking}
+                    onChange={(value) => setThinking(value as ThinkingSelection)}
+                    options={thinkingOptions}
+                    ariaLabel="Select thinking level"
+                    title={thinkingDefaultHint}
+                    disabled={spawning || Boolean(nativeEffortReason)}
+                    triggerClassName={SELECT_TRIGGER}
+                    inline
+                  />
+                </div>
+              </div>
+
+              {modelLoadError && (
+                <p role="alert" className="type-small text-red-text">{modelLoadError}</p>
+              )}
+              {spawnError && (
+                <p role="alert" className="type-small text-red-text">{spawnError}</p>
+              )}
+              {spawning && (
+                <p className="type-small flex items-center gap-[0.5333rem]">
+                  <Lamp state="live" />
+                  {mode === 'root' ? 'Starting the new agent' : 'Waiting for the new subagent to appear'}
+                </p>
+              )}
+            </div>
+
+            <DialogFooter className="gap-2">
+              <Button type="button" variant="outline" onClick={handleCancel} disabled={spawning}>
+                Cancel
+              </Button>
+              <Button variant="main" onClick={handleLaunch} disabled={disableLaunch && !spawning} busy={spawning} className="min-w-[8.8rem]">
+                {mode === 'root' ? 'Create agent' : 'Start subagent'}
+              </Button>
+            </DialogFooter>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}

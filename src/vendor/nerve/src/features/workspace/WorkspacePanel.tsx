@@ -1,0 +1,295 @@
+// @ts-nocheck
+/**
+ * The side panel: Agents, Memory, Crons, Tasks and Config behind five tabs.
+ *
+ * It owns the header, the width of its content, the foot where a message stands, and what every tab
+ * needs to know (panel/panelContext.ts). A tab is loaded when it is opened first and stays mounted
+ * from then on, so nothing typed in it is lost; while it is hidden it asks the server for nothing.
+ */
+
+import './panel/panel.css';
+import { useState, useCallback, useMemo, lazy, Suspense, useEffect, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode, type SyntheticEvent } from 'react';
+import { Maximize2, Minimize2 } from 'lucide-react';
+import { PanelErrorBoundary } from '@/vendor/nerve/src/components/PanelErrorBoundary';
+import { Toast } from '@/vendor/nerve/src/components/ui/Toast';
+import { ToolButton } from '@/vendor/nerve/src/components/ui/ToolButton';
+import { useBackHandler } from '@/vendor/nerve/src/hooks/useBackHandler';
+import { useToast } from '@/vendor/nerve/src/hooks/useToast';
+import { isModalDialogOpen } from '@/vendor/nerve/src/lib/modalDialog';
+import { countsInWords } from '@/vendor/nerve/src/lib/text/lists';
+import { useAskedQuestions } from '@/vendor/nerve/src/features/questions/QuestionsContext';
+import { sessionsAwaitingAnswer } from '@/vendor/nerve/src/features/questions/questionModel';
+import { PanelContext, ShownContext, type PanelRequest, type PanelValue } from './panel/panelContext';
+import { failingCrons, needsOnBoard, needsYou, publishSignals, usePanelSignals } from './panel/signals';
+import { useKept } from './panel/useKept';
+import { useLostConnection } from './panel/useLostConnection';
+import { lastWideTab, useSidePanelState, type PanelTab } from './sidePanelState';
+import { tabId, tabPanelId } from './tabIds';
+import { WorkspaceTabs, type TabLamps } from './WorkspaceTabs';
+import { CronsTab, ConfigTab } from './tabs';
+import { useCrons } from './hooks/useCrons';
+import { useSettings } from '@/vendor/nerve/src/contexts/SettingsContext';
+import { fetchAhead } from '@/vendor/nerve/src/pwa/quietImport';
+import type { Memory } from '@/vendor/nerve/src/types';
+import type { FileTreeChangeEvent } from '@/vendor/nerve/src/features/file-browser';
+
+const loadMemoryTab = () => import('@/vendor/nerve/src/features/memory/MemoryTab');
+const loadTasksTab = () => import('@/vendor/nerve/src/features/kanban/TasksTab');
+const MemoryTab = lazy(() => loadMemoryTab().then(m => ({ default: m.MemoryTab })));
+const TasksTab = lazy(() => loadTasksTab().then(m => ({ default: m.TasksTab })));
+/** How long after the panel shows the code of the other tabs is fetched, so they open without a connection too. */
+const FETCH_TABS_AFTER_MS = 4000;
+
+/** From this width on, in design pixels, the list and a page stand side by side. */
+const WIDE = 940;
+
+const NOBODY: Readonly<Record<string, boolean>> = {};
+
+/** The last focus request this panel applied. Module scope, so a panel that mounts afresh (the compact
+ *  one does on every open) does not replay a request that is still set but already handled. */
+let lastAppliedFocusNonce: number | null = null;
+
+/** Whether `element` is wide enough for a list and a page beside each other. */
+function useWide(): [boolean, (element: HTMLDivElement | null) => void] {
+  const [wide, setWide] = useState(false);
+  const observer = useRef<ResizeObserver | null>(null);
+  const attach = useCallback((element: HTMLDivElement | null) => {
+    observer.current?.disconnect();
+    observer.current = null;
+    if (!element) return;
+    const measure = () => {
+      const { width } = element.getBoundingClientRect();
+      const unit = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) / 15;
+      if (width > 0 && unit > 0) setWide(width / unit >= WIDE);
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    observer.current = new ResizeObserver(measure);
+    observer.current.observe(element);
+  }, []);
+  return [wide, attach];
+}
+
+/** A control that would change something, under the pointer or the focus of this event. */
+function changingControl(event: SyntheticEvent): Element | null {
+  return event.target instanceof Element ? event.target.closest('[data-changes]') : null;
+}
+
+interface TabContentProps extends PanelValue {
+  name: string;
+  /** Its tab was opened once. From then on it stays. */
+  visited: boolean;
+  children: ReactNode;
+}
+
+/** One tab's content, with what it needs to know about the panel around it. */
+function TabContent({ name, visited, children, tab, active, wide, compact, lost, tell, request }: TabContentProps) {
+  const value = useMemo<PanelValue>(
+    () => ({ tab, active, wide, compact, lost, tell, request }),
+    [tab, active, wide, compact, lost, tell, request],
+  );
+  return (
+    <div className="panel-tabpanel" role="tabpanel" id={tabPanelId(tab)} aria-labelledby={tabId(tab)} hidden={!active}>
+      {visited && (
+        <PanelContext.Provider value={value}>
+          <ShownContext.Provider value={active}>
+            <PanelErrorBoundary name={name}>
+              <Suspense fallback={null}>{children}</Suspense>
+            </PanelErrorBoundary>
+          </ShownContext.Provider>
+        </PanelContext.Provider>
+      )}
+    </div>
+  );
+}
+
+interface WorkspacePanelProps {
+  /** The list of agents: the first tab. */
+  agents: ReactNode;
+  workspaceAgentId: string;
+  /** The panel under the top bar of a phone or a narrow window. */
+  compact?: boolean;
+  /** False while another view is in front of it: it stays as it is then, and takes no keys. */
+  inView?: boolean;
+  /** Which button of the compact layout opened it: the one for Agents, or the one for the other tabs. */
+  opensAt?: 'agents' | 'wide';
+  /** Switch the app to full kanban board view. */
+  onOpenBoard?: () => void;
+  /** Open a chat beside the panel. */
+  onOpenSession?: (sessionKey: string) => void;
+  /** Open a cron's model and effort under Models in Settings. */
+  onOpenCronModels?: (cronId: string) => void;
+  /** Switch to a tab from outside (and, for crons, focus one row). Each new `nonce` is applied once. */
+  focusRequest?: { tab: PanelTab; cronId?: string; memory?: { agent: string; item: Memory }; nonce: number } | null;
+  /** Recent file.changed events (SSE) of every agent, oldest first; the Config tab reads its file again when that changes. */
+  fileChanges?: FileTreeChangeEvent[];
+  /** A new number each time the event stream is back after a drop, which may have cost some events. */
+  fileResync?: number;
+  /** Opens a path of the workspace in a file tab. */
+  onOpenPath?: (path: string, basePath?: string) => void | Promise<void>;
+}
+
+export function WorkspacePanel({
+  agents,
+  workspaceAgentId,
+  compact = false,
+  inView = true,
+  opensAt,
+  onOpenBoard,
+  onOpenSession,
+  onOpenCronModels,
+  focusRequest,
+  fileChanges,
+  fileResync,
+  onOpenPath,
+}: WorkspacePanelProps) {
+  const { kanbanVisible } = useSettings();
+  const panel = useSidePanelState();
+  const { openTab, setWhole } = panel;
+  const tab: PanelTab = panel.tab === 'tasks' && !kanbanVisible ? 'agents' : panel.tab;
+  const whole = panel.whole && !compact && tab !== 'agents';
+
+  const [visited, setVisited] = useState<ReadonlySet<PanelTab>>(() => new Set([tab]));
+  if (!visited.has(tab)) setVisited(new Set([...visited, tab]));
+
+  const lost = useLostConnection();
+  const cut = lost.since !== null;
+  const toast = useToast();
+  const { show: tell } = toast;
+  const [wide, body] = useWide();
+
+  // The turned-off board takes its tab along, also as the one that is remembered
+  useEffect(() => {
+    if (!kanbanVisible && panel.tab === 'tasks') openTab('agents');
+  }, [kanbanVisible, panel.tab, openTab]);
+
+  const openedAt = useRef(opensAt);
+  useLayoutEffect(() => {
+    // A request that waits names its own tab
+    if (openedAt.current === 'agents') openTab('agents');
+    else if (openedAt.current === 'wide') openTab(lastWideTab());
+  }, [openTab]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void fetchAhead([loadMemoryTab, loadTasksTab]);
+    }, FETCH_TABS_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const crons = useCrons({ active: tab === 'crons' });
+  useEffect(() => {
+    if (crons.loaded) publishSignals({ failingCrons: failingCrons(crons.jobs) });
+  }, [crons.jobs, crons.loaded]);
+
+  const [request, setRequest] = useState<(PanelRequest & { tab: PanelTab }) | null>(null);
+  useEffect(() => {
+    if (!focusRequest || focusRequest.nonce === lastAppliedFocusNonce) return;
+    lastAppliedFocusNonce = focusRequest.nonce;
+    openTab(focusRequest.tab);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional one-time sync from a request prop
+    setRequest(focusRequest);
+  }, [focusRequest, openTab]);
+
+  // ── Lamps ──
+  const questions = useAskedQuestions();
+  const asking = useKept(useMemo(() => (questions ? sessionsAwaitingAnswer(questions) : NOBODY), [questions]), cut);
+  const signals = usePanelSignals();
+  const lamps = useMemo<TabLamps>(() => {
+    const failing = crons.unavailable ? null : signals.failingCrons;
+    return {
+      crons: failing ? { state: 'error', label: countsInWords([[failing, 'failed']]) } : null,
+      tasks: needsYou(needsOnBoard(signals, asking)) ? { state: 'operator', label: 'Waiting on you' } : null,
+    };
+  }, [signals, asking, crons.unavailable]);
+
+  // ── The whole window ──
+  const wholeButton = useRef<HTMLButtonElement>(null);
+  const leaveWhole = useCallback(() => {
+    setWhole(false);
+    wholeButton.current?.focus({ preventScroll: true });
+  }, [setWhole]);
+  const wholeInView = whole && inView;
+  useBackHandler(wholeInView, leaveWhole);
+  useEffect(() => {
+    if (!wholeInView) return;
+    // It lies over the chat, so Escape is its own and does not reach a reply nobody sees
+    const press = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented || isModalDialogOpen()) return;
+      // A card in the hand is put back first
+      if (event.target instanceof Element && event.target.closest('[data-owns-escape]')) return;
+      event.preventDefault();
+      leaveWhole();
+    };
+    document.addEventListener('keydown', press);
+    return () => document.removeEventListener('keydown', press);
+  }, [wholeInView, leaveWhole]);
+
+  // ── Not connected: what would change something says why it does not ──
+  const refuse = (event: SyntheticEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    tell({ text: 'Not connected, so nothing was changed.' });
+  };
+  const refusals = cut ? {
+    onClickCapture: (event: SyntheticEvent) => { if (changingControl(event)) refuse(event); },
+    // Neither picked up nor written in
+    onPointerDownCapture: (event: SyntheticEvent) => { if (changingControl(event)) event.stopPropagation(); },
+    onKeyDownCapture: (event: KeyboardEvent) => {
+      const control = changingControl(event);
+      // The press of a button or a link follows as a click
+      if (!control || control.matches('button, a') || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key.length === 1 || ['Enter', 'Backspace', 'Delete'].includes(event.key)) refuse(event);
+    },
+  } : {};
+
+  const show = (id: PanelTab, name: string, content: ReactNode) => (
+    <TabContent
+      name={name}
+      visited={visited.has(id)}
+      tab={id}
+      active={tab === id}
+      wide={wide}
+      compact={compact}
+      lost={lost}
+      tell={tell}
+      request={request?.tab === id ? request : null}
+    >
+      {content}
+    </TabContent>
+  );
+
+  return (
+    <section
+      className={`side-panel ${compact ? 'h-full' : ''}`}
+      aria-label="Side panel"
+      data-tab={tab}
+      data-compact={compact ? '' : undefined}
+      data-cut={cut ? '' : undefined}
+      {...refusals}
+    >
+      <div className="panel-head">
+        <WorkspaceTabs activeTab={tab} onTabChange={openTab} lamps={lamps} showTasks={kanbanVisible} />
+        {tab !== 'agents' && !compact && (
+          <ToolButton
+            ref={wholeButton}
+            className="panel-whole"
+            icon={whole ? Minimize2 : Maximize2}
+            label={whole ? 'Back beside the chat' : 'Use the whole window'}
+            onClick={() => setWhole(!whole)}
+          />
+        )}
+      </div>
+      <div className="panel-body" ref={body}>
+        {show('agents', 'Agents', agents)}
+        {show('memory', 'Memory', workspaceAgentId && <MemoryTab agentId={workspaceAgentId} onOpenPath={onOpenPath} />)}
+        {show('crons', 'Crons', <CronsTab crons={crons} onOpenSession={onOpenSession} onOpenModels={onOpenCronModels} />)}
+        {kanbanVisible && show('tasks', 'Tasks', <TasksTab onOpenBoard={onOpenBoard} onOpenSession={onOpenSession} />)}
+        {show('config', 'Config', workspaceAgentId && (
+          <ConfigTab agentId={workspaceAgentId} fileChanges={fileChanges} resync={fileResync} onOpenPath={onOpenPath} />
+        ))}
+      </div>
+      <Toast control={toast} />
+    </section>
+  );
+}

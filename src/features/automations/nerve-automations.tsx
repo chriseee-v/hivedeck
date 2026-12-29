@@ -15,7 +15,23 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { uid, useStored } from "@/lib/store";
-import { runPrompt } from "@/lib/opencode";
+import { fetchModels, runPrompt } from "@/lib/opencode";
+import { BoardContext, type BoardContextValue } from "@/vendor/nerve/src/features/models/board";
+import { buildBoard, NO_DRAFTS } from "@/vendor/nerve/src/features/models/settings";
+import { AgentsTable } from "@/vendor/nerve/src/features/models/AgentsTable";
+import { CronsTable } from "@/vendor/nerve/src/features/models/CronsTable";
+import type { ModelSettingsView } from "@/vendor/nerve/src/features/models/types";
+import { KanbanBoard } from "@/vendor/nerve/src/features/kanban/KanbanBoard";
+import { People } from "@/vendor/nerve/src/features/kanban/lib/people";
+import { columnTitle } from "@/vendor/nerve/src/features/kanban/tone";
+import { COLUMNS, type TaskStatus } from "@/vendor/nerve/src/features/kanban/types";
+import type { ShownTask } from "@/vendor/nerve/src/features/kanban/lib/taskState";
+import type { TaskBoard } from "@/vendor/nerve/src/features/kanban/hooks/useTaskBoard";
+import type { TaskMoves } from "@/vendor/nerve/src/features/kanban/hooks/useTaskMoves";
+import "@/vendor/nerve/src/features/models/models.css";
+import "@/vendor/nerve/src/styles/type.css";
+import "@/vendor/nerve/src/styles/parts.css";
+import "@/vendor/nerve/src/features/kanban/tasks.css";
 
 // Nerve (openclaw-nerve) operating layer, adapted to OpenCode-only:
 // Desk (approvals/questions waiting on you) · Crons table · Kanban board.
@@ -160,6 +176,173 @@ export function NerveAutomations({
     preset: "daily9" as CronJob["preset"],
   });
   const [runLog, setRunLog] = useState<string>("");
+
+  const [modelIds, setModelIds] = useState<string[]>([]);
+  useEffect(() => {
+    let alive = true;
+    void fetchModels().then((r) => {
+      if (alive) setModelIds(r.models);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const agentsList = useMemo(
+    () => [
+      { id: "opencode", name: "OpenCode", letters: "OC" },
+      { id: "design-critic", name: "Design Critic", letters: "DC" },
+      { id: "workflow-scout", name: "Workflow Scout", letters: "WS" },
+    ],
+    [],
+  );
+
+  const boardValue = useMemo<BoardContextValue>(() => {
+    const defaultModel = modelIds[0] ?? null;
+    const view: ModelSettingsView = {
+      everyone: {
+        main: { model: defaultModel, effort: null },
+        sub: { model: null, effort: null },
+      },
+      agents: agentsList.map((a) => ({
+        id: a.id,
+        name: a.name,
+        main: { model: defaultModel, effort: null },
+        sub: { model: null, effort: null },
+        chat: null,
+        modelEfforts: {},
+      })),
+      crons: crons.map((c) => ({
+        id: c.id,
+        name: c.name,
+        agentId: "opencode",
+        enabled: c.enabled,
+        running: (fleetThreads ?? []).some((t) => t.status === "running" && t.title === c.name),
+        lastStatus: null,
+        schedule: { kind: "every", expr: PRESET_LABEL[c.preset] },
+        nextRunAtMs: c.enabled ? (c.nextRun ?? nextRunFor(c.preset)) : null,
+        model: defaultModel,
+        effort: null,
+      })),
+      otherCrons: 0,
+      models: modelIds.map((id) => ({ id, label: id.split("/").pop() ?? id, levels: [] })),
+      modelEfforts: {},
+      settled: true,
+      partial: false,
+    };
+    const board = buildBoard(view, agentsList.map((a) => a.id));
+    return {
+      board,
+      drafts: NO_DRAFTS,
+      picked: new Set<string>(),
+      hot: new Set<string>(),
+      nameOf: (id: string) => agentsList.find((a) => a.id === id)?.name ?? id,
+      lettersOf: (id: string) => agentsList.find((a) => a.id === id)?.letters,
+      isLive: (s) =>
+        s.kind === "cron"
+          ? (fleetThreads ?? []).some((t) => t.status === "running" && t.title === s.cron?.name)
+          : false,
+      pick: () => {},
+      setHot: () => {},
+    };
+  }, [agentsList, crons, fleetThreads, modelIds]);
+
+  const people = useMemo(() => new People(agentsList), [agentsList]);
+
+  const taskBoard = useMemo<TaskBoard>(() => {
+    const laneToStatus: Record<KanbanCard["lane"], TaskStatus> = {
+      backlog: "backlog",
+      doing: "in-progress",
+      review: "review",
+      done: "done",
+    };
+    const statusToLane: Record<string, KanbanCard["lane"]> = {
+      backlog: "backlog",
+      todo: "backlog",
+      "in-progress": "doing",
+      review: "review",
+      done: "done",
+      cancelled: "backlog",
+    };
+    const agentIdFor = (source: string) =>
+      source === "You"
+        ? "operator"
+        : source === "Design Critic"
+          ? "agent:design-critic"
+          : source === "Workflow Scout"
+            ? "agent:workflow-scout"
+            : "agent:opencode";
+    const rows: ShownTask[] = cards.map((c, i) => ({
+      id: c.id,
+      title: c.title,
+      ...(c.detail ? { description: c.detail } : {}),
+      status: laneToStatus[c.lane],
+      priority: "normal",
+      createdBy: "operator",
+      createdAt: 0,
+      updatedAt: 0,
+      version: 1,
+      assignee: agentIdFor(c.source) as NonNullable<ShownTask["assignee"]>,
+      labels: [],
+      columnOrder: i,
+      feedback: [],
+    }));
+    const moveCard = (task: ShownTask, status: TaskStatus) =>
+      setCards((prev) =>
+        prev.map((c) =>
+          c.id === task.id ? { ...c, lane: statusToLane[status] ?? c.lane } : c,
+        ),
+      );
+    const moves: TaskMoves = {
+      rows,
+      returned: new Map(),
+      canStart: true,
+      underWay: () => undefined,
+      effectOf: () => null,
+      dropWords: (_task, status) => `Move to ${columnTitle(status)}`,
+      move: (task, status) => moveCard(task, status),
+      start: (task) => {
+        onRunPrompt?.(task.description ?? task.title, task.title);
+      },
+      stop: () => {},
+      approve: (task) => moveCard(task, "done"),
+      sendBack: async () => true,
+      readAgain: async () => {},
+      remove: (task) => setCards((prev) => prev.filter((c) => c.id !== task.id)),
+    };
+    return {
+      loading: false,
+      error: null,
+      filters: {},
+      filtered: false,
+      setFilters: () => {},
+      fetchTasks: async () => null,
+      updateTask: async () => null,
+      boardColumns: [...COLUMNS],
+      boardConfig: null,
+      ready: true,
+      known: true,
+      rows,
+      cardsIn: (status: TaskStatus) => rows.filter((t) => t.status === status),
+      laneTitle: (status: TaskStatus) => columnTitle(status),
+      agents: agentsList,
+      people,
+      moves,
+      newIn: "todo",
+      addTask: async (task) => {
+        setCards((prev) => [
+          {
+            id: uid("card"),
+            title: task.title,
+            ...(task.description ? { detail: task.description } : {}),
+            lane: "backlog",
+            source: "You",
+          },
+          ...prev,
+        ]);
+      },
+    };
+  }, [agentsList, cards, onRunPrompt, people]);
 
   function firePrompt(prompt: string, title: string) {
     if (onRunPrompt) {
@@ -378,99 +561,46 @@ export function NerveAutomations({
           </section>
         )}
 
-        {section === "crons" && (
-          <section aria-label="Cron jobs" className="mx-auto max-w-4xl">
+                {section === "crons" && (
+          <section aria-label="Cron jobs" className="mx-auto max-w-5xl">
             <h2 className="text-sm font-semibold">Scheduled OpenCode runs</h2>
-            <div className="mt-3 overflow-hidden rounded-xl border">
-              <table className="w-full text-left text-[13px]">
-                <thead className="bg-secondary/60 text-[11px] uppercase tracking-wide text-muted-foreground">
-                  <tr>
-                    <th className="px-3 py-2 font-medium">Job</th>
-                    <th className="px-3 py-2 font-medium">Schedule</th>
-                    <th className="px-3 py-2 font-medium">Next / last</th>
-                    <th className="px-3 py-2 font-medium">On</th>
-                    <th className="px-3 py-2" />
-                  </tr>
-                </thead>
-                <tbody>
-                  {crons.map((c) => (
-                    <tr key={c.id} className="border-t">
-                      <td className="px-3 py-2.5">
-                        <span className="font-medium">{c.name}</span>
-                        <span className="block max-w-[320px] truncate text-xs text-muted-foreground">
-                          {c.prompt}
-                        </span>
-                      </td>
-                      <td className="px-3 py-2.5 text-muted-foreground">{PRESET_LABEL[c.preset]}</td>
-                      <td className="px-3 py-2.5 font-mono text-[11px] text-muted-foreground">
-                        next {c.enabled ? fmt(c.nextRun ?? nextRunFor(c.preset)) : "paused"}
-                        <br />
-                        last {fmt(c.lastRun)}
-                      </td>
-                      <td className="px-3 py-2.5">
-                        <button
-                          type="button"
-                          role="switch"
-                          aria-checked={c.enabled}
-                          aria-label={`${c.name} enabled`}
-                          onClick={() =>
-                            setCrons((prev) =>
-                              prev.map((x) =>
-                                x.id === c.id
-                                  ? {
-                                      ...x,
-                                      enabled: !x.enabled,
-                                      nextRun: x.enabled
-                                        ? (x.nextRun ?? nextRunFor(x.preset))
-                                        : nextRunFor(x.preset),
-                                    }
-                                  : x,
-                              ),
-                            )
-                          }
-                          className={cn(
-                            "h-5 w-9 rounded-full p-0.5 transition-colors",
-                            c.enabled ? "bg-primary" : "bg-muted",
-                          )}
-                        >
-                          <span
-                            className={cn(
-                              "block size-4 rounded-full bg-background transition-transform",
-                              c.enabled && "translate-x-4",
-                            )}
-                          />
-                        </button>
-                      </td>
-                      <td className="px-3 py-2.5">
-                        <div className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => runCron(c)}
-                            className="inline-flex h-8 items-center gap-1 rounded-md bg-primary px-2.5 text-xs font-medium text-primary-foreground hover:bg-primary/90"
-                          >
-                            <Play className="size-3.5" /> Run now
-                          </button>
-                          <button
-                            type="button"
-                            aria-label={`Delete ${c.name}`}
-                            onClick={() => setCrons((prev) => prev.filter((x) => x.id !== c.id))}
-                            className="grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-                          >
-                            <Trash2 className="size-4" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                  {crons.length === 0 && (
-                    <tr className="border-t">
-                      <td colSpan={5} className="px-3 py-6 text-center text-sm text-muted-foreground">
-                        No crons yet — create one below.
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Exact Nerve Models tables (upstream AgentsTable + CronsTable) driven by your OpenCode
+              crons. Create a cron below and it appears here under its agent.
+            </p>
+            <BoardContext.Provider value={boardValue}>
+              <div className="mt-3 space-y-4">
+                <AgentsTable shows={() => true} />
+                <CronsTable shows={() => true} finding={false} />
+              </div>
+            </BoardContext.Provider>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {crons.map((c) => (
+                <span
+                  key={c.id}
+                  className="inline-flex items-center gap-1.5 rounded-full border bg-card px-2.5 py-1 text-[11px]"
+                >
+                  {c.name}
+                  <button
+                    type="button"
+                    onClick={() => runCron(c)}
+                    className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                  >
+                    <Play className="size-3" /> Run now
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`Delete ${c.name}`}
+                    onClick={() => setCrons((prev) => prev.filter((x) => x.id !== c.id))}
+                    className="text-muted-foreground hover:text-destructive"
+                  >
+                    <Trash2 className="size-3" />
+                  </button>
+                </span>
+              ))}
+              {crons.length === 0 && (
+                <span className="text-xs text-muted-foreground">No crons yet — create one below.</span>
+              )}
             </div>
 
             <form
@@ -520,85 +650,45 @@ export function NerveAutomations({
         )}
 
         {section === "board" && (
-          <section aria-label="Task board" className="mx-auto max-w-6xl">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <Bot className="size-4 text-primary" /> Board
-              </h2>
-              <form
-                className="flex gap-2"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (!newCard.trim()) return;
-                  setCards((prev) => [
-                    { id: uid("card"), title: newCard.trim(), lane: "backlog", source: "You" },
-                    ...prev,
-                  ]);
-                  setNewCard("");
-                }}
-              >
-                <input
-                  value={newCard}
-                  onChange={(e) => setNewCard(e.target.value)}
-                  placeholder="New card title…"
-                  aria-label="New card title"
-                  className="h-9 w-56 rounded-md border bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring"
-                />
-                <button
-                  type="submit"
-                  className="inline-flex h-9 items-center gap-1 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90"
-                >
-                  <Plus className="size-3.5" /> Add
-                </button>
-              </form>
-            </div>
-            <div className="mt-4 grid gap-3 md:grid-cols-4">
-              {laneCards.map((lane) => (
-                <div key={lane.id} className="rounded-xl border bg-secondary/40 p-2.5">
-                  <h3 className="px-1 pb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-                    {lane.label} ({lane.cards.length})
-                  </h3>
-                  <div className="space-y-2">
-                    {lane.cards.map((card) => (
-                      <article key={card.id} className="rounded-lg border bg-card p-3">
-                        <p className="text-[13px] font-medium leading-5">{card.title}</p>
-                        {card.detail && (
-                          <p className="mt-0.5 text-xs text-muted-foreground">{card.detail}</p>
-                        )}
-                        <p className="mt-1 font-mono text-[10px] text-muted-foreground">{card.source}</p>
-                        <div className="mt-2 flex flex-wrap gap-1">
-                          {LANES.filter((l) => l.id !== card.lane).map((l) => (
-                            <button
-                              key={l.id}
-                              type="button"
-                              onClick={() =>
-                                setCards((prev) =>
-                                  prev.map((c) => (c.id === card.id ? { ...c, lane: l.id } : c)),
-                                )
-                              }
-                              className="rounded border px-1.5 py-0.5 text-[10px] text-muted-foreground hover:bg-secondary hover:text-foreground"
-                            >
-                              → {l.label}
-                            </button>
-                          ))}
-                          <button
-                            type="button"
-                            aria-label={`Delete ${card.title}`}
-                            onClick={() => setCards((prev) => prev.filter((c) => c.id !== card.id))}
-                            className="ml-auto grid size-6 place-items-center rounded text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-                          >
-                            <Trash2 className="size-3.5" />
-                          </button>
-                        </div>
-                      </article>
-                    ))}
-                    {lane.cards.length === 0 && (
-                      <p className="px-1 py-3 text-center text-xs text-muted-foreground">Empty</p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
+          <section aria-label="Task board" className="mx-auto max-w-none">
+            <KanbanBoard
+              board={taskBoard}
+              onOpen={(task) => {
+                onRunPrompt?.(task.description ?? task.title, task.title);
+              }}
+              onCreateTask={() => {}}
+              newTask={{
+                status: "todo",
+                card: (
+                  <form
+                    className="flex gap-2"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (!newCard.trim()) return;
+                      setCards((prev) => [
+                        { id: uid("card"), title: newCard.trim(), lane: "backlog", source: "You" },
+                        ...prev,
+                      ]);
+                      setNewCard("");
+                    }}
+                  >
+                    <input
+                      value={newCard}
+                      onChange={(e) => setNewCard(e.target.value)}
+                      placeholder="New task title…"
+                      aria-label="New card title"
+                      className="h-9 min-w-0 flex-1 rounded-md border bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring"
+                    />
+                    <button
+                      type="submit"
+                      className="inline-flex h-9 shrink-0 items-center gap-1 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90"
+                    >
+                      <Plus className="size-3.5" /> Add
+                    </button>
+                  </form>
+                ),
+              }}
+            />
           </section>
         )}
       </div>

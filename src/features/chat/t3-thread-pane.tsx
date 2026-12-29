@@ -15,6 +15,33 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { fetchModels, isElectron } from "@/lib/opencode";
 import type { Thread, ThreadsApi } from "@/lib/threads";
+// Exact upstream T3 Code thread row (vendored verbatim, preview mode).
+import { SidebarThreadRow } from "@/vendor/t3code/components/sidebar/SidebarThreadRow";
+import type { SidebarThreadSummary } from "@/vendor/t3code/client-runtime/state/shell";
+import { DEFAULT_SIDEBAR_ROW_LAYOUT } from "@/vendor/t3code/client-runtime/threadRowLayout";
+import { HOST_ENVIRONMENT_ID } from "@/vendor/t3code/state/environments";
+import { I18nProvider } from "@/vendor/t3code/i18n/I18nProvider";
+import { AppAtomRegistryProvider } from "@/vendor/t3code/rpc/atomRegistry";
+import "@/vendor/t3code/t3-theme.css";
+
+const PROVIDER_ENTRIES = new Map([
+  [
+    "opencode",
+    {
+      instanceId: "opencode",
+      driverKind: "opencode",
+      enabled: true,
+      displayName: "OpenCode",
+      accentColor: null,
+      acpRegistryAgentId: null,
+      acpRegistryIconUrl: null,
+      models: [],
+    },
+  ],
+]);
+
+const NOOP = () => {};
+const NOOP_EVENT = (_event: unknown) => {};
 
 function relTime(ts: number) {
   const s = Math.floor((Date.now() - ts) / 1000);
@@ -114,48 +141,134 @@ export function T3ThreadPane({
     }
   }
 
+  const toShell = (t: Thread): SidebarThreadSummary => {
+    const updatedIso = new Date(t.updatedAt).toISOString();
+    const runStatus =
+      t.status === "running" ? "running" : t.status === "error" ? "failed" : null;
+    return {
+      environmentId: HOST_ENVIRONMENT_ID,
+      id: t.id,
+      projectId: "hivedeck",
+      title: t.title,
+      providerInstanceId: "opencode",
+      modelSelection: {
+        instanceId: "opencode",
+        model: t.model ?? model ?? "opencode-go/deepseek-v4.1-flash",
+      },
+      runtimeMode: "full-access",
+      interactionMode: "default",
+      branch: null,
+      worktreePath: t.cwd ?? null,
+      lineage: { parentThreadId: null, relationshipToParent: null, rootThreadId: t.id },
+      forkedFrom: null,
+      linkOrigin: null,
+      delegatedFrom: null,
+      handoff: null,
+      workflowRun: null,
+      activeProviderThreadId: t.sessionId ?? t.id,
+      latestRun: runStatus
+        ? {
+            runId: `${t.id}-run`,
+            status: runStatus,
+            requestedAt: updatedIso,
+            startedAt: updatedIso,
+            completedAt: runStatus === "running" ? null : updatedIso,
+            assistantMessageId: null,
+          }
+        : null,
+      runtime: runStatus
+        ? {
+            status: runStatus,
+            activeRunId: runStatus === "running" ? `${t.id}-run` : null,
+            providerInstanceId: "opencode",
+            providerName: "OpenCode",
+            lastError: runStatus === "failed" ? "Run failed" : null,
+            updatedAt: updatedIso,
+          }
+        : null,
+      hasPendingApprovals: false,
+      hasPendingUserInput: false,
+      hasActionableProposedPlan: false,
+      pendingBackgroundTasks: [],
+      providerInstanceHistory: [],
+      goal: null,
+      itemCount: t.messages.length,
+      visibleItemCount: t.messages.length,
+      createdAt: new Date(t.createdAt).toISOString(),
+      updatedAt: updatedIso,
+      archivedAt: null,
+      settledOverride: null,
+      settledAt: null,
+      unsettledAt: null,
+      snoozedUntil: null,
+      pinnedAt: null,
+      pinOrderKey: null,
+      activeOrderKey: null,
+      deletedAt: null,
+      pullRequests: [],
+      latestUserMessageAt: updatedIso,
+      lastVisitedAt: active?.id === t.id ? updatedIso : null,
+      source: {
+        pendingRuntimeRequest: null,
+        latestRunQuiet: false,
+      } as unknown as SidebarThreadSummary["source"],
+    };
+  };
+
   const threadRow = (t: Thread) => {
     const selected = active?.id === t.id;
     return (
-      <div
-        key={t.id}
-        className={cn(
-          "group flex items-start gap-2 rounded-md px-2 py-2 text-left transition-colors hover:bg-secondary",
-          selected && "bg-channel-active",
-        )}
-      >
-        <button
-          type="button"
-          onClick={() => onSelectThread(t.id)}
-          className="flex min-w-0 flex-1 items-start gap-2 text-left"
-          aria-current={selected ? "true" : undefined}
-        >
-          <span className="mt-1.5">
-            <StatusDot status={t.status} />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="flex items-center gap-2">
-              <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{t.title}</span>
-              {t.unread && <span className="size-2 shrink-0 rounded-full bg-primary" />}
-            </span>
-            <span className="mt-0.5 block truncate font-mono text-[10px] text-muted-foreground">
-              {t.status === "running" ? (
-                <span className="inline-flex items-center gap-1 text-success">
-                  <LoaderCircle className="size-3 animate-spin" /> running
-                </span>
-              ) : (
-                t.status
-              )}
-              {t.model ? ` · ${t.model}` : ""}
-              {t.sessionId ? ` · ${t.sessionId.slice(0, 18)}` : ""} · {relTime(t.updatedAt)}
-            </span>
-          </span>
-        </button>
+      <div key={t.id} className="group relative">
+        <SidebarThreadRow
+          thread={toShell(t)}
+          variant="slim"
+          preview
+          layout={DEFAULT_SIDEBAR_ROW_LAYOUT}
+          section="active"
+          variantAction="settle"
+          settlementSupported={false}
+          snoozeSupported={false}
+          pinningSupported={false}
+          multiplePullRequestsSupported={false}
+          isPinned={false}
+          dropVerb={null}
+          dragOverPinned={false}
+          sweepAction={null}
+          snoozedUntil={null}
+          wokeAt={null}
+          isActive={selected}
+          isRouteThread={selected}
+          readOpensPullRequestsInRightPanel={() => false}
+          jumpLabel={null}
+          environmentLabel={null}
+          environmentMachine="desktop"
+          project={null}
+          projectIconFallbacks={[]}
+          projectDisplayName={t.cwd ?? null}
+          providerEntryByInstanceId={PROVIDER_ENTRIES}
+          timestampFormat="locale"
+          onThreadClick={() => onSelectThread(t.id)}
+          onThreadActivate={() => onSelectThread(t.id)}
+          onStartRename={NOOP_EVENT}
+          onRenameTitleChange={NOOP_EVENT}
+          onCommitRename={NOOP_EVENT}
+          onCancelRename={NOOP}
+          isRenaming={false}
+          renamingTitle=""
+          onContextMenu={NOOP_EVENT}
+          onSettle={NOOP_EVENT}
+          onActionSweepStart={NOOP_EVENT}
+          onUnsettle={NOOP_EVENT}
+          onSnooze={NOOP_EVENT}
+          onUnsnooze={NOOP_EVENT}
+          onUnpin={NOOP_EVENT}
+          onAcknowledgeWoke={NOOP_EVENT}
+        />
         <button
           type="button"
           aria-label={`Delete thread ${t.title}`}
           onClick={() => removeThread(t.id)}
-          className="mt-0.5 shrink-0 rounded p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-destructive/10 hover:text-destructive group-hover:opacity-100"
+          className="absolute right-1 top-1 z-10 rounded p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-destructive/10 hover:text-destructive group-hover:opacity-100"
         >
           <Trash2 className="size-3.5" />
         </button>
@@ -166,10 +279,12 @@ export function T3ThreadPane({
   if (!open) return null;
 
   return (
-    <aside
-      aria-label="OpenCode threads"
-      className="flex w-[380px] shrink-0 flex-col border-l bg-background max-lg:w-[320px]"
-    >
+    <AppAtomRegistryProvider>
+      <I18nProvider>
+        <aside
+          aria-label="OpenCode threads"
+          className="flex w-[380px] shrink-0 flex-col border-l bg-background max-lg:w-[320px]"
+        >
       <div className="flex h-14 shrink-0 items-center justify-between border-b px-4">
         <div>
           <h2 className="flex items-center gap-2 text-sm font-semibold">
@@ -380,7 +495,9 @@ export function T3ThreadPane({
             </button>
           </div>
         </div>
-      </div>
-    </aside>
+        </div>
+        </aside>
+      </I18nProvider>
+    </AppAtomRegistryProvider>
   );
 }

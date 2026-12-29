@@ -1,0 +1,81 @@
+// @ts-nocheck
+import { useEffect, useRef, useState } from 'react';
+import { X } from 'lucide-react';
+import { Button } from '@/vendor/nerve/src/components/ui/button';
+import { ToolButton } from '@/vendor/nerve/src/components/ui/ToolButton';
+import { useLeave } from '@/vendor/nerve/src/hooks/useLeave';
+import { failureNote, failureTitle } from './failureWords';
+import { NeedFrame } from './NeedFrame';
+import type { Press, RunFailure, TaskReview } from './needs';
+
+/** A press that can be refused, with the reason to show. */
+function usePress(press: Press | undefined) {
+  const [busy, setBusy] = useState(false);
+  const [refused, setRefused] = useState<string | null>(null);
+  const go = async () => {
+    if (!press || busy) return;
+    setBusy(true);
+    setRefused(null);
+    try {
+      setRefused(await press());
+    } finally {
+      setBusy(false);
+    }
+  };
+  return { busy, refused, go: () => { void go(); } };
+}
+
+function useMinute(): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 20_000);
+    return () => clearInterval(timer);
+  }, []);
+  return now;
+}
+
+/** The last run failed: which and when, what happens next, another try, and a way to be done with it. */
+export function FailedNeed({ failure, onLeave }: { failure: RunFailure; onLeave: () => void }) {
+  const now = useMinute();
+  const { busy, refused, go } = usePress(failure.again?.press);
+  const title = failureTitle(failure, now);
+  const note = failureNote(failure, now);
+  const root = useRef<HTMLElement>(null);
+  useLeave(root, onLeave);
+  return (
+    <NeedFrame
+      ref={root}
+      state="error"
+      title={title}
+      aria-label={title}
+      data-stands={`failed ${failure.what} ${failure.at}`}
+      className="is-short"
+      beside={failure.dismiss && <ToolButton icon={X} label="Dismiss" title="Dismiss: this failure was seen" onClick={failure.dismiss} />}
+    >
+      {(note || refused || failure.see || failure.again) && (
+        <div className="ok-foot">
+          <div className="ok-facts">
+            {note && <p title={failure.reason}>{note}</p>}
+            {refused && <p role="alert" className="type-small text-red-text">{refused}</p>}
+          </div>
+          <div className="ok-buttons">
+            {failure.see && <Button onClick={failure.see.press}>{failure.see.label}</Button>}
+            {failure.again && <Button variant="main" busy={busy} onClick={go}>{failure.again.label}</Button>}
+          </div>
+        </div>
+      )}
+    </NeedFrame>
+  );
+}
+
+/** The result of a task waits for the operator. What to change is written in the field below. */
+export function ReviewNeed({ review }: { review: TaskReview }) {
+  return (
+    <NeedFrame state="operator" title="Ready for your review" aria-label="Ready for your review" data-stands={`review ${review.id}`} className="is-short">
+      <div className="ok-foot">
+        <div className="ok-facts"><p>{review.words}</p></div>
+        <div className="ok-buttons"><Button variant="main" onClick={review.approve}>Approve</Button></div>
+      </div>
+    </NeedFrame>
+  );
+}

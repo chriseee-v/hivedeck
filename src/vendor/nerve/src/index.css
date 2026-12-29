@@ -1,0 +1,956 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./styles/type.css";
+@import "./styles/motion.css";
+@import "./styles/parts.css";
+@import "./styles/frame.css";
+/* Note: highlight.js theme is applied dynamically by applyTheme() in src/lib/themes.ts */
+
+@custom-variant dark (&:is(.dark *));
+
+/* The page that shows every part has a stylesheet of its own; it must not grow the app's */
+@source not "./parts";
+
+/*
+ * Nerve: one sheet with thin rules, in four palettes.
+ * Color reports and never decorates: blue works or is picked, orange waits for the operator, red
+ * failed, everything else is grey. The values live in src/lib/themes.ts, the rules in DESIGN.md.
+ *   styles/type.css     the type table, one class per name
+ *   styles/motion.css   times, and the rules for reduced motion and performance mode
+ *   styles/parts.css    the small parts, surfaces and paper
+ *   styles/frame.css    the top bar, the columns with their rules, the status bar
+ */
+
+/* Static (non-themeable) tokens */
+@theme {
+  /* Quattro reads and runs the controls, Plex Serif names and asks, Plex Mono measures. */
+  --font-sans: 'iA Writer Quattro S', 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'IBM Plex Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* One weight, 400: there are no classes for others */
+  --font-weight-*: initial;
+  --font-size-base: 13px;
+}
+
+@layer base {
+  html {
+    background: var(--color-background);
+    color-scheme: dark;
+    font-size: var(--font-size-base);
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+  * {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar) transparent;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+
+    /* Text: what everything is that says nothing else (styles/type.css) */
+    font-size: calc(14 * var(--u));
+    line-height: calc(20 * var(--u));
+    letter-spacing: var(--track-text);
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    /* No face is loaded above 400, and none may be faked */
+    font-synthesis-weight: none;
+    caret-color: var(--color-info);
+  }
+  /* Bold and strong words take the heading color in place of a heavier face */
+  :is(b, strong) {
+    font-weight: 400;
+    color: var(--color-heading);
+  }
+  :is(h1, h2, h3, h4, h5, h6, th) {
+    font-weight: 400;
+  }
+  body,
+  button,
+  input,
+  textarea,
+  select {
+    font-family: var(--font-sans);
+  }
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  #root {
+    min-height: 100vh;
+    min-height: 100dvh;
+    isolation: isolate;
+  }
+  /* Serif and mono are not tracked */
+  :is(code, pre, kbd, samp, .font-mono, .code-lang, .cm-editor) {
+    letter-spacing: 0;
+  }
+  :focus-visible {
+    outline: calc(3 * var(--u)) solid var(--color-ring);
+    outline-offset: calc(2 * var(--u));
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+}
+
+::selection {
+  background: var(--editor-selection);
+  color: var(--color-heading);
+}
+
+/* Scrollbar: a quiet rule, never a feature */
+:where([class*="overflow-y-auto"], [class*="overflow-x-auto"], [class*="overflow-auto"]) {
+  scrollbar-gutter: stable both-edges;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar);
+  border: 3px solid transparent;
+  border-radius: 2px;
+  background-clip: padding-box;
+  min-height: 32px;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--color-scrollbar-hover); }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* Shared measures */
+:root {
+  /* The rows inside an answer: a fold, a source, the head of a code block (28px at 15px base). */
+  --row-unit: 1.867rem;
+  /* Reading measure for agent prose: the whole column on most screens, capped at about 140 characters on very wide ones. */
+  --reading-measure: 72em;
+  /* Quattro's tracking. A face picked in Settings brings its own, so lib/fonts.ts sets these to 0 for it. */
+  --track-text: -0.025em;
+  --track-reading: -0.012em;
+}
+
+/* Safe areas. Zero in a browser tab that does not use viewport-fit=cover; the notch and
+   gesture values in an installed Android/iOS app. The shell owns the outer four edges;
+   fixed drawers and overlays, which sit outside the shell's padding, use them directly. */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+@utility pr-safe {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@utility pl-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+@utility px-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* The installed app: the top bar, composer and status bar all sit inside the safe area,
+   and 100dvh tracks the viewport as Android hides its bars or opens the keyboard. */
+.nerve-shell {
+  height: 100vh;
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+/* Shared component classes live in the components layer so Tailwind utilities can still adjust them. */
+@layer components {
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* A cached panel can settle inside one switch. Never delay the content itself. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-performance="on"]) .nerve-loading {
+    animation: loading-appear 120ms ease-out 120ms backwards;
+  }
+}
+@keyframes loading-appear { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* Search highlight */
+.search-highlight {
+  background: var(--editor-selection);
+  color: var(--color-heading);
+  padding: 0 1px;
+  border-radius: 1px;
+}
+/* The match the search stands at */
+.search-highlight[data-current] {
+  background: var(--color-live);
+  color: var(--color-primary-foreground);
+}
+
+/* The same in code and diffs, whose pieces are lit in place (transcript/wordsInPlace.ts) */
+::highlight(search-current) {
+  background-color: var(--color-live);
+  color: var(--color-primary-foreground);
+}
+
+/* Boot: panels are simply there; the first paint fades in once */
+[data-booted="false"] .boot-panel {
+  opacity: 0;
+}
+.boot-panel {
+  transition: opacity 0.18s var(--motion-ease);
+}
+[data-booted="true"] .boot-panel {
+  opacity: 1;
+}
+
+/* Wordmark: the lowercase "nerve" lockup in IBM Plex Mono, identical in every
+   theme and to nerve.zone and the docs (DESIGN.md, typography `wordmark`). Self-hosted under its own family
+   name (SIL Open Font License, public/fonts/ibm-plex-mono/LICENSE.md) so it never
+   collides with the Plex Mono loaded for code. Its look is in styles/frame.css. */
+@font-face {
+  font-family: 'Nerve Wordmark';
+  src: url('/fonts/ibm-plex-mono/IBMPlexMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer components {
+/* Summary shimmer (SummaryShimmer): the lines a summary will fill while a model writes it. Quiet
+   bars in the text's own line height, so the text lands without moving anything, lit by a soft
+   band of light that crosses them every 2s. Each placeholder joins one clock (--shimmer-phase),
+   so the light reads as one pass over the page. The band moves by transform only. It is a sign
+   of live work (The Switch Rule in DESIGN.md), and still under reduced motion and in performance
+   mode, where the bars alone say what is coming. */
+.summary-shimmer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.summary-shimmer-line {
+  display: flex;
+  align-items: center;
+  height: 1lh;
+}
+.summary-shimmer-line > span {
+  position: relative;
+  display: block;
+  height: 0.6em;
+  overflow: hidden;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-foreground) 8%, transparent);
+}
+.summary-shimmer-line > span::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 12rem;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-foreground) 13%, transparent), transparent);
+  transform: translateX(-12rem);
+  animation: summary-shimmer 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-delay: var(--shimmer-phase, 0ms);
+}
+@keyframes summary-shimmer {
+  from { transform: translateX(-12rem); }
+  to { transform: translateX(56rem); }
+}
+/* On paper the light is the page's own: the band brightens the bars toward the plate, never
+   darkens them. */
+html[data-theme="light"] .summary-shimmer-line > span::after {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-card) 85%, transparent), transparent);
+}
+.summary-shimmer-still .summary-shimmer-line > span::after {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .summary-shimmer-line > span::after {
+    display: none;
+  }
+}
+}
+
+/* Markdown rendering: prose holds a reading measure, plates (code, tables, charts) take the column */
+.msg-body {
+  /* Answers read as type-reading does, on the line of the type table */
+  font-size: calc(16 * var(--u));
+  line-height: calc(26 * var(--u));
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.msg-body > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.msg-body > :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6, hr, dl),
+.msg-body > .markdown-content > :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6, hr, dl),
+.msg-body > .markdown-content > details > :is(summary, p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6, hr, dl) {
+  max-width: var(--reading-measure);
+}
+.msg-body .markdown-content {
+  font-size: inherit;
+}
+.msg-body p {
+  margin: 0 0 0.8em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  word-break: break-word;
+}
+.msg-body p:last-child {
+  margin-bottom: 0;
+}
+.msg-body ul,
+.msg-body ol {
+  margin: 0.6em 0 0.9em;
+  padding-inline-start: 1.2rem;
+}
+.msg-body li + li {
+  margin-top: 0.3em;
+}
+.msg-body blockquote {
+  margin: 0.9em 0;
+  padding: 0.1em 0 0.1em 1rem;
+  border-left: 2px solid var(--color-pane-edge);
+  color: var(--color-muted-foreground);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.msg-body h1,
+.msg-body h2,
+.msg-body h3 {
+  font-family: var(--font-serif);
+  line-height: 1.3;
+  letter-spacing: 0;
+  margin: 1.2em 0 0.45em;
+}
+.msg-body > :is(h1, h2, h3):first-child {
+  margin-top: 0;
+}
+.msg-body code {
+  background: var(--color-hover);
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-size: 0.867em;
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+/* Code blocks are dark in every theme */
+.msg-body pre {
+  background: var(--code-ground);
+  color: var(--code-ink);
+  padding: 10px 12px;
+  margin: 10px 0;
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid var(--code-line);
+  border-radius: calc(4 * var(--u));
+}
+.msg-body pre code {
+  background: none;
+  padding: 0;
+  white-space: pre;
+  font-size: 0.867rem;
+}
+/* react-markdown wraps highlighted blocks in an outer pre; only the inner block is the plate */
+.msg-body pre:has(> .code-block-wrapper) {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.msg-body pre.hljs {
+  background: var(--code-ground);
+  border: 1px solid var(--code-line);
+  border-radius: calc(4 * var(--u));
+  position: relative;
+  padding: 2.133rem 12px 10px;
+  margin: 10px 0;
+}
+.msg-body pre.hljs .code-lang {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--row-unit);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--code-line);
+  font-size: 0.8rem;
+  color: var(--code-muted);
+  font-family: var(--font-mono);
+}
+/* Links in prose: blue words with a quiet underline that fills under the pointer */
+.msg-body a {
+  color: var(--color-info);
+  text-decoration: underline;
+  text-decoration-color: var(--color-info-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--motion-state) var(--motion-ease);
+}
+.msg-body a:hover {
+  text-decoration-color: var(--color-info);
+}
+
+/* Syntax token colors come from the active /hljs/<theme>.min.css stylesheet. */
+.msg-body table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Code block wrapper & action bar */
+.code-block-wrapper {
+  position: relative;
+}
+.code-block-wrapper .code-block-actions {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--motion-state) var(--motion-ease);
+  z-index: 10;
+}
+.code-block-wrapper:hover .code-block-actions,
+.code-block-wrapper:focus-within .code-block-actions {
+  opacity: 1;
+}
+.code-block-actions .code-action-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--code-muted);
+  line-height: 1;
+  min-height: 1.6rem;
+  min-width: 1.6rem;
+  padding: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  transition:
+    color var(--motion-state) var(--motion-ease),
+    background-color var(--motion-state) var(--motion-ease);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.code-block-actions .code-action-btn:hover {
+  color: var(--code-ink);
+  background: var(--code-line);
+}
+.code-block-actions .code-action-btn svg {
+  width: 14px;
+  height: 14px;
+}
+.code-block-actions .code-action-feedback {
+  color: var(--code-added);
+}
+
+/* Touch screens: actions always shown, with 44px targets. After the base rules, which have the same specificity. */
+@media (hover: none) {
+  .code-block-wrapper .code-block-actions {
+    opacity: 1;
+  }
+
+  .code-block-actions .code-action-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Markdown tables */
+.markdown-content {
+  @apply text-[0.867rem];
+  min-width: 0;
+  max-width: 100%;
+}
+.markdown-content > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.markdown-content .table-wrapper {
+  @apply overflow-x-auto my-3;
+}
+.markdown-content table.markdown-table {
+  @apply w-full border-collapse border-border;
+
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.markdown-content table.markdown-table th {
+  @apply text-left px-3 py-1.5 border-border text-muted-foreground;
+}
+.markdown-content table.markdown-table td {
+  @apply px-3 py-1.5 border-border;
+}
+.markdown-content table.markdown-table tr + tr td,
+.markdown-content table.markdown-table tbody tr:first-child td {
+  border-top: 1px solid var(--color-border);
+}
+.markdown-content table.markdown-table tbody tr:hover {
+  background: var(--color-hover);
+}
+.markdown-content a.markdown-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-pane-edge);
+  text-underline-offset: 0.2em;
+}
+.markdown-content a.markdown-link:hover {
+  text-decoration-color: currentColor;
+}
+.markdown-content .google-map-embed {
+  @apply my-3 w-full max-w-[680px];
+}
+.markdown-content .google-map-embed iframe {
+  @apply w-full rounded-[4px] border border-border;
+  aspect-ratio: 4 / 3;
+  min-height: 240px;
+}
+/* A ```bars fence (BarsBlock): a ranked list of labelled bars. Label left, value right in mono, a thin
+ * track under them filled to value/max. The highest is lit and the others stand back, as in the other
+ * charts; an item's own colour replaces both. The list resets the markdown list rules above (ul, li and
+ * p carry their own margins and markers there). */
+.markdown-content .markdown-bars {
+  width: 100%;
+  margin: 0.75rem 0;
+  text-align: left;
+}
+.markdown-content .markdown-bars-title {
+  margin-bottom: 0.6667rem;
+  font-size: 0.8667rem;
+  color: var(--color-muted-foreground);
+}
+.markdown-content .markdown-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.markdown-content .markdown-bars-list > li {
+  margin: 0;
+}
+.markdown-content .markdown-bars-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.867rem;
+  line-height: 1.3;
+  color: var(--color-foreground);
+}
+.markdown-content .markdown-bars-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.markdown-content .markdown-bars-value {
+  flex: none;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.markdown-content [data-lit] .markdown-bars-value {
+  color: var(--color-heading);
+}
+.markdown-content .markdown-bars-track {
+  height: 0.4rem;
+  margin-top: 0.3333rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--color-border);
+}
+.markdown-content .markdown-bars-fill {
+  height: 100%;
+  border-radius: inherit;
+  background-color: color-mix(in srgb, var(--color-live) 42%, var(--color-background));
+}
+.markdown-content [data-lit] .markdown-bars-fill {
+  background-color: var(--color-live);
+}
+.markdown-content .markdown-bars-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--color-muted-foreground);
+}
+.markdown-content .markdown-bars-note {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* The source chip and its list share the footer's flex line; the opened list takes a line of its own. */
+.markdown-content .markdown-bars-sources {
+  display: contents;
+}
+.markdown-content .markdown-bars-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2667rem;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-muted-foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--color-edge);
+  text-underline-offset: 0.2667rem;
+  cursor: pointer;
+  transition: color var(--motion-touch) var(--motion-ease);
+}
+.markdown-content .markdown-bars-chip:hover,
+.markdown-content .markdown-bars-chip[aria-expanded='true'] {
+  color: var(--color-heading);
+}
+.markdown-content .markdown-bars-chip-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.markdown-content .markdown-bars-chip-icon {
+  flex: none;
+  transition: transform var(--motion-touch) var(--motion-ease);
+}
+.markdown-content .markdown-bars-chip[aria-expanded='true'] .markdown-bars-chip-icon {
+  transform: rotate(180deg);
+}
+.markdown-content .markdown-bars-source-list {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.markdown-content .markdown-bars-source-list > li {
+  margin: 0;
+}
+.markdown-content .markdown-bars-source-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: var(--row-unit);
+  padding: 0.25rem 0.375rem;
+  border-radius: 3px;
+  color: var(--color-foreground);
+  text-decoration: none;
+  transition: background-color var(--motion-touch) var(--motion-ease);
+}
+.markdown-content .markdown-bars-source-link:hover {
+  background: var(--color-hover);
+}
+.markdown-content .markdown-bars-source-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--color-pane-edge);
+  text-underline-offset: 0.2em;
+}
+.markdown-content .markdown-bars-source-host {
+  flex: none;
+  font-size: 0.733rem;
+  color: var(--color-muted-foreground);
+}
+/* Phones: a 44px touch target for the chip and the links, the visible chip staying small. */
+@media (max-width: 640px) {
+  .markdown-content .markdown-bars-chip::after {
+    content: '';
+    position: absolute;
+    inset: min(0px, calc((100% - 44px) / 2)) -0.25rem;
+  }
+  .markdown-content .markdown-bars-source-link {
+    min-height: 2.75rem;
+    align-items: center;
+  }
+}
+.markdown-content p {
+  @apply my-2;
+}
+/* A <details> disclosure (remarkDetails): the summary is a row on the row unit with a chevron that
+ * turns when it opens, in the quiet color, lit under the pointer; the content sits under the chevron. */
+.markdown-content details {
+  @apply my-2;
+}
+.markdown-content details > summary {
+  display: block;
+  min-height: var(--row-unit);
+  box-sizing: border-box;
+  padding: 0.3rem 0.25rem;
+  border-radius: 3px;
+  color: var(--color-muted-foreground);
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--motion-touch) var(--motion-ease), background-color var(--motion-touch) var(--motion-ease);
+}
+.markdown-content details > summary::-webkit-details-marker {
+  display: none;
+}
+.markdown-content details > summary::before {
+  content: '';
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-inline-end: 0.55rem;
+  vertical-align: 0.1em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--motion-state) var(--motion-ease);
+}
+.markdown-content details[open] > summary::before {
+  transform: rotate(45deg);
+}
+.markdown-content details > summary:hover {
+  background: var(--color-hover);
+  color: var(--color-foreground);
+}
+.markdown-content details > :not(summary) {
+  margin-inline-start: 1.15rem;
+}
+.markdown-content ul,
+.markdown-content ol {
+  @apply my-2;
+  margin-left: 0;
+  padding-inline-start: 1.5rem;
+  list-style-position: outside;
+}
+.markdown-content ul {
+  list-style-type: disc;
+}
+.markdown-content ul ul {
+  list-style-type: circle;
+}
+.markdown-content ul ul ul {
+  list-style-type: square;
+}
+.markdown-content ol {
+  list-style-type: decimal;
+}
+.markdown-content ol ol {
+  list-style-type: lower-alpha;
+}
+.markdown-content ol ol ol {
+  list-style-type: lower-roman;
+}
+.markdown-content li {
+  @apply my-1;
+}
+.markdown-content :is(strong, b) {
+  font-weight: 400;
+  color: var(--color-heading);
+}
+.markdown-content em {
+  @apply italic;
+}
+.markdown-content h1, .markdown-content h2, .markdown-content h3 {
+  @apply mt-4 mb-2;
+
+  font-family: var(--font-serif);
+  letter-spacing: 0;
+  color: var(--color-heading);
+}
+.markdown-content h1 { font-size: calc(21.6 * var(--u)); line-height: calc(30 * var(--u)); }
+.markdown-content h2 { font-size: calc(18.4 * var(--u)); line-height: calc(24 * var(--u)); }
+.markdown-content h3 { font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); }
+.markdown-content :is(h4, h5, h6) { color: var(--color-heading); }
+
+.markdown-content .katex,
+.markdown-content .katex-display {
+  color: inherit;
+}
+
+.markdown-content .katex-display {
+  margin: 0.5em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* KaTeX writes its default error color (#cc0000) as an inline style on
+ * .katex-error spans, which would otherwise beat any class-selector color
+ * rule by specificity. !important is the minimum needed to let the themed
+ * color win the cascade against that inline attribute. */
+.markdown-content .katex-error {
+  color: var(--color-red-text) !important;
+}
+
+.markdown-document-content {
+  @apply text-[0.95rem] leading-7 text-foreground;
+}
+
+.markdown-document-content h1,
+.markdown-document-content h2,
+.markdown-document-content h3,
+.markdown-document-content h4,
+.markdown-document-content h5,
+.markdown-document-content h6 {
+  scroll-margin-top: 1rem;
+}
+
+.markdown-document-content blockquote {
+  @apply my-4 border-l-2 border-[var(--color-pane-edge)] pl-4 text-muted-foreground;
+}
+
+.markdown-document-content hr {
+  @apply my-5 border-border;
+}
+
+.markdown-document-content pre {
+  @apply my-4;
+}
+
+/*
+ * Every color token, registered for Tailwind. The values are in src/lib/themes.ts, for all four
+ * themes, and applyTheme() sets them before the first render.
+ */
+@theme inline {
+  /* Radius steps read the --r-* scale in :root below. */
+  --radius: var(--radius);
+  --radius-xs: var(--r-xs);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --radius-2xl: var(--r-2xl);
+  --radius-3xl: var(--r-3xl);
+  --radius-4xl: var(--r-4xl);
+  --color-background: var(--background);
+  --color-bar: var(--bar);
+  --color-bar-line: var(--bar-line);
+  --color-card: var(--card);
+  --color-plate: var(--plate);
+  --color-plate-line: var(--plate-line);
+  --color-plate-rest: var(--plate-rest);
+  --color-popover: var(--popover);
+  --color-sheet: var(--sheet);
+  --color-sheet-soft: var(--sheet-soft);
+  --color-hover: var(--hover);
+  --color-foreground: var(--foreground);
+  --color-heading: var(--heading);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-edge: var(--edge);
+  --color-edge-soft: var(--edge-soft);
+  --color-pane-off: var(--pane-off);
+  --color-pane-edge: var(--pane-edge);
+  --color-live: var(--live);
+  --color-live-text: var(--live-text);
+  --color-operator: var(--operator);
+  --color-operator-text: var(--operator-text);
+  --color-written: var(--written);
+  --color-send-ink: var(--send-ink);
+  --color-red: var(--red);
+  --color-red-text: var(--red-text);
+  --color-red-edge: var(--red-edge);
+  --color-info: var(--info);
+  --color-info-line: var(--info-line);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-edge: var(--primary-edge);
+  --color-ring: var(--ring);
+  --color-picked: var(--picked);
+  --color-picked-edge: var(--picked-edge);
+  --color-plate-glint: var(--plate-glint);
+  --color-plate-edge: var(--plate-edge);
+  --color-plate-shadow: var(--plate-shadow);
+  --color-lift-shadow: var(--lift-shadow);
+  --color-control-edge: var(--control-edge);
+  --color-frame-shadow: var(--frame-shadow);
+  --color-cell-off: var(--cell-off);
+  --color-hatch: var(--hatch);
+  --color-graph: var(--graph);
+  --color-wash: var(--wash);
+  --color-green: var(--green);
+  --color-purple: var(--purple);
+  --color-scrollbar: var(--scrollbar);
+  --color-scrollbar-hover: var(--scrollbar-hover);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-code-ground: var(--code-ground);
+  --color-code-line: var(--code-line);
+  --color-code-ink: var(--code-ink);
+  --color-code-muted: var(--code-muted);
+  --color-code-added: var(--code-added);
+  --color-code-removed: var(--code-removed);
+  --color-code-added-ground: var(--code-added-ground);
+  --color-code-removed-ground: var(--code-removed-ground);
+  --color-editor-ground: var(--editor-ground);
+  --color-editor-line: var(--editor-line);
+  --color-editor-ink: var(--editor-ink);
+  --color-editor-heading: var(--editor-heading);
+  --color-editor-muted: var(--editor-muted);
+  --color-editor-mark: var(--editor-mark);
+  --color-editor-name: var(--editor-name);
+  --color-editor-code: var(--editor-code);
+  --color-editor-error: var(--editor-error);
+  --color-editor-cursor: var(--editor-cursor);
+  --color-editor-selection: var(--editor-selection);
+  --color-editor-changed: var(--editor-changed);
+}
+
+/* Corners: 1 for lamps, 2 for tables, 3 for small keys, 4 for everything else. The larger steps
+   clamp, so no class can round a panel again. */
+:root {
+  --radius: calc(4 * var(--u));
+  --r-xs: 1px;
+  --r-sm: 2px;
+  --r-md: var(--radius);
+  --r-lg: var(--radius);
+  --r-xl: var(--radius);
+  --r-2xl: var(--radius);
+  --r-3xl: var(--radius);
+  --r-4xl: var(--radius);
+}
+
+/* The views switch as a view transition: the diamond slides to the open tab and the room
+   cross-fades underneath. styles/motion.css turns both off for reduced motion. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-fold);
+  animation-timing-function: var(--motion-ease);
+}
+
+/* iA Writer Quattro S, self-hosted (SIL Open Font License, public/fonts/ia-writer-quattro/LICENSE.md),
+   upright and italic at the one weight there is. */
+@font-face {
+  font-family: 'iA Writer Quattro S';
+  src: url('/fonts/ia-writer-quattro/iAWriterQuattroS-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'iA Writer Quattro S';
+  src: url('/fonts/ia-writer-quattro/iAWriterQuattroS-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* The window's ground carries the faint grain; what lies on it does not */
+.nerve-shell {
+  background-color: var(--color-background);
+  background-image: var(--paper-grain);
+  background-size: 180px 180px;
+}
+html[data-performance="on"] .nerve-shell {
+  background-image: none;
+}
