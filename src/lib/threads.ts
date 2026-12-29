@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { runPrompt, type OpenCodeEvent } from "@/lib/opencode";
-import { uid, useStored } from "@/lib/store";
+import { uid } from "@/lib/store";
 import { startDesignDelegation } from "@/features/chat/design-delegate";
 
 export type ThreadMessage = {
@@ -40,8 +40,67 @@ const timeOf = (ts: number) =>
  * Each thread owns one OpenCode session (`--session`), can run while others
  * run, and streams text / tool events into its own transcript.
  */
+// Shared singleton store: every useThreads() call site (host shell, main
+// chat, Nerve shims) must read/write the SAME thread list. Per-instance
+// localStorage state diverged — e.g. Nerve's seeded thread was overwritten
+// by the host instance's stale snapshot, leaving Nerve with no open chat.
+let sharedThreads: Thread[] = [];
+let sharedHydrated = false;
+const sharedListeners = new Set<() => void>();
+
+function setSharedThreads(
+  updater: Thread[] | ((prev: Thread[]) => Thread[]),
+) {
+  const next =
+    typeof updater === "function"
+      ? (updater as (prev: Thread[]) => Thread[])(sharedThreads)
+      : updater;
+  if (next === sharedThreads) return;
+  sharedThreads = next;
+  try {
+    window.localStorage.setItem("hd.t3threads", JSON.stringify(next));
+  } catch {
+    /* storage unavailable */
+  }
+  for (const listener of [...sharedListeners]) listener();
+}
+
+function subscribeSharedThreads(onStoreChange: () => void) {
+  if (!sharedHydrated) {
+    sharedHydrated = true;
+    try {
+      const raw = window.localStorage.getItem("hd.t3threads");
+      if (raw != null) {
+        const parsed = JSON.parse(raw) as Thread[];
+        if (Array.isArray(parsed) && parsed.length) sharedThreads = parsed;
+      }
+    } catch {
+      /* storage unavailable */
+    }
+  }
+  sharedListeners.add(onStoreChange);
+  if (sharedThreads.length) onStoreChange();
+  return () => {
+    sharedListeners.delete(onStoreChange);
+  };
+}
+
+function useSharedThreads() {
+  const threads = useSyncExternalStore(
+    subscribeSharedThreads,
+    () => sharedThreads,
+    () => sharedThreads,
+  );
+  const setThreads = useCallback(
+    (updater: Thread[] | ((prev: Thread[]) => Thread[])) =>
+      setSharedThreads(updater),
+    [],
+  );
+  return [threads, setThreads] as const;
+}
+
 export function useThreads() {
-  const [threads, setThreads] = useStored<Thread[]>("hd.t3threads", []);
+  const [threads, setThreads] = useSharedThreads();
   const cancels = useRef(new Map<string, () => void>());
   const delegatedDesignTasks = useRef(new Set<string>());
 

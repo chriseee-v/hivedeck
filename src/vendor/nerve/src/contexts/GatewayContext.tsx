@@ -177,10 +177,16 @@ export function GatewayProvider({ children }: { children: ReactNode }) {
       const api = host?.threadsApi;
       const sessionKey = String(params.sessionKey ?? '');
       const text = String(params.message ?? '');
-      const threadId = threadIdForKey(sessionKey);
+      let threadId = threadIdForKey(sessionKey);
       const runId = `run-${Date.now()}`;
       if (!api) return { runId, status: 'started' };
-      const thread = api.threads.find((t) => t.id === threadId);
+      let thread = api.threads.find((t) => t.id === threadId);
+      if (!thread) {
+        // New conversation from an empty/stale session key: create the
+        // Nerve-namespaced thread and run against it under the same key.
+        threadId = api.createThread({ title: text.slice(0, 48) || 'New chat', source: 'nerve' });
+        thread = api.threads.find((t) => t.id === threadId);
+      }
       api.appendThreadMessage(threadId, 'user', text);
       const userRow = {
         role: 'user',
@@ -224,7 +230,9 @@ export function GatewayProvider({ children }: { children: ReactNode }) {
           title: thread?.title,
         },
         (event) => {
-          if (event.type === 'text' && event.text) {
+          if (event.type === 'thinking' && event.text) {
+            emit('agent', agentFrame('thinking', { text: event.text }));
+          } else if (event.type === 'text' && event.text) {
             const first = accumulated.length === 0;
             accumulated += event.text;
             emit(
@@ -291,7 +299,7 @@ export function GatewayProvider({ children }: { children: ReactNode }) {
         case 'sessions.list': {
           if (!api) return { sessions: [], count: 0, totalCount: 0, hasMore: false, nextOffset: null };
           const spawnedBy = params.spawnedBy as string | undefined;
-          const all = api.threads.map(toSession);
+          const all = api.threads.filter((t) => t.source === 'nerve').map(toSession);
           const sessions = spawnedBy ? all.filter((s) => s.sessionKey === spawnedBy) : all;
           return { sessions, count: sessions.length, totalCount: sessions.length, hasMore: false, nextOffset: null };
         }

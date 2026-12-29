@@ -7,7 +7,7 @@ export interface DesignDelegation {
   html: string;
 }
 
-function extractHtml(text: string): string {
+export function extractHtmlArtifact(text: string): string {
   const fence = text.match(/```html\s*([\s\S]*?)```/i);
   if (fence?.[1]?.trim()) return fence[1].trim();
   const idx = text.search(/<!doctype html|<html[\s>]/i);
@@ -52,7 +52,7 @@ export function startDesignDelegation(
     (e) => {
       if (e.type === "text" && e.text) out += e.text;
       if (e.type === "done") {
-        const html = extractHtml(out);
+        const html = extractHtmlArtifact(out);
         try {
           localStorage.setItem(`hd.od.files.${projectId}`, html);
         } catch {}

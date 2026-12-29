@@ -2,8 +2,12 @@ import { useEffect } from "react";
 import { App } from "@/vendor/open-design/apps/web/src/App";
 import { I18nProvider } from "@/vendor/open-design/apps/web/src/i18n";
 import { AnalyticsProvider } from "@/vendor/open-design/apps/web/src/analytics/provider";
-import { fetchModels, runPrompt } from "@/lib/opencode";
+import { FALLBACK_MODELS, fetchModels, fetchStatus, runPrompt } from "@/lib/opencode";
 import { uid } from "@/lib/store";
+import { extractHtmlArtifact } from "@/features/chat/design-delegate";
+import SKILLS_INDEX from "@/vendor/open-design-data/skills.json";
+import TEMPLATES_INDEX from "@/vendor/open-design-data/design-templates.json";
+import SYSTEMS_INDEX from "@/vendor/open-design-data/design-systems.json";
 
 // Full upstream Open Design web app (exact App + providers + theme CSS),
 // mounted in-process. Transport boundary only: the daemon REST surface
@@ -55,9 +59,15 @@ function loadStoredHtml(projectId: string): string | null {
 
 interface LocalRun {
   id: string;
-  status: "running" | "completed" | "failed";
+  status: "running" | "completed" | "failed" | "canceled";
   output: string;
   error?: string | undefined;
+  projectId?: string;
+  buffer: string[];
+  listeners: Set<ReadableStreamDefaultController<Uint8Array>>;
+  done: boolean;
+  cancel?: () => void;
+  keepalive?: ReturnType<typeof setInterval>;
 }
 
 interface ApiBody {
@@ -69,9 +79,108 @@ interface ApiBody {
   message?: string;
   prompt?: string;
   input?: string;
+  currentPrompt?: string;
+  projectId?: string;
+  conversationId?: string;
+  model?: string;
+  agentId?: string;
+  skillId?: string;
+  skillIds?: string[];
+  designSystemId?: string;
+  description?: string;
+  body?: string;
+  triggers?: string[];
   [key: string]: unknown;
 }
 const runs = new Map<string, LocalRun>();
+const sseEncoder = new TextEncoder();
+
+function pushFrame(run: LocalRun, event: string, data: unknown) {
+  const frame = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
+  run.buffer.push(frame);
+  for (const c of [...run.listeners]) {
+    try {
+      c.enqueue(sseEncoder.encode(frame));
+    } catch {}
+  }
+}
+
+function finishRun(run: LocalRun, endData: Record<string, unknown>) {
+  if (run.done) return;
+  run.done = true;
+  pushFrame(run, "end", endData);
+  if (run.keepalive) clearInterval(run.keepalive);
+  for (const c of [...run.listeners]) {
+    try {
+      c.close();
+    } catch {}
+  }
+  run.listeners.clear();
+}
+
+type SkillLike = Record<string, unknown> & { id: string };
+const BUILTIN_SKILLS = SKILLS_INDEX as unknown as SkillLike[];
+const BUILTIN_TEMPLATES = TEMPLATES_INDEX as unknown as SkillLike[];
+const BUILTIN_SYSTEMS = SYSTEMS_INDEX as unknown as SkillLike[];
+let pluginsPromise: Promise<SkillLike[]> | null = null;
+function loadPlugins() {
+  pluginsPromise ??= import("@/vendor/open-design-data/plugins.json").then(
+    (m) => m.default as unknown as SkillLike[],
+  );
+  return pluginsPromise;
+}
+// Bodies are multi-MB; load each index lazily on first detail/generation use.
+let skillBodiesPromise: Promise<Record<string, string>> | null = null;
+let templateBodiesPromise: Promise<Record<string, string>> | null = null;
+let systemBodiesPromise: Promise<Record<string, string>> | null = null;
+function loadSkillBodies() {
+  skillBodiesPromise ??= import("@/vendor/open-design-data/skill-bodies.json").then(
+    (m) => m.default as Record<string, string>,
+  );
+  return skillBodiesPromise;
+}
+function loadTemplateBodies() {
+  templateBodiesPromise ??= import("@/vendor/open-design-data/template-bodies.json").then(
+    (m) => m.default as Record<string, string>,
+  );
+  return templateBodiesPromise;
+}
+function loadSystemBodies() {
+  systemBodiesPromise ??= import("@/vendor/open-design-data/system-bodies.json").then(
+    (m) => m.default as Record<string, string>,
+  );
+  return systemBodiesPromise;
+}
+
+function loadUserSkills(): SkillLike[] {
+  try {
+    const raw = localStorage.getItem("hd.od.userSkills");
+    return raw ? (JSON.parse(raw) as SkillLike[]) : [];
+  } catch {
+    return [];
+  }
+}
+function saveUserSkills(skills: SkillLike[]) {
+  try {
+    localStorage.setItem("hd.od.userSkills", JSON.stringify(skills));
+  } catch {}
+}
+function allSkills(): SkillLike[] {
+  return [...loadUserSkills(), ...BUILTIN_SKILLS];
+}
+async function skillBody(id: string): Promise<string> {
+  try {
+    const bodies = JSON.parse(localStorage.getItem("hd.od.userSkillBodies") || "{}") as Record<
+      string,
+      string
+    >;
+    if (bodies[id]) return bodies[id];
+  } catch {}
+  const builtin = await loadSkillBodies();
+  if (builtin[id]) return builtin[id];
+  const templates = await loadTemplateBodies();
+  return templates[id] ?? "";
+}
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -86,6 +195,72 @@ const SKILL_CATALOG = [
   { id: "dashboard", name: "Dashboard", description: "Data dashboard prototype" },
   { id: "live-artifact", name: "Live artifact", description: "Interactive artifact" },
 ];
+
+type AgentInfoLike = {
+  id: string;
+  name: string;
+  bin: string;
+  available: boolean;
+  authStatus: string;
+  version: string | null;
+  models: { id: string; label: string }[];
+  modelsSource: string;
+  externalMcpInjection: string;
+};
+
+let agentInfoCache: AgentInfoLike | null = null;
+let agentInfoPromise: Promise<AgentInfoLike> | null = null;
+
+function withTimeout<T>(p: Promise<T>, ms: number): Promise<T | null> {
+  return Promise.race([
+    p,
+    new Promise<null>((resolve) => setTimeout(() => resolve(null), ms)),
+  ]).catch(() => null);
+}
+
+function toAgentInfo(models: string[], version: string | null, live: boolean): AgentInfoLike {
+  return {
+    id: "opencode",
+    name: "OpenCode",
+    bin: "opencode",
+    available: true,
+    authStatus: "ok",
+    version,
+    models: models.map((id) => ({ id, label: id.split("/").pop() ?? id })),
+    modelsSource: live ? "live" : "fallback",
+    externalMcpInjection: "opencode-env-content",
+  };
+}
+
+async function loadAgentInfo(): Promise<AgentInfoLike> {
+  if (agentInfoCache) return agentInfoCache;
+  agentInfoPromise ??= (async () => {
+    const [modelsResult, status] = await Promise.all([
+      withTimeout(fetchModels(), 1500),
+      withTimeout(fetchStatus(), 800),
+    ]);
+    const live = Boolean(modelsResult?.live && modelsResult.models.length);
+    const info = toAgentInfo(
+      live ? modelsResult!.models : FALLBACK_MODELS,
+      status?.version ?? null,
+      live,
+    );
+    agentInfoCache = info;
+    // Upgrade to live models in the background for the next boot; the
+    // current answer must never wait on a CLI spawn.
+    if (!live) {
+      void fetchModels()
+        .then((r) => {
+          if (r.live && r.models.length) {
+            agentInfoCache = toAgentInfo(r.models, agentInfoCache?.version ?? null, true);
+          }
+        })
+        .catch(() => undefined);
+    }
+    return info;
+  })();
+  return agentInfoPromise;
+}
 
 async function handleApi(url: string, init?: RequestInit): Promise<Response | null> {
   const u = new URL(url, window.location.origin);
@@ -173,26 +348,157 @@ async function handleApi(url: string, init?: RequestInit): Promise<Response | nu
   }
 
   if (path.startsWith("/api/skills")) {
-    return json({ skills: SKILL_CATALOG });
+    const rest = path.slice("/api/skills".length);
+    const idMatch = rest.match(/^\/(.+)$/);
+    const sid = idMatch ? decodeURIComponent(idMatch[1] ?? "") : null;
+    if (sid && sid.includes("/files")) return json({ files: [] });
+    if (sid && method === "GET") {
+      const found = allSkills().find((s) => s.id === sid);
+      if (!found) return json({ error: "skill not found" }, 404);
+      return json({ ...found, body: await skillBody(sid) });
+    }
+    if (sid && method === "DELETE") {
+      saveUserSkills(loadUserSkills().filter((s) => s.id !== sid));
+      return json({ ok: true });
+    }
+    if (method === "POST" && !sid) {
+      const name = String(body.name || "custom-skill").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-") || "custom-skill";
+      const summary: SkillLike = {
+        id: name,
+        name,
+        description: String(body.description || ""),
+        triggers: Array.isArray(body.triggers) ? body.triggers : [],
+        mode: "utility",
+        source: "user",
+        previewType: "md",
+        designSystemRequired: false,
+        defaultFor: [],
+        upstream: null,
+        hasBody: Boolean(body.body),
+        examplePrompt: "",
+        aggregatesExamples: false,
+      };
+      saveUserSkills([summary, ...loadUserSkills()]);
+      try {
+        const bodies = JSON.parse(localStorage.getItem("hd.od.userSkillBodies") || "{}") as Record<string, string>;
+        bodies[name] = String(body.body || "");
+        localStorage.setItem("hd.od.userSkillBodies", JSON.stringify(bodies));
+      } catch {}
+      return json({ skill: summary }, 201);
+    }
+    if (sid && (method === "PUT" || method === "POST")) {
+      const existing = loadUserSkills().find((s) => s.id === sid);
+      if (existing) {
+        const updated = { ...existing, ...(body.description ? { description: String(body.description) } : {}) };
+        saveUserSkills(loadUserSkills().map((s) => (s.id === sid ? updated : s)));
+        return json({ skill: updated });
+      }
+      const found = allSkills().find((s) => s.id === sid);
+      return json({ skill: found ?? { id: sid } });
+    }
+    return json({ skills: allSkills() });
   }
   if (path.startsWith("/api/design-templates") || path.startsWith("/api/templates")) {
-    const templates = SKILL_CATALOG.map((s) => ({ ...s, mode: "prototype" }));
-    return json({ templates, skills: templates });
+    const base = path.startsWith("/api/design-templates") ? "/api/design-templates" : "/api/templates";
+    const rest = path.slice(base.length);
+    const idMatch = rest.match(/^\/(.+)$/);
+    if (idMatch && method === "GET") {
+      const tid = decodeURIComponent(idMatch[1] ?? "");
+      if (tid.includes("/")) return json({});
+      const found = BUILTIN_TEMPLATES.find((s) => s.id === tid);
+      if (!found) return json({ error: "template not found" }, 404);
+      return json({ ...found, body: (await loadTemplateBodies())[tid] ?? "" });
+    }
+    return json({ designTemplates: BUILTIN_TEMPLATES });
   }
+  if (path === "/api/workspace/context") return json({ context: null });
+  if (path === "/api/workspace/design-systems/team") return json({ designSystems: [] });
   if (path.startsWith("/api/design-systems")) {
-    const systems = [
-      "linear-app", "vercel", "stripe", "supabase", "notion", "figma", "github",
-      "default", "minimal", "modern", "dashboard", "enterprise", "brutalism",
-      "glassmorphism", "editorial", "luxury", "claude", "cursor", "openai",
-      "opencode-ai", "nvidia", "ollama", "huggingface", "raycast", "mintlify",
-    ].map((id) => ({ id, name: id, description: `${id} design system` }));
-    return json({ systems, designSystems: systems });
+    const rest = path.slice("/api/design-systems".length);
+    const idMatch = rest.match(/^\/(.+)$/);
+    if (idMatch && method === "GET") {
+      const rawId = decodeURIComponent(idMatch[1] ?? "");
+      const [sysId, ...sub] = rawId.split("/");
+      const found = BUILTIN_SYSTEMS.find((s) => s.id === sysId);
+      if (!found) return json({ error: "design system not found" }, 404);
+      const sysBody = (await loadSystemBodies())[sysId ?? ""] ?? "";
+      if (sub[0] === "files")
+        return json({ files: [{ path: "DESIGN.md", kind: "file", size: sysBody.length }] });
+      if (sub[0] === "file")
+        return new Response(sysBody, { headers: { "content-type": "text/plain; charset=utf-8" } });
+      return json({ ...found, body: sysBody });
+    }
+    return json({ designSystems: BUILTIN_SYSTEMS });
   }
+  if (path.startsWith("/api/plugins")) {
+    const applyMatch = path.match(/^\/api\/plugins\/(.+)\/apply$/);
+    if (applyMatch && method === "POST") {
+      const pid = decodeURIComponent(applyMatch[1] ?? "");
+      const plugin = (await loadPlugins()).find(
+        (p) => p.id === pid || p["pluginId"] === pid || p["name"] === pid,
+      );
+      return json({
+        ok: true,
+        prompt: plugin
+          ? `Use the ${String(plugin["title"] || plugin["name"] || "")} plugin: ${String(plugin["description"] || "")}`
+          : "",
+        inputs: [],
+      });
+    }
+    if (method === "GET") return json({ plugins: await loadPlugins() });
+    return json({ ok: true });
+  }
+  if (path.startsWith("/api/codex-pets")) return json({ pets: [] });
+  // Boot-critical daemon-config endpoints: answer instantly from
+  // localStorage so OD's "Loading workspace…" gate (daemonConfigLoaded)
+  // clears immediately on every mount instead of waiting on the network.
+  if (path === "/api/app-config") {
+    if (method === "GET") {
+      try {
+        const raw = localStorage.getItem("hd.od.appConfig");
+        return json({ config: raw ? JSON.parse(raw) : null });
+      } catch {
+        return json({ config: null });
+      }
+    }
+    try {
+      const config = body["config"] ?? body;
+      localStorage.setItem("hd.od.appConfig", JSON.stringify(config));
+    } catch {}
+    return json({ ok: true });
+  }
+  if (path === "/api/connectors/composio/config") {
+    return method === "GET"
+      ? json({ configured: false, apiKeyTail: "" })
+      : json({ ok: true });
+  }
+  if (path === "/api/media/config") {
+    return method === "GET" ? json({ providers: {} }) : json({ ok: true });
+  }
+  if (path === "/api/connectors/status") return json({ statuses: {} });
+  if (path === "/api/connectors") return json({ connectors: [] });
+  if (path === "/api/version") return json({ version: "hivedeck-1.0.0" });
   if (path.startsWith("/api/brands")) return json({ brands: [] });
   if (path.startsWith("/api/library")) return json({ items: [], assets: [] });
   if (path.startsWith("/api/memory")) return json({ items: [], memories: [] });
   if (path.startsWith("/api/agents")) {
-    return json({ agents: [{ id: "opencode", name: "OpenCode", available: true }] });
+    // Never block OD's boot/onboarding on live CLI spawns: answer instantly
+    // from cache/fallback models, refresh the cache in the background.
+    const info = await loadAgentInfo();
+    const isStream = new URL(url, window.location.origin).searchParams.get("stream") === "1";
+    if (isStream) {
+      const stream = new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(sseEncoder.encode(`event: agent\ndata: ${JSON.stringify(info)}\n\n`));
+          controller.enqueue(sseEncoder.encode("event: done\ndata: {}\n\n"));
+          controller.close();
+        },
+      });
+      return new Response(stream, {
+        headers: { "content-type": "text/event-stream", "cache-control": "no-cache" },
+      });
+    }
+    return json({ agents: [info] });
   }
   if (path.startsWith("/api/models") || path.includes("/gateway/models")) {
     const { models } = await fetchModels();
@@ -208,35 +514,117 @@ async function handleApi(url: string, init?: RequestInit): Promise<Response | nu
     return json({ settings: {}, config: {} });
   }
   if (path.startsWith("/api/runs")) {
+    const cancelMatch = path.match(/^\/api\/runs\/([^/]+)\/cancel$/);
+    if (cancelMatch && method === "POST") {
+      const run = runs.get(decodeURIComponent(cancelMatch[1] ?? ""));
+      if (run && !run.done) {
+        run.status = "canceled";
+        run.cancel?.();
+        finishRun(run, { code: 130, status: "canceled" });
+      }
+      return json({ ok: true });
+    }
+    const eventsMatch = path.match(/^\/api\/runs\/([^/]+)\/events$/);
+    if (eventsMatch && method === "GET") {
+      const run = runs.get(decodeURIComponent(eventsMatch[1] ?? ""));
+      if (!run) return json({ error: "run not found" }, 404);
+      const stream = new ReadableStream<Uint8Array>({
+        start(controller) {
+          run.listeners.add(controller);
+          for (const f of run.buffer) {
+            try { controller.enqueue(sseEncoder.encode(f)); } catch {}
+          }
+          if (run.done) {
+            try { controller.close(); } catch {}
+            run.listeners.delete(controller);
+            return;
+          }
+          run.keepalive = setInterval(() => {
+            try { controller.enqueue(sseEncoder.encode(": keepalive\n\n")); } catch {}
+          }, 5000);
+        },
+        cancel(controller) {
+          run.listeners.delete(controller);
+          if (run.keepalive) clearInterval(run.keepalive);
+        },
+      });
+      return new Response(stream, { headers: { "content-type": "text/event-stream", "cache-control": "no-cache" } });
+    }
     const runMatch = path.match(/\/api\/runs\/([^/]+)/);
     if (method === "POST" && !runMatch) {
       const id = uid("run");
-      const prompt = String(body.prompt ?? body.message ?? body.input ?? "");
-      const run: LocalRun = { id, status: "running", output: "" };
+      const promptText = String(body.currentPrompt ?? body.message ?? body.prompt ?? body.input ?? "");
+      const projectId = typeof body.projectId === "string" ? body.projectId : undefined;
+      const run: LocalRun = {
+        id,
+        status: "running",
+        output: "",
+        ...(projectId ? { projectId } : {}),
+        buffer: [],
+        listeners: new Set(),
+        done: false,
+      };
       runs.set(id, run);
-      runPrompt(
-        [
-          "You are Open Design's generator. Create ONE complete self-contained HTML file for this brief and reply with ONLY a ```html code block:",
-          "",
-          prompt,
-        ].join("\n"),
-        { title: "Open Design run" },
+      pushFrame(run, "start", { bin: "opencode", protocolVersion: 1, projectId: projectId ?? null, model: typeof body.model === "string" ? body.model : null });
+      const systemBody =
+        typeof body.designSystemId === "string"
+          ? ((await loadSystemBodies())[body.designSystemId] ?? "")
+          : "";
+      const skillIds = [body.skillId, ...(Array.isArray(body.skillIds) ? body.skillIds : [])].filter(Boolean) as string[];
+      const skillContext = (await Promise.all(skillIds.map((sid) => skillBody(sid))))
+        .filter(Boolean)
+        .join("\n\n")
+        .slice(0, 12000);
+      const genPrompt = [
+        "You are Open Design's generator. Create ONE complete self-contained HTML file for this brief and reply with ONLY a ```html code block:",
+        ...(systemBody ? ["", "Follow this design system (DESIGN.md):", systemBody.slice(0, 12000)] : []),
+        ...(skillContext ? ["", "Follow this skill:", skillContext] : []),
+        "",
+        promptText,
+      ].join("\n");
+      let toolSeq = 0;
+      const handle = runPrompt(
+        genPrompt,
+        { title: "Open Design run", ...(typeof body.model === "string" ? { model: body.model } : {}) },
         (e) => {
-          if (e.type === "text" && e.text) run.output += e.text;
-          if (e.type === "done") run.status = "completed";
-          if (e.type === "error") {
+          if (e.type === "thinking" && e.text) {
+            pushFrame(run, "agent", { type: "thinking_delta", delta: e.text });
+          } else if (e.type === "text" && e.text) {
+            run.output += e.text;
+            pushFrame(run, "agent", { type: "text_delta", delta: e.text });
+          } else if (e.type === "tool") {
+            pushFrame(run, "agent", { type: "tool_use", id: `${id}-tc${++toolSeq}`, name: e.tool ?? "tool", input: {} });
+          } else if (e.type === "done") {
+            run.status = "completed";
+            const html = extractHtmlArtifact(run.output);
+            let stored = false;
+            if (projectId && html) {
+              try { localStorage.setItem(`hd.od.files.${projectId}`, html); stored = true; } catch {}
+            }
+            finishRun(run, { code: 0, status: "succeeded", artifactCount: stored ? 1 : 0, artifactPaths: stored ? ["index.html"] : [] });
+          } else if (e.type === "error") {
             run.status = "failed";
             run.error = e.error;
+            finishRun(run, { code: 1, status: "failed" });
           }
         },
       );
-      return json({ id, runId: id, status: "running", run }, 201);
+      run.cancel = handle.cancel;
+      return json({ runId: id, id, status: "running" }, 201);
     }
     if (runMatch) {
       const run = runs.get(decodeURIComponent(runMatch[1] ?? ""));
-      if (run) return json(run);
+      if (run) {
+        return json({
+          runId: run.id,
+          id: run.id,
+          status: run.status === "completed" ? "succeeded" : run.status,
+          output: run.output,
+          ...(run.error ? { error: run.error } : {}),
+        });
+      }
     }
-    return json({ runs: [...runs.values()] });
+    return json({ runs: [...runs.values()].map((r) => ({ id: r.id, runId: r.id, status: r.status })) });
   }
   if (path.startsWith("/api/chat")) {
     const prompt = String(body.message ?? body.prompt ?? body.content ?? "");
@@ -262,6 +650,23 @@ export function ODFullApp() {
   // Design tab opens with the full Open Design sidebar, as upstream shows it.
   try {
     window.localStorage.setItem("od.entry.railOpen", "true");
+    // Seed OD's persisted config as onboarded with OpenCode selected, so
+    // first paint skips both the "Loading workspace…" gate and the
+    // first-run Local Agent onboarding (which dead-ended on "No agents
+    // detected yet" before the agents stream settled).
+    const raw = window.localStorage.getItem("open-design:config");
+    const existing = raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
+    window.localStorage.setItem(
+      "open-design:config",
+      JSON.stringify({
+        ...existing,
+        onboardingCompleted: true,
+        agentId:
+          typeof existing["agentId"] === "string" && existing["agentId"]
+            ? existing["agentId"]
+            : "opencode",
+      }),
+    );
   } catch {}
   useEffect(() => {
     // Same stylesheet set as upstream app/layout.tsx globals.
@@ -286,7 +691,19 @@ export function ODFullApp() {
         const handled = await handleApi(rawUrl, init);
         if (handled) return handled;
       } catch {
-        // Fall through to the real fetch.
+        // An /api/* failure must never fall through to the network (the
+        // host server would SSR-404 slowly and pin OD's boot gates).
+        try {
+          const checkUrl =
+            typeof input === "string"
+              ? input
+              : input instanceof URL
+                ? input.href
+                : input.url;
+          if (new URL(checkUrl, window.location.origin).pathname.startsWith("/api/")) {
+            return json({});
+          }
+        } catch {}
       }
       return originalFetch(input as never, init);
     };

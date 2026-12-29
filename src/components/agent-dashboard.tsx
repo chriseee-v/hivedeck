@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   Activity,
   AtSign,
@@ -944,6 +944,32 @@ export function AgentDashboard() {
   const [draft, setDraft] = useState("");
   const [attachment, setAttachment] = useState("");
   const [view, setView] = useState<HiveView>("today");
+  // Keep heavy views (Design, Nerve, Chat) mounted once visited and hide
+  // them instead of unmounting: remounting re-ran their whole boot pass
+  // (OD's "Loading workspace…" gate, Nerve session seeding) on every tab
+  // switch. Hidden views cost nothing but memory.
+  const [visitedViews, setVisitedViews] = useState<ReadonlySet<HiveView>>(
+    () => new Set<HiveView>(),
+  );
+  useEffect(() => {
+    setVisitedViews((prev) => {
+      if (prev.has(view)) return prev;
+      const next = new Set(prev);
+      next.add(view);
+      return next;
+    });
+  }, [view]);
+  // Warm the heavy lazy chunks shortly after first paint so the first
+  // click on Design/Agents/Chat is instant too.
+  useEffect(() => {
+    const warm = () => {
+      void import("@/features/design/od-app").catch(() => undefined);
+      void import("@/features/automations/nerve-app").catch(() => undefined);
+      void import("@/features/chat/t3-chat").catch(() => undefined);
+    };
+    const t = setTimeout(warm, 2500);
+    return () => clearTimeout(t);
+  }, []);
   const threadsApi = useThreads();
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
   const [threadsOpen, setThreadsOpen] = useState(true);
@@ -1106,16 +1132,24 @@ export function AgentDashboard() {
         </main>
       )}
 
-      {view === "automations" && (
-        <main className="flex min-w-0 flex-1 flex-col">
+      {(visitedViews.has("automations") || visitedViews.has("activity")) && (
+        <main
+          className="flex min-w-0 flex-1 flex-col"
+          style={{
+            display: view === "automations" || view === "activity" ? undefined : "none",
+          }}
+        >
           <Suspense fallback={null}>
             <NerveFullApp threadsApi={threadsApi} />
           </Suspense>
         </main>
       )}
 
-      {view === "design" && (
-        <main className="flex min-w-0 flex-1 flex-col">
+      {visitedViews.has("design") && (
+        <main
+          className="flex min-w-0 flex-1 flex-col"
+          style={{ display: view === "design" ? undefined : "none" }}
+        >
           <Suspense fallback={null}>
             <ODFullApp />
           </Suspense>
@@ -1130,16 +1164,8 @@ export function AgentDashboard() {
         </main>
       )}
 
-      {view === "activity" && (
-        <main className="flex min-w-0 flex-1 flex-col">
-          <Suspense fallback={null}>
-            <NerveFullApp threadsApi={threadsApi} />
-          </Suspense>
-        </main>
-      )}
-
-      {view === "chat" && (
-        <>
+      {visitedViews.has("chat") && (
+        <div className={view === "chat" ? "contents" : "hidden"}>
           <T3Sidebar
             threadsApi={threadsApi}
             activeThreadId={activeThreadId}
@@ -1166,7 +1192,7 @@ export function AgentDashboard() {
               onSelectThread={setActiveThreadId}
             />
           )}
-        </>
+        </div>
       )}
       <NewChannelDialog open={newChannelOpen} onOpenChange={setNewChannelOpen} onCreate={createChannel} />
       <ConnectAgentDialog open={connectDialogOpen} onOpenChange={setConnectDialogOpen} />

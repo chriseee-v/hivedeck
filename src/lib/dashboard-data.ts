@@ -98,6 +98,14 @@ export const initialAgents: Agent[] = [
     active: false,
     avatarTone: "pink",
   },
+  {
+    id: "carousel-research",
+    name: "Carousel Research",
+    description: "Collects Instagram carousel references and summarizes which formats, hooks, and layouts perform well.",
+    runs: 0,
+    active: true,
+    avatarTone: "amber",
+  },
 ];
 
 export const directMessages = [

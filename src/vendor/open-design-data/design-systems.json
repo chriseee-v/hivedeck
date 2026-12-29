@@ -1,0 +1,1532 @@
+[
+ {
+  "id": "_schema",
+  "title": "_schema",
+  "category": "design-systems",
+  "summary": "",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "agentic",
+  "title": "Agentic",
+  "category": "Themed & Unique",
+  "summary": "Bundled OpenDesign package for Agentic, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "airbnb",
+  "title": "Airbnb",
+  "category": "E-Commerce & Retail",
+  "summary": "Bundled OpenDesign package for Airbnb, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "airtable",
+  "title": "Airtable",
+  "category": "Design & Creative",
+  "summary": "Bundled OpenDesign package for Airtable, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "ant",
+  "title": "Ant",
+  "category": "Professional & Corporate",
+  "summary": "Bundled OpenDesign package for Ant, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "apple",
+  "title": "Apple",
+  "category": "Media & Consumer",
+  "summary": "Bundled OpenDesign package for Apple, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "application",
+  "title": "Application",
+  "category": "Professional & Corporate",
+  "summary": "Bundled OpenDesign package for Application, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "arc",
+  "title": "Arc Browser",
+  "category": "Productivity & SaaS",
+  "summary": "Bundled OpenDesign package for Arc Browser, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "artistic",
+  "title": "Artistic",
+  "category": "Creative & Artistic",
+  "summary": "Bundled OpenDesign package for Artistic, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "atelier-zero",
+  "title": "Atelier Zero",
+  "category": "Editorial · Studio",
+  "summary": "Bundled OpenDesign package for Atelier Zero, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "bento",
+  "title": "Bento",
+  "category": "Layout & Structure",
+  "summary": "Bundled OpenDesign package for Bento, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "binance",
+  "title": "Binance.US",
+  "category": "Fintech & Crypto",
+  "summary": "Bundled OpenDesign package for Binance.US, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "bmw",
+  "title": "BMW",
+  "category": "Automotive",
+  "summary": "Bundled OpenDesign package for BMW, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "bmw-m",
+  "title": "BMW M",
+  "category": "Automotive",
+  "summary": "Bundled OpenDesign package for BMW M, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "bold",
+  "title": "Bold",
+  "category": "Bold & Expressive",
+  "summary": "Bundled OpenDesign package for Bold, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "brutalism",
+  "title": "Brutalism",
+  "category": "Bold & Expressive",
+  "summary": "Bundled OpenDesign package for Brutalism, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "bugatti",
+  "title": "Bugatti",
+  "category": "Automotive",
+  "summary": "Bundled OpenDesign package for Bugatti, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "cafe",
+  "title": "Cafe",
+  "category": "Creative & Artistic",
+  "summary": "Bundled OpenDesign package for Cafe, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "cal",
+  "title": "Cal.com",
+  "category": "Productivity & SaaS",
+  "summary": "Bundled OpenDesign package for Cal.com, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "canva",
+  "title": "Canva",
+  "category": "Design & Creative",
+  "summary": "Bundled OpenDesign package for Canva, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "cisco",
+  "title": "Cisco",
+  "category": "Backend & Data",
+  "summary": "Bundled OpenDesign package for Cisco, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "claude",
+  "title": "Claude (Anthropic)",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for Claude (Anthropic), derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "clay",
+  "title": "Clay",
+  "category": "Design & Creative",
+  "summary": "Bundled OpenDesign package for Clay, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "claymorphism",
+  "title": "Claymorphism",
+  "category": "Morphism & Effects",
+  "summary": "Bundled OpenDesign package for Claymorphism, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "clean",
+  "title": "Clean",
+  "category": "Modern & Minimal",
+  "summary": "Bundled OpenDesign package for Clean, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "clickhouse",
+  "title": "ClickHouse",
+  "category": "Backend & Data",
+  "summary": "Bundled OpenDesign package for ClickHouse, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "cloudflare-kumo",
+  "title": "Cloudflare Kumo UI",
+  "category": "Developer Tools",
+  "summary": "Cloudflare's component system for modern web apps, with semantic light and dark tokens, compact typography, layered neutral surfaces, accessible controls, and chart-ready color guidance.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "cohere",
+  "title": "Cohere",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for Cohere, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "coinbase",
+  "title": "Coinbase",
+  "category": "Fintech & Crypto",
+  "summary": "Bundled OpenDesign package for Coinbase, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "colorful",
+  "title": "Colorful",
+  "category": "Bold & Expressive",
+  "summary": "Bundled OpenDesign package for Colorful, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "composio",
+  "title": "Composio",
+  "category": "Backend & Data",
+  "summary": "Bundled OpenDesign package for Composio, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "contemporary",
+  "title": "Contemporary",
+  "category": "Modern & Minimal",
+  "summary": "Bundled OpenDesign package for Contemporary, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "corporate",
+  "title": "Corporate",
+  "category": "Professional & Corporate",
+  "summary": "Bundled OpenDesign package for Corporate, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "cosmic",
+  "title": "Cosmic",
+  "category": "Creative & Artistic",
+  "summary": "Bundled OpenDesign package for Cosmic, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "creative",
+  "title": "Creative",
+  "category": "Creative & Artistic",
+  "summary": "Bundled OpenDesign package for Creative, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "cursor",
+  "title": "Cursor",
+  "category": "Developer Tools",
+  "summary": "Bundled OpenDesign package for Cursor, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "dashboard",
+  "title": "Dashboard",
+  "category": "Professional & Corporate",
+  "summary": "Bundled OpenDesign package for Dashboard, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "default",
+  "title": "Neutral Modern",
+  "category": "Starter",
+  "summary": "Bundled OpenDesign package for Neutral Modern, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "discord",
+  "title": "Discord",
+  "category": "Productivity & SaaS",
+  "summary": "Bundled OpenDesign package for Discord, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "dithered",
+  "title": "Dithered",
+  "category": "Retro & Nostalgic",
+  "summary": "Bundled OpenDesign package for Dithered, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "doodle",
+  "title": "Doodle",
+  "category": "Creative & Artistic",
+  "summary": "Bundled OpenDesign package for Doodle, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "dramatic",
+  "title": "Dramatic",
+  "category": "Bold & Expressive",
+  "summary": "Bundled OpenDesign package for Dramatic, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "duolingo",
+  "title": "Duolingo",
+  "category": "Productivity & SaaS",
+  "summary": "Bundled OpenDesign package for Duolingo, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "editorial",
+  "title": "Editorial",
+  "category": "Creative & Artistic",
+  "summary": "Bundled OpenDesign package for Editorial, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "elegant",
+  "title": "Elegant",
+  "category": "Professional & Corporate",
+  "summary": "Bundled OpenDesign package for Elegant, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "elevenlabs",
+  "title": "ElevenLabs",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for ElevenLabs, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "energetic",
+  "title": "Energetic",
+  "category": "Bold & Expressive",
+  "summary": "Bundled OpenDesign package for Energetic, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "enterprise",
+  "title": "Enterprise",
+  "category": "Professional & Corporate",
+  "summary": "Bundled OpenDesign package for Enterprise, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "expo",
+  "title": "Expo",
+  "category": "Developer Tools",
+  "summary": "Bundled OpenDesign package for Expo, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "expressive",
+  "title": "Expressive",
+  "category": "Bold & Expressive",
+  "summary": "Bundled OpenDesign package for Expressive, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "fantasy",
+  "title": "Fantasy",
+  "category": "Creative & Artistic",
+  "summary": "Bundled OpenDesign package for Fantasy, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "ferrari",
+  "title": "Ferrari",
+  "category": "Automotive",
+  "summary": "Bundled OpenDesign package for Ferrari, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "figma",
+  "title": "Figma",
+  "category": "Design & Creative",
+  "summary": "Bundled OpenDesign package for Figma, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "flat",
+  "title": "Flat",
+  "category": "Modern & Minimal",
+  "summary": "Bundled OpenDesign package for Flat, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "framer",
+  "title": "Framer",
+  "category": "Design & Creative",
+  "summary": "Bundled OpenDesign package for Framer, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "friendly",
+  "title": "Friendly",
+  "category": "Creative & Artistic",
+  "summary": "Bundled OpenDesign package for Friendly, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "futuristic",
+  "title": "Futuristic",
+  "category": "Themed & Unique",
+  "summary": "Bundled OpenDesign package for Futuristic, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "github",
+  "title": "GitHub",
+  "category": "Developer Tools",
+  "summary": "Bundled OpenDesign package for GitHub, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "glassmorphism",
+  "title": "Glassmorphism",
+  "category": "Morphism & Effects",
+  "summary": "Bundled OpenDesign package for Glassmorphism, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "gradient",
+  "title": "Gradient",
+  "category": "Morphism & Effects",
+  "summary": "Bundled OpenDesign package for Gradient, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "hashicorp",
+  "title": "HashiCorp",
+  "category": "Backend & Data",
+  "summary": "Bundled OpenDesign package for HashiCorp, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "hud",
+  "title": "HUD Design System",
+  "category": "Themed & Unique",
+  "summary": "Bundled OpenDesign package for HUD Design System, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "huggingface",
+  "title": "Hugging Face",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for Hugging Face, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "ibm",
+  "title": "IBM",
+  "category": "Media & Consumer",
+  "summary": "Bundled OpenDesign package for IBM, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "intercom",
+  "title": "Intercom",
+  "category": "Productivity & SaaS",
+  "summary": "Bundled OpenDesign package for Intercom, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "kami",
+  "title": "kami (紙 / 纸)",
+  "category": "Editorial & Print",
+  "summary": "Bundled OpenDesign package for kami (紙 / 纸), derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "kraken",
+  "title": "Kraken",
+  "category": "Fintech & Crypto",
+  "summary": "Bundled OpenDesign package for Kraken, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "lamborghini",
+  "title": "Lamborghini",
+  "category": "Automotive",
+  "summary": "Bundled OpenDesign package for Lamborghini, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "levels",
+  "title": "Levels",
+  "category": "Layout & Structure",
+  "summary": "Bundled OpenDesign package for Levels, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "linear-app",
+  "title": "Linear",
+  "category": "Productivity & SaaS",
+  "summary": "Bundled OpenDesign package for Linear, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "lingo",
+  "title": "Lingo",
+  "category": "Creative & Artistic",
+  "summary": "Bundled OpenDesign package for Lingo, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "loom",
+  "title": "Loom Design System",
+  "category": "Themed & Unique",
+  "summary": "Bundled OpenDesign package for Loom Design System, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "lovable",
+  "title": "Lovable",
+  "category": "Developer Tools",
+  "summary": "Bundled OpenDesign package for Lovable, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "luxury",
+  "title": "Luxury",
+  "category": "Professional & Corporate",
+  "summary": "Bundled OpenDesign package for Luxury, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "mastercard",
+  "title": "Mastercard",
+  "category": "Fintech & Crypto",
+  "summary": "Bundled OpenDesign package for Mastercard, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "material",
+  "title": "Material",
+  "category": "Professional & Corporate",
+  "summary": "Bundled OpenDesign package for Material, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "meta",
+  "title": "Meta (Store)",
+  "category": "E-Commerce & Retail",
+  "summary": "Bundled OpenDesign package for Meta (Store), derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "minimal",
+  "title": "Minimal",
+  "category": "Modern & Minimal",
+  "summary": "Bundled OpenDesign package for Minimal, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "minimax",
+  "title": "MiniMax",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for MiniMax, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "mintlify",
+  "title": "Mintlify",
+  "category": "Productivity & SaaS",
+  "summary": "Bundled OpenDesign package for Mintlify, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "miro",
+  "title": "Miro",
+  "category": "Design & Creative",
+  "summary": "Bundled OpenDesign package for Miro, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "mission-control",
+  "title": "Mission Control Design System",
+  "category": "Developer Tools",
+  "summary": "Bundled OpenDesign package for Mission Control Design System, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "mistral-ai",
+  "title": "Mistral AI",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for Mistral AI, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "modern",
+  "title": "Modern",
+  "category": "Modern & Minimal",
+  "summary": "Bundled OpenDesign package for Modern, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "mongodb",
+  "title": "MongoDB",
+  "category": "Backend & Data",
+  "summary": "Bundled OpenDesign package for MongoDB, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "mono",
+  "title": "Mono",
+  "category": "Modern & Minimal",
+  "summary": "Bundled OpenDesign package for Mono, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "neobrutalism",
+  "title": "Neobrutalism",
+  "category": "Bold & Expressive",
+  "summary": "Bundled OpenDesign package for Neobrutalism, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "neon",
+  "title": "Neon",
+  "category": "Morphism & Effects",
+  "summary": "Bundled OpenDesign package for Neon, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "neumorphism",
+  "title": "Neumorphism",
+  "category": "Morphism & Effects",
+  "summary": "Bundled OpenDesign package for Neumorphism, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "nike",
+  "title": "Nike",
+  "category": "E-Commerce & Retail",
+  "summary": "Bundled OpenDesign package for Nike, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "notion",
+  "title": "Notion",
+  "category": "Productivity & SaaS",
+  "summary": "Bundled OpenDesign package for Notion, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "nvidia",
+  "title": "NVIDIA",
+  "category": "Media & Consumer",
+  "summary": "Bundled OpenDesign package for NVIDIA, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "ollama",
+  "title": "Ollama",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for Ollama, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "openai",
+  "title": "OpenAI",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for OpenAI, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "opencode-ai",
+  "title": "OpenCode",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for OpenCode, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "pacman",
+  "title": "Pacman",
+  "category": "Themed & Unique",
+  "summary": "Bundled OpenDesign package for Pacman, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "paper",
+  "title": "Paper",
+  "category": "Retro & Nostalgic",
+  "summary": "Bundled OpenDesign package for Paper, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "perplexity",
+  "title": "Perplexity AI",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for Perplexity AI, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "perspective",
+  "title": "Perspective",
+  "category": "Layout & Structure",
+  "summary": "Bundled OpenDesign package for Perspective, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "pinterest",
+  "title": "Pinterest",
+  "category": "Media & Consumer",
+  "summary": "Bundled OpenDesign package for Pinterest, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "playstation",
+  "title": "PlayStation",
+  "category": "Media & Consumer",
+  "summary": "Bundled OpenDesign package for PlayStation, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "posthog",
+  "title": "PostHog",
+  "category": "Backend & Data",
+  "summary": "Bundled OpenDesign package for PostHog, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "premium",
+  "title": "Premium",
+  "category": "Professional & Corporate",
+  "summary": "Bundled OpenDesign package for Premium, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "professional",
+  "title": "Professional",
+  "category": "Professional & Corporate",
+  "summary": "Bundled OpenDesign package for Professional, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "publication",
+  "title": "Publication",
+  "category": "Creative & Artistic",
+  "summary": "Bundled OpenDesign package for Publication, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "raycast",
+  "title": "Raycast",
+  "category": "Developer Tools",
+  "summary": "Bundled OpenDesign package for Raycast, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "refined",
+  "title": "Refined",
+  "category": "Modern & Minimal",
+  "summary": "Bundled OpenDesign package for Refined, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "renault",
+  "title": "Renault",
+  "category": "Automotive",
+  "summary": "Bundled OpenDesign package for Renault, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "replicate",
+  "title": "Replicate",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for Replicate, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "resend",
+  "title": "Resend",
+  "category": "Productivity & SaaS",
+  "summary": "Bundled OpenDesign package for Resend, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "retro",
+  "title": "Retro",
+  "category": "Retro & Nostalgic",
+  "summary": "Bundled OpenDesign package for Retro, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "revolut",
+  "title": "Revolut",
+  "category": "Fintech & Crypto",
+  "summary": "Bundled OpenDesign package for Revolut, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "runwayml",
+  "title": "Runway",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for Runway, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "sanity",
+  "title": "Sanity",
+  "category": "Backend & Data",
+  "summary": "Bundled OpenDesign package for Sanity, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "sentry",
+  "title": "Sentry",
+  "category": "Backend & Data",
+  "summary": "Bundled OpenDesign package for Sentry, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "shadcn",
+  "title": "Shadcn",
+  "category": "Modern & Minimal",
+  "summary": "Bundled OpenDesign package for Shadcn, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "shopify",
+  "title": "Shopify",
+  "category": "E-Commerce & Retail",
+  "summary": "Bundled OpenDesign package for Shopify, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "simple",
+  "title": "Simple",
+  "category": "Modern & Minimal",
+  "summary": "Bundled OpenDesign package for Simple, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "skeumorphism",
+  "title": "Skeumorphism",
+  "category": "Morphism & Effects",
+  "summary": "Bundled OpenDesign package for Skeumorphism, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "slack",
+  "title": "Slack",
+  "category": "Productivity & SaaS",
+  "summary": "Bundled OpenDesign package for Slack, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "sleek",
+  "title": "Sleek",
+  "category": "Modern & Minimal",
+  "summary": "Bundled OpenDesign package for Sleek, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "spacex",
+  "title": "SpaceX",
+  "category": "Media & Consumer",
+  "summary": "Bundled OpenDesign package for SpaceX, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "spacious",
+  "title": "Spacious",
+  "category": "Layout & Structure",
+  "summary": "Bundled OpenDesign package for Spacious, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "spotify",
+  "title": "Spotify",
+  "category": "Media & Consumer",
+  "summary": "Bundled OpenDesign package for Spotify, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "starbucks",
+  "title": "Starbucks",
+  "category": "E-Commerce & Retail",
+  "summary": "Bundled OpenDesign package for Starbucks, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "storytelling",
+  "title": "Storytelling",
+  "category": "Creative & Artistic",
+  "summary": "Bundled OpenDesign package for Storytelling, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "stripe",
+  "title": "Stripe",
+  "category": "Fintech & Crypto",
+  "summary": "Bundled OpenDesign package for Stripe, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "supabase",
+  "title": "Supabase",
+  "category": "Backend & Data",
+  "summary": "Bundled OpenDesign package for Supabase, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "superhuman",
+  "title": "Superhuman",
+  "category": "Developer Tools",
+  "summary": "Bundled OpenDesign package for Superhuman, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "tesla",
+  "title": "Tesla",
+  "category": "Automotive",
+  "summary": "Bundled OpenDesign package for Tesla, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "tetris",
+  "title": "Tetris",
+  "category": "Themed & Unique",
+  "summary": "Bundled OpenDesign package for Tetris, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "theverge",
+  "title": "The Verge",
+  "category": "Media & Consumer",
+  "summary": "Bundled OpenDesign package for The Verge, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "together-ai",
+  "title": "Together AI",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for Together AI, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "tom-modern",
+  "title": "Tom Modern Design",
+  "category": "Starter",
+  "summary": "Editorial-technical design system. Neutral canvas, single vermillion accent, sharp corners, Geist typography, hard shadows, structured composition.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "totality-festival",
+  "title": "Totality Festival",
+  "category": "Themed & Unique",
+  "summary": "Bundled OpenDesign package for Totality Festival, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "trading-terminal",
+  "title": "Trading Terminal Design System",
+  "category": "Themed & Unique",
+  "summary": "Bundled OpenDesign package for Trading Terminal Design System, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "uber",
+  "title": "Uber",
+  "category": "Media & Consumer",
+  "summary": "Bundled OpenDesign package for Uber, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "urdu",
+  "title": "Urdu Modern (Indus Script System)",
+  "category": "Editorial / Personal / Publication",
+  "summary": "Bundled OpenDesign package for Urdu Modern (Indus Script System), derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "vercel",
+  "title": "Vercel",
+  "category": "Developer Tools",
+  "summary": "Bundled OpenDesign package for Vercel, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "vibrant",
+  "title": "Vibrant",
+  "category": "Bold & Expressive",
+  "summary": "Bundled OpenDesign package for Vibrant, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "vintage",
+  "title": "Vintage",
+  "category": "Retro & Nostalgic",
+  "summary": "Bundled OpenDesign package for Vintage, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "vodafone",
+  "title": "Vodafone",
+  "category": "Media & Consumer",
+  "summary": "Bundled OpenDesign package for Vodafone, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "voltagent",
+  "title": "VoltAgent",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for VoltAgent, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "warm-editorial",
+  "title": "Warm Editorial",
+  "category": "Starter",
+  "summary": "Bundled OpenDesign package for Warm Editorial, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "warp",
+  "title": "Warp",
+  "category": "Developer Tools",
+  "summary": "Bundled OpenDesign package for Warp, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "webex",
+  "title": "Webex",
+  "category": "Productivity & SaaS",
+  "summary": "Bundled OpenDesign package for Webex, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "webflow",
+  "title": "Webflow",
+  "category": "Design & Creative",
+  "summary": "Bundled OpenDesign package for Webflow, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "wechat",
+  "title": "WeChat Design System",
+  "category": "Social & Messaging",
+  "summary": "Bundled OpenDesign package for WeChat Design System, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "wired",
+  "title": "WIRED",
+  "category": "Media & Consumer",
+  "summary": "Bundled OpenDesign package for WIRED, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "wise",
+  "title": "Wise",
+  "category": "Fintech & Crypto",
+  "summary": "Bundled OpenDesign package for Wise, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "x-ai",
+  "title": "xAI",
+  "category": "AI & LLM",
+  "summary": "Bundled OpenDesign package for xAI, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "xiaohongshu",
+  "title": "Xiaohongshu",
+  "category": "Media & Consumer",
+  "summary": "Bundled OpenDesign package for Xiaohongshu, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ },
+ {
+  "id": "zapier",
+  "title": "Zapier",
+  "category": "Productivity & SaaS",
+  "summary": "Bundled OpenDesign package for Zapier, derived from curated DESIGN.md, tokens.css, and components.html fixtures.",
+  "surface": "web",
+  "source": "built-in",
+  "status": "published",
+  "isEditable": false
+ }
+]
