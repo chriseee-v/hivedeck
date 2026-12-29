@@ -153,11 +153,17 @@ export function T3ChatView({
   function send() {
     const text = draft.trim();
     if (!text) return;
+    // Design deliverables (poster, logo, landing page, …) go straight to
+    // the Open Design agent instead of the main chat agent improvising one.
+    const DESIGN_INTENT =
+      /\b(poster|flyer|banner|logo|landing page|mockup|thumbnail|invitation|pitch deck|slide deck|cover art)\b/i;
     const designBrief = designMode
       ? text
       : text.startsWith("/design ")
         ? text.slice("/design ".length).trim()
-        : null;
+        : attachments.length === 0 && DESIGN_INTENT.test(text)
+          ? text
+          : null;
     if (designBrief) {
       const targetId = active?.id ?? createThread({ ...(model ? { model } : {}) });
       if (!active) onSelectThread(targetId);

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Bot, Plus, Search, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { getBridge, isElectron } from "@/lib/opencode";
+import { fetchStatus, getBridge, isElectron } from "@/lib/opencode";
 import type { Thread, ThreadsApi } from "@/lib/threads";
 import { SidebarThreadRow } from "@/vendor/t3code/components/sidebar/SidebarThreadRow";
 import { DEFAULT_SIDEBAR_ROW_LAYOUT } from "@/vendor/t3code/client-runtime/threadRowLayout";
@@ -36,6 +36,13 @@ export function T3Sidebar({
       ?.hostInfo?.()
       .then((info) => {
         if (alive && info) setHostLabel(info.username || info.hostname || "Local");
+      })
+      .catch(() => undefined);
+    // Prefer the active OpenCode account (e.g. tdckombangaming@gmail.com)
+    // over the OS username — that's the account the agent runs as.
+    void fetchStatus()
+      .then((s) => {
+        if (alive && s.account) setHostLabel(s.account);
       })
       .catch(() => undefined);
     return () => {

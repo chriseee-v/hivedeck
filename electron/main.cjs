@@ -47,7 +47,17 @@ const runs = new Map(); // runId -> child
 ipcMain.handle("opencode:status", async () => {
   const out = await execOpencode(["--version"], 8000);
   const version = out.trim().split(/\r?\n/)[0];
-  return version ? { ok: true, version } : { ok: false, error: "opencode CLI not found on PATH" };
+  if (!version) return { ok: false, error: "opencode CLI not found on PATH" };
+  // Active OpenCode account label (first entry in `auth list` after a switch).
+  let account = "";
+  try {
+    const authOut = await execOpencode(["auth", "list"], 8000);
+    for (const line of authOut.split(/\r?\n/)) {
+      const m = line.match(/OpenCode\s+(\S+)/);
+      if (m) { account = m[1]; break; }
+    }
+  } catch {}
+  return { ok: true, version, ...(account ? { account } : {}) };
 });
 ipcMain.handle("opencode:models", async () => {
   const out = await execOpencode(["models"], 30000);

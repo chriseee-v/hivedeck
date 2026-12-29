@@ -38,7 +38,7 @@ export type PickedElement = {
 export type HiveDeckBridge = {
   isElectron: true;
   platform: string;
-  opencodeStatus: () => Promise<{ ok: boolean; version?: string; error?: string }>;
+  opencodeStatus: () => Promise<{ ok: boolean; version?: string; error?: string; account?: string }>;
   opencodeModels: () => Promise<string[]>;
   opencodeSessions: () => Promise<string[]>;
   runOpencode: (req: {
@@ -111,7 +111,7 @@ export async function fetchModels(): Promise<{ models: string[]; live: boolean }
   return { models: FALLBACK_MODELS, live: false };
 }
 
-export async function fetchStatus(): Promise<{ ok: boolean; version?: string; error?: string; live: boolean }> {
+export async function fetchStatus(): Promise<{ ok: boolean; version?: string; error?: string; account?: string; live: boolean }> {
   const bridge = getBridge();
   if (!bridge) return { ok: false, live: false, error: "Demo mode — open in Electron for live OpenCode" };
   try {

@@ -237,8 +237,14 @@ export function useThreads() {
 
       const thread = threads.find((t) => t.id === threadId);
       const runModel = model ?? thread?.model;
+      // Tell the main agent about design delegation (it has no other way to
+      // know the DESIGN_TASK: marker exists): design deliverables are routed
+      // to the Open Design agent instead of being improvised here.
+      const modelPrompt =
+        trimmed +
+        "\n\n[Routing note: if this request is for a design deliverable (poster, logo, landing page, deck, banner, flyer, mockup), do not generate it yourself. Reply with exactly one line `DESIGN_TASK: <brief>` and nothing else; the Design agent will create it.]";
       const handle = runPrompt(
-        trimmed,
+        modelPrompt,
         {
           ...(thread?.sessionId ? { sessionId: thread.sessionId } : {}),
           ...(runModel ? { model: runModel } : {}),
