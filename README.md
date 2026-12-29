@@ -1,14 +1,21 @@
-# Welcome to your Lovable project
+# Agent Workflow Hub
+
+ClickUp channel chat view for #design-crit with an open channel options menu and an assigned message · ClickUp
+https://21st.dev/ref/live-screen-click-up/015e7f63fcdd3340
+# Personal taste
+Personal · v1  
+
+make this exact dashboard for me for my ai agentic automation system
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/41ab69ad-b8d6-4afc-bd0f-f85c2907458f).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +27,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
