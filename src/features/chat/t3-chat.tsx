@@ -10,7 +10,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { fetchModels, isElectron } from "@/lib/opencode";
+import { fetchModels, isElectron, pickDefaultModel } from "@/lib/opencode";
 import type { ThreadMessage, ThreadsApi } from "@/lib/threads";
 
 const T3ModelPicker = lazy(() => import("./t3-model-picker"));
@@ -49,7 +49,7 @@ export function T3ChatView({
     void fetchModels().then((r) => {
       if (!alive) return;
       setModels(r.models);
-      setModel((m) => m || r.models[0] || "");
+      setModel((m) => m || pickDefaultModel(r.models));
     });
     return () => {
       alive = false;

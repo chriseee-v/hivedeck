@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { fetchModels, isElectron } from "@/lib/opencode";
+import { fetchModels, isElectron, pickDefaultModel } from "@/lib/opencode";
 import type { Thread, ThreadsApi } from "@/lib/threads";
 // Exact upstream T3 Code thread row (vendored verbatim, preview mode).
 import { SidebarThreadRow } from "@/vendor/t3code/components/sidebar/SidebarThreadRow";
@@ -98,7 +98,7 @@ export function T3ThreadPane({
       if (!alive) return;
       setModels(r.models);
       setModelsLive(r.live);
-      setModel((m) => m || r.models[0] || "");
+      setModel((m) => m || pickDefaultModel(r.models));
     });
     return () => {
       alive = false;

@@ -11,6 +11,11 @@ function opencodeCmd() {
   return isWin ? "opencode.cmd" : "opencode";
 }
 function spawnOpencode(args, opts = {}) {
+  // stdin must be ignored: with an open pipe stdin, `opencode run` waits
+  // for EOF before emitting anything (the prompt travels via argv instead).
+  const env = { ...process.env };
+  delete env.ELECTRON_RUN_AS_NODE;
+  const stdio = ["ignore", "pipe", "pipe"];
   // .cmd shims on Windows need a shell; args are quoted for cmd.exe.
   if (isWin) {
     const quoted = args.map((a) => (/[\s"]/.test(String(a)) ? `"${String(a).replace(/"/g, '\\"')}"` : a));
@@ -18,9 +23,11 @@ function spawnOpencode(args, opts = {}) {
       cwd: opts.cwd || process.cwd(),
       shell: true,
       windowsHide: true,
+      stdio,
+      env,
     });
   }
-  return spawn(opencodeCmd(), args, { cwd: opts.cwd || process.cwd(), windowsHide: true });
+  return spawn(opencodeCmd(), args, { cwd: opts.cwd || process.cwd(), windowsHide: true, stdio, env });
 }
 function execOpencode(args, timeout = 20000) {
   return new Promise((resolve) => {
@@ -71,6 +78,7 @@ ipcMain.handle("opencode:run", (event, req) => {
   runs.set(runId, child);
   let buf = "";
   let emittedText = false;
+  let errored = false;
   let sessionId = req.sessionId;
   const handleLine = (line) => {
     const t = line.trim();
@@ -89,6 +97,18 @@ ipcMain.handle("opencode:run", (event, req) => {
       send({ type: "text", text: part.text || obj.text });
     } else if (type === "reasoning" && (part.text || obj.text)) {
       send({ type: "thinking", text: part.text || obj.text });
+    } else if (type === "error") {
+      // Provider/CLI failures arrive as error events; report once and stop
+      // the run instead of leaving the thread hanging in "running".
+      if (!errored) {
+        errored = true;
+        const message =
+          (obj.error && (obj.error.message || obj.error.type)) || "OpenCode run failed";
+        send({ type: "error", error: String(message) });
+        try {
+          child.kill();
+        } catch {}
+      }
     } else if (/tool/.test(type)) {
       send({ type: "tool", tool: part.tool || obj.tool || type, text: part.state?.title || obj.tool || "" });
     } else if (/step/.test(type)) {
@@ -111,7 +131,8 @@ ipcMain.handle("opencode:run", (event, req) => {
   });
   child.on("close", (code) => {
     runs.delete(runId);
-    if (buf.trim()) handleLine(buf);
+    if (buf.trim() && !errored) handleLine(buf);
+    if (errored) return;
     if (code !== 0 && !emittedText) {
       send({ type: "error", error: (errBuf.trim().split("\n").slice(-3).join(" ") || `opencode exited ${code}`) });
     } else {

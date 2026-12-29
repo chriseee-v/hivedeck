@@ -73,6 +73,14 @@ export function getBridge(): HiveDeckBridge | undefined {
 
 export const isElectron = () => Boolean(getBridge());
 
+/**
+ * Default selection only (the full list stays available in pickers):
+ * contributor models require a paid-endpoint opt-in on the OpenCode org
+ * and fail immediately, so they must never be the first-run default.
+ */
+export const pickDefaultModel = (models: string[]): string =>
+  models.find((m) => !m.toLowerCase().includes("contributor")) ?? models[0] ?? "";
+
 export const FALLBACK_MODELS = [
   "opencode-go/deepseek-v4.1-flash",
   "opencode-go/claude-haiku-5-5",

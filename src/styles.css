@@ -14,6 +14,10 @@
 @source "../src/vendor/t3code";
 @source "../src/vendor/open-design/apps";
 @source not "../src/vendor/open-design/apps/web/src/i18n/locales/**/*";
+/* Exact T3 picker components used in chat (their utilities must generate). */
+@source "../src/vendor/t3code-app/apps/web/src/components/chat";
+@source "../src/vendor/t3code-app/apps/web/src/components/ui";
+@source "../src/vendor/t3code-app/apps/web/src/hooks";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -311,4 +315,13 @@ nav[aria-label="Primary navigation"] button > span {
  */
 .od-host-root {
   background: var(--bg-app);
+}
+
+/* Upstream T3 `dropdown-glass` utility (their index.css), adapted to host
+   tokens: the exact T3 picker popovers use it for their glass surface. */
+@utility dropdown-glass {
+  background: color-mix(in srgb, var(--popover) 88%, transparent);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
 }
