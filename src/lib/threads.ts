@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { runPrompt, type OpenCodeEvent } from "@/lib/opencode";
 import { uid, useStored } from "@/lib/store";
+import { startDesignDelegation } from "@/features/chat/design-delegate";
 
 export type ThreadMessage = {
   id: string;
@@ -20,6 +21,8 @@ export type Thread = {
   cwd?: string;
   /** Set when this thread was spawned as a subagent of another thread. */
   parentThreadId?: string;
+  /** Namespace tag (e.g. "nerve") isolating host-app threads from main chat. */
+  source?: string;
   tokensIn?: number;
   tokensOut?: number;
   status: "running" | "idle" | "error";
@@ -40,6 +43,7 @@ const timeOf = (ts: number) =>
 export function useThreads() {
   const [threads, setThreads] = useStored<Thread[]>("hd.t3threads", []);
   const cancels = useRef(new Map<string, () => void>());
+  const delegatedDesignTasks = useRef(new Set<string>());
 
   // Any thread left "running" by a previous app session is idle now.
   useEffect(() => {
@@ -224,6 +228,30 @@ export function useThreads() {
                 patch(child.id, (t) => ({ ...t, status: "idle", messages: closeThinking(t.messages) }));
               }
             }
+            // Agent-initiated delegation: if the main agent asks for a design
+            // (DESIGN_TASK: <brief>), hand it to the Open Design agent.
+            const threadNow = threadsRef.current.find((t) => t.id === threadId);
+            const lastAssistant = [...(threadNow?.messages ?? [])]
+              .reverse()
+              .find((m) => m.role === "assistant");
+            const marker = lastAssistant?.text.match(/DESIGN_TASK:\s*(.+)/);
+            const brief = marker?.[1]?.trim();
+            if (brief) {
+              const key = `${threadId}:${brief}`;
+              if (!delegatedDesignTasks.current.has(key)) {
+                delegatedDesignTasks.current.add(key);
+                appendMessage(threadId, "tool", "design agent");
+                startDesignDelegation(brief, ({ projectName, html }) => {
+                  appendMessage(
+                    threadId,
+                    "system",
+                    html
+                      ? `Design agent created "${projectName}" — open the Design tab to view it.`
+                      : `Design agent failed for "${projectName}".`,
+                  );
+                });
+              }
+            }
           } else if (event.type === "error") {
             cancels.current.delete(threadId);
             patch(targetId, (t) => ({ ...t, status: "error" }));
@@ -237,13 +265,21 @@ export function useThreads() {
   );
 
   const createThread = useCallback(
-    (opts?: { title?: string; model?: string; cwd?: string; prompt?: string; parentThreadId?: string }) => {
+    (opts?: {
+      title?: string;
+      model?: string;
+      cwd?: string;
+      prompt?: string;
+      parentThreadId?: string;
+      source?: string;
+    }) => {
       const thread: Thread = {
         id: uid("thread"),
         title: opts?.title ?? "New thread",
         ...(opts?.model ? { model: opts.model } : {}),
         ...(opts?.cwd ? { cwd: opts.cwd } : {}),
         ...(opts?.parentThreadId ? { parentThreadId: opts.parentThreadId } : {}),
+        ...(opts?.source ? { source: opts.source } : {}),
         status: "idle",
         createdAt: Date.now(),
         updatedAt: Date.now(),

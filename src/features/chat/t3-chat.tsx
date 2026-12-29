@@ -12,6 +12,7 @@ import {
   ChevronDown,
   ChevronRight,
   LoaderCircle,
+  Palette,
   Paperclip,
   PanelRight,
   Send,
@@ -25,6 +26,7 @@ import { cn } from "@/lib/utils";
 import { fetchModels, isElectron, pickDefaultModel } from "@/lib/opencode";
 import type { ThreadMessage, ThreadsApi } from "@/lib/threads";
 import { collectAttachments, withAttachments, type Attachment } from "./attachments";
+import { startDesignDelegation } from "./design-delegate";
 
 const T3ModelPicker = lazy(() => import("./t3-model-picker"));
 
@@ -100,7 +102,7 @@ export function T3ChatView({
   onToggleThreads: () => void;
   runningNow: number;
 }) {
-  const { threads, createThread, sendToThread, abortThread } = threadsApi;
+  const { threads, createThread, sendToThread, abortThread, appendThreadMessage } = threadsApi;
   const [draft, setDraft] = useState("");
   const [model, setModel] = useState("");
   const [models, setModels] = useState<string[]>([]);
@@ -108,6 +110,7 @@ export function T3ChatView({
   const [closedThinking, setClosedThinking] = useState<ReadonlySet<string>>(new Set());
   const [expandedTools, setExpandedTools] = useState<ReadonlySet<string>>(new Set());
   const [attachments, setAttachments] = useState<Attachment[]>([]);
+  const [designMode, setDesignMode] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const scrollRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -124,7 +127,10 @@ export function T3ChatView({
     };
   }, []);
 
-  const active = threads.find((t) => t.id === activeThreadId) ?? threads[0] ?? null;
+  const active =
+    threads.find((t) => t.id === activeThreadId) ??
+    threads.find((t) => t.source !== "nerve") ??
+    null;
   const children = active ? threads.filter((t) => t.parentThreadId === active.id) : [];
 
   useEffect(() => {
@@ -147,6 +153,30 @@ export function T3ChatView({
   function send() {
     const text = draft.trim();
     if (!text) return;
+    const designBrief = designMode
+      ? text
+      : text.startsWith("/design ")
+        ? text.slice("/design ".length).trim()
+        : null;
+    if (designBrief) {
+      const targetId = active?.id ?? createThread({ ...(model ? { model } : {}) });
+      if (!active) onSelectThread(targetId);
+      appendThreadMessage(targetId, "user", designBrief);
+      appendThreadMessage(targetId, "tool", "design agent");
+      startDesignDelegation(designBrief, ({ projectName, html }) => {
+        appendThreadMessage(
+          targetId,
+          "system",
+          html
+            ? `Design agent created "${projectName}" — open the Design tab to view it.`
+            : `Design agent failed for "${projectName}".`,
+        );
+      });
+      setDraft("");
+      setAttachments([]);
+      setDesignMode(false);
+      return;
+    }
     const prepared = withAttachments(text, attachments);
     if (active) {
       sendToThread(active.id, prepared.prompt, model || undefined, prepared.files);
@@ -399,9 +429,11 @@ export function T3ChatView({
               onKeyDown={onKeyDown}
               aria-label="Message OpenCode"
               placeholder={
-                active
-                  ? `Message ${active.title}… (Enter to send)`
-                  : "Start a new conversation… (Enter to send)"
+                designMode
+                  ? "Describe the design task… (Enter sends it to the Open Design agent)"
+                  : active
+                    ? `Message ${active.title}… (Enter to send)`
+                    : "Start a new conversation… (Enter to send)"
               }
               rows={2}
               className="max-h-36 min-h-14 w-full resize-none bg-transparent px-3.5 py-3 text-sm leading-5 outline-hidden placeholder:text-muted-foreground"
@@ -415,6 +447,19 @@ export function T3ChatView({
                 className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >
                 <Paperclip className="size-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setDesignMode((v) => !v)}
+                aria-pressed={designMode}
+                title="Send this message to the Open Design agent instead of chat"
+                className={cn(
+                  "flex h-7 items-center gap-1.5 rounded-md px-2 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+                  designMode && "bg-primary/10 text-primary hover:bg-primary/10 hover:text-primary",
+                )}
+              >
+                <Palette className="size-3.5" />
+                Design
               </button>
               <Suspense
                 fallback={<span className="px-1 font-mono text-[11px] text-muted-foreground">{model || "model…"}</span>}

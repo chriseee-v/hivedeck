@@ -87,6 +87,8 @@ export interface CorbelDashboardProps {
   /** Starting theme; the dock button and Settings switch it afterwards. */
   theme?: CorbelTheme;
   className?: string;
+  /** Hivedeck: pages that live in the host app instead of this template. */
+  onNavigate?: ((view: string) => void) | undefined;
 }
 
 /* â”€â”€ motion vocabulary: things arrive fast and settle long â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -1974,17 +1976,17 @@ interface NavItem { id: View; label: string; icon: LucideIcon; full?: boolean }
 const PAGES: Record<View, NavItem> = {
   dashboard: { id: "dashboard", label: "Today", icon: LayoutGrid },
   orders: { id: "orders", label: "Threads", icon: ShoppingCart },
-  products: { id: "products", label: "Automations", icon: Package, full: true },
-  customers: { id: "customers", label: "Agents", icon: Users, full: true },
-  feedback: { id: "feedback", label: "Reviews", icon: MessageSquareHeart, full: true },
-  messages: { id: "messages", label: "Inbox", icon: MessageSquare, full: true },
-  email: { id: "email", label: "Channels", icon: Mail, full: true },
-  analytics: { id: "analytics", label: "Activity", icon: ChartColumn, full: true },
-  automations: { id: "automations", label: "Workflows", icon: Zap, full: true },
-  integrations: { id: "integrations", label: "Connections", icon: Plug, full: true },
-  workspace: { id: "workspace", label: "Board", icon: Kanban, full: true },
+  products: { id: "products", label: "Automations", icon: Package },
+  customers: { id: "customers", label: "Agents", icon: Users },
+  feedback: { id: "feedback", label: "Reviews", icon: MessageSquareHeart },
+  messages: { id: "messages", label: "Inbox", icon: MessageSquare },
+  email: { id: "email", label: "Channels", icon: Mail },
+  analytics: { id: "analytics", label: "Activity", icon: ChartColumn },
+  automations: { id: "automations", label: "Workflows", icon: Zap },
+  integrations: { id: "integrations", label: "Connections", icon: Plug },
+  workspace: { id: "workspace", label: "Board", icon: Kanban },
   settings: { id: "settings", label: "Settings", icon: Settings },
-  help: { id: "help", label: "Help center", icon: CircleHelp, full: true },
+  help: { id: "help", label: "Help center", icon: CircleHelp },
 };
 const isFull = (v: View): v is FullView => PAGES[v].full === true;
 const TITLES: Record<View, string> = Object.fromEntries(Object.values(PAGES).map((p) => [p.id, p.label])) as Record<View, string>;
@@ -2796,6 +2798,7 @@ export default function CorbelDashboard({
   palette: paletteProp = "mono",
   theme: themeProp = "light",
   className = "",
+  onNavigate,
 }: CorbelDashboardProps) {
   const reduce = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -2849,6 +2852,13 @@ export default function CorbelDashboard({
   }, []);
 
   const go = useCallback((v: View) => {
+    // Hivedeck: every page except Today/Settings lives in the host app.
+    if (onNavigate && v !== "dashboard" && v !== "settings") {
+      onNavigate(v);
+      setBell(false);
+      setMoreMenu(false);
+      return;
+    }
     setView(v);
     setBell(false);
     setMoreMenu(false);
@@ -2857,7 +2867,7 @@ export default function CorbelDashboard({
       const top = rootRef.current?.getBoundingClientRect().top ?? 0;
       if (top < 0) window.scrollBy({ top, behavior: reduce ? "auto" : "smooth" });
     }
-  }, [reduce]);
+  }, [reduce, onNavigate]);
 
   const toggleTheme = (btn: HTMLElement | null) => setThemeTo(theme === "dark" ? "light" : "dark", btn);
   const setThemeTo = (next: CorbelTheme, btn?: HTMLElement | null) => {
@@ -2927,9 +2937,9 @@ export default function CorbelDashboard({
   /* phones: the pages that are not on the dock live behind More */
   const inSheet = isFull(view) || view === "settings";
   const dockBtns: { id: string; label: string; icon: LucideIcon; onClick: (el: HTMLButtonElement) => void; current?: boolean; expanded?: boolean; count?: number; bell?: boolean; locked?: boolean; className?: string }[] = [
-    { id: "workspace", label: "Workspace", icon: Kanban, onClick: () => go("workspace"), current: view === "workspace", locked: true, className: "max-lg:hidden" },
+    { id: "workspace", label: "Workspace", icon: Kanban, onClick: () => go("workspace"), current: view === "workspace", className: "max-lg:hidden" },
     { id: "settings", label: "Settings", icon: Settings, onClick: () => go("settings"), current: view === "settings", className: "max-lg:hidden" },
-    { id: "help", label: "Help center", icon: CircleHelp, onClick: () => go("help"), current: view === "help", locked: true, className: "max-lg:hidden" },
+    { id: "help", label: "Help center", icon: CircleHelp, onClick: () => go("help"), current: view === "help", className: "max-lg:hidden" },
     { id: "more", label: "More pages", icon: MoreHorizontal, onClick: () => { setBell(false); setMoreSheet((o) => !o); }, expanded: moreSheet, className: "lg:hidden" },
     { id: "bell", label: "Notifications", icon: Bell, onClick: () => setBell((b) => !b), expanded: bell, bell: true },
     { id: "theme", label: theme === "dark" ? "Switch to light theme" : "Switch to dark theme", icon: theme === "dark" ? Sun : Moon, onClick: (el) => toggleTheme(el) },

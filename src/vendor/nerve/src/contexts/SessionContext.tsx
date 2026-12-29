@@ -13,7 +13,10 @@ export function useSessionContext() {
   const { threads } = useThreads();
 
   return useMemo(() => {
-    const sessions = threads.map((t) => {
+    // Namespace isolation: Nerve shows only threads created through its own
+    // gateway (source === "nerve"), never main-chat conversations.
+    const nerveThreads = threads.filter((t) => t.source === "nerve");
+    const sessions = nerveThreads.map((t) => {
       const key = `agent:opencode:chat:${t.id}`;
       const running = t.status === 'running';
       return {
@@ -35,8 +38,8 @@ export function useSessionContext() {
         activeRunIds: running ? [`${t.id}-run`] : [],
       };
     });
-    const anyRunning = threads.some((t) => t.status === 'running');
-    const latest = threads[0];
+    const anyRunning = nerveThreads.some((t) => t.status === 'running');
+    const latest = nerveThreads[0];
     return {
       sessions,
       sessionsStale: false,

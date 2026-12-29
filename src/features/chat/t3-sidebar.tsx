@@ -60,12 +60,18 @@ export function T3Sidebar({
   const matches = (t: Thread) =>
     !query.trim() || t.title.toLowerCase().includes(query.trim().toLowerCase());
   const running = useMemo(
-    () => threads.filter((t) => !t.parentThreadId && t.status === "running" && matches(t)),
+    () =>
+      threads.filter(
+        (t) => !t.parentThreadId && t.source !== "nerve" && t.status === "running" && matches(t),
+      ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [threads, query],
   );
   const previous = useMemo(
-    () => threads.filter((t) => !t.parentThreadId && t.status !== "running" && matches(t)),
+    () =>
+      threads.filter(
+        (t) => !t.parentThreadId && t.source !== "nerve" && t.status !== "running" && matches(t),
+      ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [threads, query],
   );

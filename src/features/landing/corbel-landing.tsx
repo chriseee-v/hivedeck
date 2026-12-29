@@ -28,8 +28,11 @@ function usePageDark() {
 
 const PALETTES: CorbelPalette[] = ["mono", "pastel", "ocean", "sage"];
 
-export default function CorbelLanding(props: Partial<typeof settings> = {}) {
-  const s = { ...settings, ...props };
+export default function CorbelLanding(
+  props: Partial<typeof settings> & { onNavigate?: (view: string) => void } = {},
+) {
+  const { onNavigate, ...rest } = props;
+  const s = { ...settings, ...rest };
   const dark = usePageDark();
   const palette = PALETTES.find((p) => p === s.palette) ?? "mono";
   return (
@@ -39,6 +42,7 @@ export default function CorbelLanding(props: Partial<typeof settings> = {}) {
         ownerName={s.ownerName}
         palette={palette}
         theme={dark ? "dark" : "light"}
+        onNavigate={onNavigate}
       />
     </div>
   );

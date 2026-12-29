@@ -1087,7 +1087,21 @@ export function AgentDashboard() {
       {view === "today" && (
         <main className="flex min-w-0 flex-1 flex-col overflow-y-auto">
           <Suspense fallback={null}>
-            <CorbelLanding />
+            <CorbelLanding
+              onNavigate={(v) =>
+                setView(
+                  v === "orders" || v === "email"
+                    ? "chat"
+                    : v === "messages" || v === "analytics"
+                      ? "activity"
+                      : v === "integrations"
+                        ? "browser"
+                        : v === "dashboard" || v === "help"
+                          ? "today"
+                          : "automations",
+                )
+              }
+            />
           </Suspense>
         </main>
       )}

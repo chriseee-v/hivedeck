@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Bot,
   ChevronDown,
@@ -27,10 +27,7 @@ import { DEFAULT_SIDEBAR_ROW_LAYOUT } from "@/vendor/t3code/client-runtime/threa
 import { HOST_ENVIRONMENT_ID } from "@/vendor/t3code/state/environments";
 import { I18nProvider } from "@/vendor/t3code/i18n/I18nProvider";
 import { AppAtomRegistryProvider } from "@/vendor/t3code/rpc/atomRegistry";
-import { collectAttachments, withAttachments, type Attachment } from "./attachments";
 import "@/vendor/t3code/t3-theme.css";
-
-const T3ModelPicker = lazy(() => import("./t3-model-picker"));
 
 export const PROVIDER_ENTRIES = new Map([
   [
@@ -171,15 +168,11 @@ export function T3ThreadPane({
   activeThreadId: string | null;
   onSelectThread: (id: string) => void;
 }) {
-  const { threads, createThread, sendToThread, abortThread, removeThread, markRead } = api;
-  const [draft, setDraft] = useState("");
+  const { threads, abortThread, removeThread, markRead } = api;
   const [model, setModel] = useState<string>("");
   const [models, setModels] = useState<string[]>([]);
   const [modelsLive, setModelsLive] = useState(false);
   const [listOpen, setListOpen] = useState(true);
-  const [attachments, setAttachments] = useState<Attachment[]>([]);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let alive = true;
@@ -194,7 +187,10 @@ export function T3ThreadPane({
     };
   }, []);
 
-  const active = threads.find((t) => t.id === activeThreadId) ?? threads[0] ?? null;
+  const active =
+    threads.find((t) => t.id === activeThreadId) ??
+    threads.find((t) => t.source !== "nerve") ??
+    null;
 
   useEffect(() => {
     if (active?.model) setModel(active.model);
@@ -202,11 +198,11 @@ export function T3ThreadPane({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeThreadId]);
   const running = useMemo(
-    () => threads.filter((t) => !t.parentThreadId && t.status === "running"),
+    () => threads.filter((t) => !t.parentThreadId && t.source !== "nerve" && t.status === "running"),
     [threads],
   );
   const previous = useMemo(
-    () => threads.filter((t) => !t.parentThreadId && t.status !== "running"),
+    () => threads.filter((t) => !t.parentThreadId && t.source !== "nerve" && t.status !== "running"),
     [threads],
   );
   const children = useMemo(
@@ -274,41 +270,6 @@ export function T3ThreadPane({
     : "agent-workflow-hub";
   const contextTokens = (active?.tokensIn ?? 0) + (active?.tokensOut ?? 0);
   const modelChip = String(active?.model ?? model ?? "").split("/").pop() || "OpenCode";
-
-  function newThread() {
-    const id = createThread(model ? { model } : undefined);
-    onSelectThread(id);
-    toast.success("New OpenCode thread");
-  }
-
-  function send() {
-    const text = draft.trim();
-    if (!text) return;
-    const prepared = withAttachments(text, attachments);
-    if (!active) {
-      const id = createThread({ ...(model ? { model } : {}) });
-      onSelectThread(id);
-      sendToThread(id, prepared.prompt, model || undefined, prepared.files);
-    } else {
-      sendToThread(active.id, prepared.prompt, model || undefined, prepared.files);
-    }
-    setDraft("");
-    setAttachments([]);
-  }
-
-  function onFiles(chosen: FileList | null) {
-    if (!chosen || chosen.length === 0) return;
-    void collectAttachments(chosen).then((atts) =>
-      setAttachments((prev) => [...prev, ...atts]),
-    );
-  }
-
-  function onKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      send();
-    }
-  }
 
   const toShell = (t: Thread): SidebarThreadSummary => {
     const updatedIso = new Date(t.updatedAt).toISOString();
@@ -451,13 +412,13 @@ export function T3ThreadPane({
     <AppAtomRegistryProvider>
       <I18nProvider>
         <aside
-          aria-label="OpenCode threads"
+          aria-label="Thread details"
           className="flex w-[380px] shrink-0 flex-col border-l bg-background max-lg:w-[320px]"
         >
       <div className="flex h-14 shrink-0 items-center justify-between border-b px-4">
         <div>
           <h2 className="flex items-center gap-2 text-sm font-semibold">
-            <Bot className="size-4 text-primary" /> Threads
+            <Bot className="size-4 text-primary" /> Details
             {running.length > 0 && (
               <span className="rounded-full bg-success/15 px-2 py-0.5 text-[10px] font-medium text-success">
                 {running.length} running
@@ -470,15 +431,6 @@ export function T3ThreadPane({
           </p>
         </div>
         <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={newThread}
-            aria-label="New thread"
-            title="New thread"
-            className="flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-          >
-            <Plus className="size-4" />
-          </button>
           <button
             type="button"
             onClick={onClose}
@@ -642,92 +594,6 @@ export function T3ThreadPane({
           </div>
         )}
       </div>
-      <div className="shrink-0 border-t p-3">
-        <div className="flex items-center gap-2 pb-2">
-          <Suspense
-            fallback={
-              <span className="min-w-0 flex-1 truncate px-1 font-mono text-[11px] text-muted-foreground">
-                {model || "model…"}
-              </span>
-            }
-          >
-            <T3ModelPicker models={models} model={model} onChange={setModel} />
-          </Suspense>
-
-        </div>
-        <div className="rounded-xl border bg-background shadow-xs focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/10">
-          {attachments.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 px-3 pt-2">
-              {attachments.map((a, i) => (
-                <span
-                  key={`${a.name}-${i}`}
-                  className="inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-0.5 text-[11px] text-muted-foreground"
-                >
-                  <Paperclip className="size-3" />
-                  <span className="max-w-32 truncate">{a.name}</span>
-                  <button
-                    type="button"
-                    aria-label={`Remove ${a.name}`}
-                    onClick={() => setAttachments((prev) => prev.filter((_, j) => j !== i))}
-                    className="hover:text-foreground"
-                  >
-                    <X className="size-3" />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
-          <input
-            ref={fileInputRef}
-            type="file"
-            multiple
-            className="hidden"
-            aria-label="Attach files"
-            onChange={(e) => {
-              onFiles(e.target.files);
-              e.target.value = "";
-            }}
-          />
-          <textarea
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={onKeyDown}
-            aria-label="Message OpenCode thread"
-            placeholder={
-              active
-                ? `Message ${active.title}… (Enter to send)`
-                : "Start a new OpenCode thread…"
-            }
-            rows={3}
-            className="max-h-36 min-h-16 w-full resize-none bg-transparent px-3.5 py-3 text-sm leading-5 outline-hidden placeholder:text-muted-foreground"
-          />
-          <div className="flex items-center justify-between border-t px-2 py-1.5">
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              aria-label="Attach files"
-              title="Attach files"
-              className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-            >
-              <Paperclip className="size-4" />
-            </button>
-            <span className="px-1 text-[10px] text-muted-foreground">
-              {active?.status === "running"
-                ? "Runs in background — switch threads freely"
-                : "Enter to send · Shift+Enter for newline"}
-            </span>
-            <button
-              type="button"
-              onClick={send}
-              disabled={!draft.trim()}
-              aria-label="Send to OpenCode"
-              className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground transition-colors hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground"
-            >
-              <Send className="size-4" />
-            </button>
-          </div>
-        </div>
-        </div>
         </aside>
       </I18nProvider>
     </AppAtomRegistryProvider>

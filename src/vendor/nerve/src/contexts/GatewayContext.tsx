@@ -309,7 +309,7 @@ export function GatewayProvider({ children }: { children: ReactNode }) {
         case 'sessions.create': {
           if (!api) return {};
           const label = typeof params.label === 'string' ? params.label : undefined;
-          const id = api.createThread(label ? { title: label } : undefined);
+          const id = api.createThread({ ...(label ? { title: label } : {}), source: "nerve" });
           const key = keyForThread(id);
           return { sessionKey: key, key, sessionId: id, id, ok: true };
         }

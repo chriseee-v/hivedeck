@@ -1,0 +1,67 @@
+import { runPrompt } from "@/lib/opencode";
+import { uid } from "@/lib/store";
+
+export interface DesignDelegation {
+  projectId: string;
+  projectName: string;
+  html: string;
+}
+
+function extractHtml(text: string): string {
+  const fence = text.match(/```html\s*([\s\S]*?)```/i);
+  if (fence?.[1]?.trim()) return fence[1].trim();
+  const idx = text.search(/<!doctype html|<html[\s>]/i);
+  if (idx >= 0) return text.slice(idx).trim();
+  const escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return `<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:system-ui;margin:0;background:#0d212c;color:#fff}main{max-width:880px;margin:0 auto;padding:64px 24px}pre{white-space:pre-wrap}</style></head><body><main><pre>${escaped}</pre></main></body></html>`;
+}
+
+/**
+ * Delegates a design brief to the Open Design agent (its generation runs
+ * through the same OpenCode backend), storing the artifact as an Open
+ * Design project the Design tab renders. Returns immediately; the
+ * callback fires when generation finishes (html is "" on failure).
+ */
+export function startDesignDelegation(
+  brief: string,
+  onDone: (d: DesignDelegation) => void,
+): { projectId: string; projectName: string } {
+  const projectId = uid("project");
+  const projectName = brief.trim().slice(0, 60) || "Design task";
+  try {
+    const raw = localStorage.getItem("hd.od.projects");
+    const existing = raw ? (JSON.parse(raw) as unknown[]) : [];
+    const project = {
+      id: projectId,
+      name: projectName,
+      kind: "web",
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      metadata: { via: "chat" },
+    };
+    localStorage.setItem("hd.od.projects", JSON.stringify([project, ...existing]));
+  } catch {}
+  let out = "";
+  runPrompt(
+    [
+      "You are Open Design's generator. Create ONE complete self-contained HTML file for this brief and reply with ONLY a ```html code block:",
+      "",
+      brief,
+    ].join("\n"),
+    { title: "Design agent" },
+    (e) => {
+      if (e.type === "text" && e.text) out += e.text;
+      if (e.type === "done") {
+        const html = extractHtml(out);
+        try {
+          localStorage.setItem(`hd.od.files.${projectId}`, html);
+        } catch {}
+        onDone({ projectId, projectName, html });
+      }
+      if (e.type === "error") {
+        onDone({ projectId, projectName, html: "" });
+      }
+    },
+  );
+  return { projectId, projectName };
+}
