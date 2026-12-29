@@ -50,7 +50,9 @@ function isH3SwallowedErrorBody(body: string): boolean {
 // localStorage; the renderer beacons each artifact to POST /__hd/artifacts/:id
 // and we serve it back here. In-memory only (dev-server session); the
 // renderer re-beacons everything on each OD mount.
-const artifactStore = new Map<string, string>();
+// globalThis-backed so the store survives SSR module reloads in dev.
+const artifactStore: Map<string, string> = ((globalThis as { __hdArtifacts?: Map<string, string> }).__hdArtifacts ??=
+  new Map<string, string>());
 const ARTIFACT_PLACEHOLDER =
   '<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:system-ui;margin:0;background:#0d212c;color:#fff;display:grid;place-items:center;min-height:100vh}main{text-align:center;padding:24px}h1{font-size:20px}p{opacity:.75}</style></head><body><main><h1>No preview yet</h1><p>Generate a design from the chat to see it here.</p></main></body></html>';
 
