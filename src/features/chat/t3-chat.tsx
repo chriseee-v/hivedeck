@@ -281,17 +281,15 @@ export function T3ChatView({
   function send() {
     const text = draft.trim();
     if (!text) return;
-    // Design deliverables (poster, logo, landing page, …) go straight to
-    // the Open Design agent instead of the main chat agent improvising one.
-    const DESIGN_INTENT =
-      /\b(poster|flyer|banner|logo|landing page|mockup|thumbnail|invitation|pitch deck|slide deck|cover art)\b/i;
+    // Direct delegation only via the Design toggle or /design prefix.
+    // Plain design requests go to the main agent first so it can gather
+    // missing details (question tool) and send Open Design a proper,
+    // context-rich brief via DESIGN_TASK: (see threads.ts routing note).
     const designBrief = designMode
       ? text
       : text.startsWith("/design ")
         ? text.slice("/design ".length).trim()
-        : attachments.length === 0 && DESIGN_INTENT.test(text)
-          ? text
-          : null;
+        : null;
     if (designBrief) {
       const targetId = active?.id ?? createThread({ ...(model ? { model } : {}) });
       if (!active) onSelectThread(targetId);

@@ -123,6 +123,10 @@ export function useThreads() {
   const [threads, setThreads] = useSharedThreads();
   const cancels = useRef(new Map<string, () => void>());
   const delegatedDesignTasks = useRef(new Set<string>());
+  // Synchronous mirror of streamed assistant text per thread: the done
+  // handler runs in the same tick as the final text event, before React
+  // state (and threadsRef) has committed it.
+  const streamedTextByThread = useRef(new Map<string, string>());
 
   // Any thread left "running" by a previous app session is idle now.
   useEffect(() => {
@@ -269,7 +273,7 @@ export function useThreads() {
       // to the Open Design agent instead of being improvised here.
       const modelPrompt =
         trimmed +
-        "\n\n[Routing note: if this request is for a design deliverable (poster, logo, landing page, deck, banner, flyer, mockup), do not generate it yourself. Reply with exactly one line `DESIGN_TASK: <brief>` and nothing else; the Design agent will create it.]";
+        "\n\n[Routing note: if this request is for a design deliverable (poster, logo, landing page, deck, banner, flyer, mockup, illustration), do not generate it yourself and do not just forward the user's sentence. First use your question tool to ask about any missing details that matter (subject/business name, exact text or headline to show, style/tone, colors, audience, size/aspect ratio, must-include elements). Then reply with exactly one line `DESIGN_TASK: <detailed brief>` and nothing else, where the brief spells out everything Open Design needs: subject, exact on-design text (quoted verbatim), style and palette, layout/format, and constraints, incorporating the user's answers and this conversation's context.]";
       const handle = runPrompt(
         modelPrompt,
         {
@@ -282,6 +286,10 @@ export function useThreads() {
         (event: OpenCodeEvent) => {
           const targetId = resolveEventThread(threadId, event.sessionId);
           if (event.type === "text" && event.text) {
+            streamedTextByThread.current.set(
+              targetId,
+              (streamedTextByThread.current.get(targetId) ?? "") + event.text,
+            );
             streamText(targetId, event.text);
           } else if (event.type === "thinking" && event.text) {
             streamText(targetId, event.text, "thinking");
@@ -363,9 +371,13 @@ export function useThreads() {
             const lastAssistant = [...(threadNow?.messages ?? [])]
               .reverse()
               .find((m) => m.role === "assistant");
+            const streamed = streamedTextByThread.current.get(threadId);
+            streamedTextByThread.current.delete(threadId);
+            const candidateText =
+              streamed && streamed.trim() ? streamed : lastAssistant?.text;
             // Line-anchored: the routing note itself mentions the marker
             // mid-sentence; only a reply line dedicated to it delegates.
-            const marker = lastAssistant?.text.match(/^\s*DESIGN_TASK:\s*(.+)$/m);
+            const marker = candidateText?.match(/^\s*DESIGN_TASK:\s*(.+)$/m);
             const rawBrief = marker?.[1]?.trim();
             const brief =
               rawBrief && !rawBrief.startsWith("<") && !/exactly one line/i.test(rawBrief)
@@ -388,6 +400,7 @@ export function useThreads() {
               }
             }
           } else if (event.type === "error") {
+            streamedTextByThread.current.delete(threadId);
             cancels.current.delete(threadId);
             patch(targetId, (t) => ({ ...t, status: "error", pendingQuestion: undefined }));
             appendMessage(targetId, "system", `Run failed: ${event.error ?? "unknown error"}`);

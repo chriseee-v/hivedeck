@@ -44,8 +44,10 @@ export function startDesignDelegation(
   let out = "";
   runPrompt(
     [
-      "You are Open Design's generator. Create ONE complete self-contained HTML file for this brief and reply with ONLY a ```html code block:",
+      "You are the Open Design service's generator. Create ONE complete self-contained HTML file for this brief and reply with ONLY a ```html code block:",
+      "Honor every detail in the brief: use any quoted text verbatim on the design, follow the stated style, palette, layout and format/aspect ratio, and include the listed elements. No lorem ipsum, no placeholder copy.",
       "",
+      "Brief:",
       brief,
     ].join("\n"),
     { title: "Open Design" },

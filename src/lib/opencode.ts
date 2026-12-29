@@ -200,6 +200,32 @@ export function runPrompt(
   const words = text.split(/(?<=\s)/);
   onEvent({ runId, type: "tool", tool: "demo:echo" });
   onEvent({ runId, type: "thinking", text: "Demo thinking: reading the request before answering. " });
+  // Demo-only: simulate the main agent composing a context-rich DESIGN_TASK
+  // brief for design requests (in Electron the real agent does this,
+  // asking clarifying questions first when details are missing).
+  const userPortion = prompt.split("\n\n[Routing note:")[0] ?? prompt;
+  if (
+    /\b(poster|flyer|banner|logo|landing page|mockup|thumbnail|invitation|pitch deck|slide deck|cover art)\b/i.test(
+      userPortion,
+    )
+  ) {
+    onEvent({
+      runId,
+      type: "text",
+      text: "DESIGN_TASK: Poster for a coffee shop: cozy rustic style, cream and espresso-brown palette, kraft-paper texture, a latte with heart art; headline text \"Slow mornings. Strong coffee.\" and subtext \"Fresh roasted daily\"; portrait 2:3 format.",
+    });
+    onEvent({
+      runId,
+      type: "done",
+      ...(opts.sessionId ? { sessionId: opts.sessionId } : {}),
+    });
+    return {
+      runId,
+      cancel: () => {
+        cancelled = true;
+      },
+    };
+  }
   let awaitingDemoAnswer = false;
   const timer = window.setInterval(() => {
     if (cancelled) return;
