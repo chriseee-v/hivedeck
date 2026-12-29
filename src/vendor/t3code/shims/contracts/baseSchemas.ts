@@ -21,3 +21,7 @@ export type MessageId = string;
 export type RunId = string;
 export type PlanId = string;
 export type ScheduledTaskId = string;
+
+export function trimAsciiWhitespace(value: string): string {
+  return value.replace(/^[ \t\n\r\f\v]+/, "").replace(/[ \t\n\r\f\v]+$/, "");
+}

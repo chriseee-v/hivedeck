@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Boundary shim: upstream @t3tools/shared/model also defines Effect Schema
+// Boundary shim: upstream @/vendor/t3code/shims/shared/model also defines Effect Schema
 // model slugs decoded against contracts/model. The vendored row only needs
 // the display formatter, reimplemented here with the same presentation
 // (provider aliases then title-cased slug segments).

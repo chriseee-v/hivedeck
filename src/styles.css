@@ -4,6 +4,11 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./vendor/nerve/src/styles/type.css";
+@import "./vendor/nerve/src/styles/parts.css";
+@import "./vendor/nerve/src/styles/motion.css";
+@import "./vendor/nerve/src/features/models/models.css";
+@import "./vendor/nerve/src/features/kanban/tasks.css";
 
 @custom-variant dark (&:is(.dark *));
 

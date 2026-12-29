@@ -40,3 +40,9 @@ export interface OrchestrationV2ThreadOpens {
 export interface OrchestrationV2Actor {
   [key: string]: unknown;
 }
+
+export type OrchestrationV2WorkStatus = "pending" | "running" | "waiting";
+
+export function isOrchestrationV2WorkActive(status: string): boolean {
+  return status === "pending" || status === "running" || status === "waiting";
+}
