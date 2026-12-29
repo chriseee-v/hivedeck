@@ -70,7 +70,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
-import { HiveLanding } from "@/features/landing/hive-landing";
+import CorbelLanding from "@/features/landing/corbel-landing";
 import { T3ThreadPane } from "@/features/chat/t3-thread-pane";
 import { NerveAutomations } from "@/features/automations/nerve-automations";
 import { OpenDesignTab } from "@/features/design/open-design-tab";
@@ -1071,12 +1071,8 @@ export function AgentDashboard() {
       <GlobalNav view={view} onView={setView} runningCount={runningNow} />
 
       {view === "today" && (
-        <main className="flex min-w-0 flex-1 flex-col">
-          <HiveLanding
-            onOpen={setView}
-            liveThreads={threadsApi.threads.length}
-            runningNow={runningNow}
-          />
+        <main className="flex min-w-0 flex-1 flex-col overflow-y-auto">
+          <CorbelLanding />
         </main>
       )}
 
