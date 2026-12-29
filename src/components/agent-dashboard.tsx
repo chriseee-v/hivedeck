@@ -12,6 +12,7 @@ import {
   CircleHelp,
   Copy,
   FileText,
+  Globe,
   Hash,
   Home,
   Inbox,
@@ -20,6 +21,7 @@ import {
   MessageSquare,
   MessageSquareReply,
   MoreHorizontal,
+  Palette,
   PanelRight,
   Paperclip,
   Pause,
@@ -68,6 +70,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
+import { HiveLanding } from "@/features/landing/hive-landing";
+import { T3ThreadPane } from "@/features/chat/t3-thread-pane";
+import { NerveAutomations } from "@/features/automations/nerve-automations";
+import { OpenDesignTab } from "@/features/design/open-design-tab";
+import { ElectronBrowser } from "@/features/browser/electron-browser";
+import { useThreads } from "@/lib/threads";
+import type { HiveView } from "@/features/views";
 
 const avatarToneClasses: Record<AvatarTone, string> = {
   violet: "bg-avatar-violet",
@@ -146,13 +155,22 @@ function Avatar({
   );
 }
 
-function GlobalNav({ onAgents }: { onAgents: () => void }) {
-  const items = [
-    { label: "Home", icon: Home },
-    { label: "Inbox", icon: Inbox },
-    { label: "Chat", icon: MessageSquare, active: true },
-    { label: "Automations", icon: Workflow },
-    { label: "Activity", icon: Activity },
+function GlobalNav({
+  view,
+  onView,
+  runningCount,
+}: {
+  view: HiveView;
+  onView: (view: HiveView) => void;
+  runningCount: number;
+}) {
+  const items: { view: HiveView; label: string; icon: typeof Home }[] = [
+    { view: "today", label: "Today", icon: Home },
+    { view: "chat", label: "Chat", icon: MessageSquare },
+    { view: "automations", label: "Agents", icon: Workflow },
+    { view: "design", label: "Design", icon: Palette },
+    { view: "browser", label: "Browser", icon: Globe },
+    { view: "activity", label: "Activity", icon: Activity },
   ];
 
   return (
@@ -163,23 +181,26 @@ function GlobalNav({ onAgents }: { onAgents: () => void }) {
       <div className="flex w-full flex-col items-center gap-1.5 px-2">
         {items.map((item) => {
           const Icon = item.icon;
+          const active = view === item.view;
           return (
             <button
-              key={item.label}
+              key={item.view}
               type="button"
               aria-label={item.label}
-              aria-current={item.active ? "page" : undefined}
-              onClick={() => {
-                if (item.label === "Automations") onAgents();
-                else if (!item.active) toast.info(`${item.label} is ready for your next workspace view.`);
-              }}
+              aria-current={active ? "page" : undefined}
+              onClick={() => onView(item.view)}
               className={cn(
-                "flex h-12 w-12 flex-col items-center justify-center gap-1 rounded-lg text-[10px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
-                item.active && "bg-primary/10 text-primary",
+                "relative flex h-12 w-12 flex-col items-center justify-center gap-1 rounded-lg text-[10px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+                active && "bg-primary/10 text-primary",
               )}
             >
               <Icon className="size-5" />
-              <span>{item.label === "Automations" ? "Agents" : item.label}</span>
+              <span className="max-w-full truncate px-0.5">{item.label}</span>
+              {item.view === "chat" && runningCount > 0 && (
+                <span className="absolute right-1 top-1 flex min-w-4 items-center justify-center rounded-full bg-success px-1 text-[9px] font-bold leading-4 text-white">
+                  {runningCount}
+                </span>
+              )}
             </button>
           );
         })}
@@ -908,6 +929,23 @@ export function AgentDashboard() {
   const [connectDialogOpen, setConnectDialogOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [attachment, setAttachment] = useState("");
+  const [view, setView] = useState<HiveView>("today");
+  const threadsApi = useThreads();
+  const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
+  const [threadsOpen, setThreadsOpen] = useState(true);
+  const runningNow = threadsApi.threads.filter((t) => t.status === "running").length;
+
+  function openThread(id: string) {
+    setActiveThreadId(id);
+    setThreadsOpen(true);
+    setSidePanel(null);
+    setView("chat");
+  }
+
+  function askAIInThread(text: string) {
+    const id = threadsApi.createThread({ prompt: text });
+    openThread(id);
+  }
 
   const activeChannel = channels.find((channel) => channel.id === activeChannelId) ?? channels[0];
   const activeId = activeChannel?.id ?? "";
@@ -1030,19 +1068,68 @@ export function AgentDashboard() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-background text-foreground">
-      <GlobalNav onAgents={() => setSidePanel("agents")} />
-      <ChannelSidebar
-        channels={channels}
-        activeChannelId={activeId}
-        agents={agents}
-        channelQuery={channelQuery}
-        onChannelQueryChange={setChannelQuery}
-        onSelectChannel={selectChannel}
-        onNewChannel={() => setNewChannelOpen(true)}
-        onOpenAgents={() => setSidePanel("agents")}
-      />
+      <GlobalNav view={view} onView={setView} runningCount={runningNow} />
 
-      <main className="flex min-w-0 flex-1 flex-col">
+      {view === "today" && (
+        <main className="flex min-w-0 flex-1 flex-col">
+          <HiveLanding
+            onOpen={setView}
+            liveThreads={threadsApi.threads.length}
+            runningNow={runningNow}
+          />
+        </main>
+      )}
+
+      {view === "automations" && (
+        <main className="flex min-w-0 flex-1 flex-col">
+          <NerveAutomations
+            onRunPrompt={(prompt, title) => {
+              const id = threadsApi.createThread({ title, prompt });
+              openThread(id);
+            }}
+            fleetThreads={threadsApi.threads}
+          />
+        </main>
+      )}
+
+      {view === "design" && (
+        <main className="flex min-w-0 flex-1 flex-col">
+          <OpenDesignTab />
+        </main>
+      )}
+
+      {view === "browser" && (
+        <main className="flex min-w-0 flex-1 flex-col">
+          <ElectronBrowser onSendToChat={askAIInThread} />
+        </main>
+      )}
+
+      {view === "activity" && (
+        <main className="flex min-w-0 flex-1 flex-col">
+          <NerveAutomations
+            onRunPrompt={(prompt, title) => {
+              const id = threadsApi.createThread({ title, prompt });
+              openThread(id);
+            }}
+            fleetThreads={threadsApi.threads}
+          />
+        </main>
+      )}
+
+      {view === "chat" && (
+        <>
+          <ChannelSidebar
+            channels={channels}
+            activeChannelId={activeId}
+            agents={agents}
+            channelQuery={channelQuery}
+            onChannelQueryChange={setChannelQuery}
+            onSelectChannel={selectChannel}
+            onNewChannel={() => setNewChannelOpen(true)}
+            onOpenAgents={() => setSidePanel("agents")}
+          />
+
+          <main className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b px-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-channel-active text-primary">
@@ -1083,6 +1170,26 @@ export function AgentDashboard() {
             <IconButton label={starred ? "Unstar channel" : "Star channel"} active={starred} onClick={toggleStar}>
               <Star className={cn("size-4.5", starred && "fill-current")} />
             </IconButton>
+            <button
+              type="button"
+              onClick={() => {
+                setThreadsOpen((v) => !v);
+                setSidePanel(null);
+              }}
+              aria-pressed={threadsOpen}
+              className={cn(
+                "mr-1 hidden h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-primary transition-colors hover:bg-primary/10 md:flex",
+                threadsOpen && "bg-primary/10",
+              )}
+            >
+              <PanelRight className="size-4" />
+              Threads
+              {runningNow > 0 && (
+                <span className="rounded-full bg-success px-1.5 py-px text-[9px] font-bold text-white">
+                  {runningNow}
+                </span>
+              )}
+            </button>
             <button
               type="button"
               onClick={() => setSidePanel(sidePanel === "agents" ? null : "agents")}
@@ -1169,7 +1276,11 @@ export function AgentDashboard() {
               onDraftChange={setDraft}
               onAttachmentChange={setAttachment}
               onSend={sendMessage}
-              onAskAI={() => setDraft("@Design Critic review the latest designs and summarize the next steps.")}
+              onAskAI={() =>
+                askAIInThread(
+                  `@Design Critic review the latest designs in #${activeChannel.name} and summarize the next steps.`,
+                )
+              }
             />
           </section>
 
@@ -1191,8 +1302,19 @@ export function AgentDashboard() {
               onClose={() => setSidePanel(null)}
             />
           ) : null}
+          {threadsOpen && sidePanel === null && (
+            <T3ThreadPane
+              api={threadsApi}
+              open={threadsOpen}
+              onClose={() => setThreadsOpen(false)}
+              activeThreadId={activeThreadId}
+              onSelectThread={setActiveThreadId}
+            />
+          )}
         </div>
-      </main>
+          </main>
+        </>
+      )}
 
       <NewChannelDialog open={newChannelOpen} onOpenChange={setNewChannelOpen} onCreate={createChannel} />
       <ConnectAgentDialog open={connectDialogOpen} onOpenChange={setConnectDialogOpen} />

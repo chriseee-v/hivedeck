@@ -1,0 +1,183 @@
+import { useCallback, useEffect, useRef } from "react";
+import { runPrompt, type OpenCodeEvent } from "@/lib/opencode";
+import { uid, useStored } from "@/lib/store";
+
+export type ThreadMessage = {
+  id: string;
+  role: "user" | "assistant" | "tool" | "system";
+  text: string;
+  time: string;
+};
+
+export type Thread = {
+  id: string;
+  title: string;
+  sessionId?: string;
+  model?: string;
+  cwd?: string;
+  status: "running" | "idle" | "error";
+  createdAt: number;
+  updatedAt: number;
+  unread: boolean;
+  messages: ThreadMessage[];
+};
+
+const timeOf = (ts: number) =>
+  new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date(ts));
+
+/**
+ * T3-style parallel OpenCode threads.
+ * Each thread owns one OpenCode session (`--session`), can run while others
+ * run, and streams text / tool events into its own transcript.
+ */
+export function useThreads() {
+  const [threads, setThreads] = useStored<Thread[]>("hd.t3threads", []);
+  const cancels = useRef(new Map<string, () => void>());
+
+  // Any thread left "running" by a previous app session is idle now.
+  useEffect(() => {
+    setThreads((prev) =>
+      prev.some((t) => t.status === "running")
+        ? prev.map((t) => (t.status === "running" ? { ...t, status: "idle" as const } : t))
+        : prev,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const patch = useCallback((id: string, fn: (t: Thread) => Thread) => {
+    setThreads((prev) => prev.map((t) => (t.id === id ? fn(t) : t)));
+  }, [setThreads]);
+
+  const appendMessage = useCallback(
+    (threadId: string, role: ThreadMessage["role"], text: string) => {
+      patch(threadId, (t) => ({
+        ...t,
+        updatedAt: Date.now(),
+        messages: [...t.messages, { id: uid("m"), role, text, time: timeOf(Date.now()) }],
+      }));
+    },
+    [patch],
+  );
+
+  const streamText = useCallback(
+    (threadId: string, text: string) => {
+      patch(threadId, (t) => {
+        const messages = [...t.messages];
+        const last = messages[messages.length - 1];
+        if (last?.role === "assistant") {
+          messages[messages.length - 1] = { ...last, text: last.text + text };
+        } else {
+          messages.push({ id: uid("m"), role: "assistant", text, time: timeOf(Date.now()) });
+        }
+        return { ...t, updatedAt: Date.now(), messages };
+      });
+    },
+    [patch],
+  );
+
+  const sendToThread = useCallback(
+    (threadId: string, prompt: string, model?: string) => {
+      const trimmed = prompt.trim();
+      if (!trimmed) return;
+      appendMessage(threadId, "user", trimmed);
+      patch(threadId, (t) => ({
+        ...t,
+        status: "running",
+        unread: false,
+        ...(model ? { model } : {}),
+        title: t.messages.length === 0 ? trimmed.slice(0, 64) : t.title,
+      }));
+
+      const thread = threads.find((t) => t.id === threadId);
+      const runModel = model ?? thread?.model;
+      const handle = runPrompt(
+        trimmed,
+        {
+          ...(thread?.sessionId ? { sessionId: thread.sessionId } : {}),
+          ...(runModel ? { model: runModel } : {}),
+          ...(thread?.cwd ? { cwd: thread.cwd } : {}),
+          ...(thread?.title ? { title: thread.title } : {}),
+        },
+        (event: OpenCodeEvent) => {
+          if (event.type === "text" && event.text) {
+            streamText(threadId, event.text);
+          } else if (event.type === "tool") {
+            appendMessage(threadId, "tool", event.tool ?? "tool call");
+          } else if (event.type === "step") {
+            appendMessage(threadId, "system", event.text ?? "step");
+          } else if (event.type === "done") {
+            cancels.current.delete(threadId);
+            patch(threadId, (t) => ({
+              ...t,
+              status: "idle",
+              updatedAt: Date.now(),
+              ...(event.sessionId ? { sessionId: event.sessionId } : {}),
+            }));
+          } else if (event.type === "error") {
+            cancels.current.delete(threadId);
+            patch(threadId, (t) => ({ ...t, status: "error" }));
+            appendMessage(threadId, "system", `Run failed: ${event.error ?? "unknown error"}`);
+          }
+        },
+      );
+      cancels.current.set(threadId, handle.cancel);
+    },
+    [appendMessage, patch, streamText, threads],
+  );
+
+  const createThread = useCallback(
+    (opts?: { title?: string; model?: string; cwd?: string; prompt?: string }) => {
+      const thread: Thread = {
+        id: uid("thread"),
+        title: opts?.title ?? "New thread",
+        ...(opts?.model ? { model: opts.model } : {}),
+        ...(opts?.cwd ? { cwd: opts.cwd } : {}),
+        status: "idle",
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        unread: false,
+        messages: [],
+      };
+      setThreads((prev) => [thread, ...prev]);
+      if (opts?.prompt) {
+        // send after insert so the transcript includes the user message
+        setTimeout(() => sendToThread(thread.id, opts.prompt as string, opts.model), 0);
+      }
+      return thread.id;
+    },
+    [sendToThread, setThreads],
+  );
+
+  const abortThread = useCallback(
+    (threadId: string) => {
+      cancels.current.get(threadId)?.();
+      cancels.current.delete(threadId);
+      patch(threadId, (t) => ({ ...t, status: "idle" }));
+      appendMessage(threadId, "system", "Run stopped by you.");
+    },
+    [appendMessage, patch],
+  );
+
+  const removeThread = useCallback(
+    (threadId: string) => {
+      cancels.current.get(threadId)?.();
+      cancels.current.delete(threadId);
+      setThreads((prev) => prev.filter((t) => t.id !== threadId));
+    },
+    [setThreads],
+  );
+
+  const markRead = useCallback(
+    (threadId: string) => patch(threadId, (t) => ({ ...t, unread: false })),
+    [patch],
+  );
+
+  const markUnread = useCallback(
+    (threadId: string) => patch(threadId, (t) => ({ ...t, unread: true })),
+    [patch],
+  );
+
+  return { threads, createThread, sendToThread, abortThread, removeThread, markRead, markUnread };
+}
+
+export type ThreadsApi = ReturnType<typeof useThreads>;
