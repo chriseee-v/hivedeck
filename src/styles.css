@@ -2,10 +2,18 @@
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
  */
 @import "tailwindcss" source(none);
-@source "../src";
-/* The vendored T3 web app brings its own Tailwind entry (its index.css);
-   excluding its ~8000 files from the host scan keeps CSS regeneration fast. */
-@source not "../src/vendor/t3code-app/**/*";
+/* Explicit sources (not "../src"): scanning every vendored tree (OD/Nerve/T3,
+   ~8000 files incl. locale JSON) made each CSS regeneration take seconds.
+   Nerve and the T3 web app bring their own Tailwind entries; OD's apps tree
+   relies on host utilities, so it stays. */
+@source "../src/components";
+@source "../src/features";
+@source "../src/hooks";
+@source "../src/lib";
+@source "../src/routes";
+@source "../src/vendor/t3code";
+@source "../src/vendor/open-design/apps";
+@source not "../src/vendor/open-design/apps/web/src/i18n/locales/**/*";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));

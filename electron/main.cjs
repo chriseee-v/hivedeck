@@ -51,7 +51,7 @@ ipcMain.handle("opencode:sessions", async () => {
   return out.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).slice(0, 100);
 });
 ipcMain.handle("opencode:run", (event, req) => {
-  const runId = `run-${Date.now()}`;
+  const runId = typeof req.runId === "string" && req.runId ? req.runId : `run-${Date.now()}`;
   const win = BrowserWindow.fromWebContents(event.sender);
   const send = (payload) => {
     if (win && !win.isDestroyed()) win.webContents.send("opencode:event", { runId, ...payload });

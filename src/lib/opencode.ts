@@ -40,6 +40,7 @@ export type HiveDeckBridge = {
   opencodeModels: () => Promise<string[]>;
   opencodeSessions: () => Promise<string[]>;
   runOpencode: (req: {
+    runId?: string;
     prompt: string;
     sessionId?: string;
     model?: string;
@@ -130,11 +131,11 @@ export function runPrompt(
       if (e.runId === runId) onEvent(e);
     });
     bridge
-      .runOpencode({ prompt, ...opts })
+      .runOpencode({ runId, prompt, ...opts })
       .then((r) => {
         if (r.runId && r.runId !== runId) {
-          // main process assigned the id; re-subscribe is unnecessary because
-          // main echoes our requested id when provided — but handle mismatch:
+          // Main process assigns the id only when none was requested; we
+          // always request ours so events can never be filtered out.
           runId = r.runId;
         }
       })

@@ -106,6 +106,12 @@ export function T3ThreadPane({
   }, []);
 
   const active = threads.find((t) => t.id === activeThreadId) ?? threads[0] ?? null;
+
+  useEffect(() => {
+    if (active?.model) setModel(active.model);
+    // Only on thread switch.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeThreadId]);
   const running = useMemo(
     () => threads.filter((t) => !t.parentThreadId && t.status === "running"),
     [threads],

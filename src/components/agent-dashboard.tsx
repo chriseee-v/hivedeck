@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { lazy, Suspense, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   Activity,
   AtSign,
@@ -72,10 +72,20 @@ import {
 import { Switch } from "@/components/ui/switch";
 import CorbelLanding from "@/features/landing/corbel-landing";
 import { T3ThreadPane } from "@/features/chat/t3-thread-pane";
-import { T3ChatView } from "@/features/chat/t3-chat";
-import { NerveFullApp } from "@/features/automations/nerve-app";
-import { ODFullApp } from "@/features/design/od-app";
-import { ElectronBrowser } from "@/features/browser/electron-browser";
+// Heavy vendor views load on demand only: statically importing them made
+// every cold reload transform ~2000 extra modules (multi-second loads).
+const T3ChatView = lazy(() =>
+  import("@/features/chat/t3-chat").then((m) => ({ default: m.T3ChatView })),
+);
+const NerveFullApp = lazy(() =>
+  import("@/features/automations/nerve-app").then((m) => ({ default: m.NerveFullApp })),
+);
+const ODFullApp = lazy(() =>
+  import("@/features/design/od-app").then((m) => ({ default: m.ODFullApp })),
+);
+const ElectronBrowser = lazy(() =>
+  import("@/features/browser/electron-browser").then((m) => ({ default: m.ElectronBrowser })),
+);
 import { useThreads } from "@/lib/threads";
 import type { HiveView } from "@/features/views";
 
@@ -1079,39 +1089,49 @@ export function AgentDashboard() {
 
       {view === "automations" && (
         <main className="flex min-w-0 flex-1 flex-col">
-          <NerveFullApp threadsApi={threadsApi} />
+          <Suspense fallback={null}>
+            <NerveFullApp threadsApi={threadsApi} />
+          </Suspense>
         </main>
       )}
 
       {view === "design" && (
         <main className="flex min-w-0 flex-1 flex-col">
-          <ODFullApp />
+          <Suspense fallback={null}>
+            <ODFullApp />
+          </Suspense>
         </main>
       )}
 
       {view === "browser" && (
         <main className="flex min-w-0 flex-1 flex-col">
-          <ElectronBrowser onSendToChat={askAIInThread} />
+          <Suspense fallback={null}>
+            <ElectronBrowser onSendToChat={askAIInThread} />
+          </Suspense>
         </main>
       )}
 
       {view === "activity" && (
         <main className="flex min-w-0 flex-1 flex-col">
-          <NerveFullApp threadsApi={threadsApi} />
+          <Suspense fallback={null}>
+            <NerveFullApp threadsApi={threadsApi} />
+          </Suspense>
         </main>
       )}
 
       {view === "chat" && (
         <>
           <main className="flex min-w-0 flex-1 flex-col">
-            <T3ChatView
-              threadsApi={threadsApi}
-              activeThreadId={activeThreadId}
-              onSelectThread={setActiveThreadId}
-              threadsOpen={threadsOpen}
-              onToggleThreads={() => setThreadsOpen((v) => !v)}
-              runningNow={runningNow}
-            />
+            <Suspense fallback={null}>
+              <T3ChatView
+                threadsApi={threadsApi}
+                activeThreadId={activeThreadId}
+                onSelectThread={setActiveThreadId}
+                threadsOpen={threadsOpen}
+                onToggleThreads={() => setThreadsOpen((v) => !v)}
+                runningNow={runningNow}
+              />
+            </Suspense>
           </main>
           {threadsOpen && (
             <T3ThreadPane

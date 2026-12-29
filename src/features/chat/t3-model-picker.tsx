@@ -6,6 +6,28 @@ import { deriveProviderInstanceEntries } from "@/vendor/t3code-app/apps/web/src/
 import { defaultInstanceIdForDriver } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import type { ServerProvider } from "@/vendor/t3code-app/packages/contracts/src/server";
 
+// The picker's atom graph otherwise initializes T3's platform connection
+// source, which polls `/.well-known/t3/environment` for a primary server
+// that does not exist in this scoped mount. A disabled-local-environment
+// bridge makes that layer return no registrations (its intended off state).
+if (typeof window !== "undefined") {
+  const w = window as unknown as Record<string, unknown>;
+  if (!w["desktopBridge"]) {
+    w["desktopBridge"] = {
+      getLocalEnvironmentEnabled: () => false,
+      getLocalEnvironmentBootstraps: () => [],
+      getLocalEnvironmentBearerToken: async () => "",
+      getAppBranding: () => null,
+      getClientPlatform: () => "win32",
+      getSystemLocale: () => window.navigator.language || "en-US",
+      getPreferredSystemLanguages: () =>
+        window.navigator.languages?.length ? [...window.navigator.languages] : ["en-US"],
+      getWindowZoomFactor: () => 1,
+      getWindowFullscreenState: () => false,
+    };
+  }
+}
+
 /**
  * Exact upstream T3 `ProviderModelPicker`, fed with the local OpenCode
  * CLI's models as its single provider instance. Props-only surface: the
