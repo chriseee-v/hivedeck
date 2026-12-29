@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // oxlint-disable effecttsgo/global-timers -- The bridge runs in the client, outside an Effect runtime.
 import { MCP_APP_PROTOCOL_VERSION, type McpAppReference } from "@/vendor/t3code-app/packages/shared/src/mcpApp";
 import * as Base64 from "effect/encoding/Base64";

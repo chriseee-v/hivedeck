@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { markdownMathRanges } from "@/vendor/t3code-app/packages/shared/src/markdownMath";
-import { speakTex, type SpeakMath } from "@/vendor/t3code-app/packages/shared/src/read-aloud";
+import { speakTex, type SpeakMath } from "@/vendor/t3code-app/packages/shared/src/readAloud";
 import { getClientSettings } from "../hooks/useSettings";
 import { getLocale } from "gt-react";
 

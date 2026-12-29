@@ -1,6 +1,6 @@
 // @ts-nocheck
-import { backgroundActivityOverrideSettings } from "@/vendor/t3code-app/packages/client-runtime/src/provider-advanced";
-import { isProviderUpdateActive } from "@/vendor/t3code-app/packages/client-runtime/src/provider-update";
+import { backgroundActivityOverrideSettings } from "@/vendor/t3code-app/packages/client-runtime/src/providerAdvanced";
+import { isProviderUpdateActive } from "@/vendor/t3code-app/packages/client-runtime/src/providerUpdate";
 import { SettingsGroup } from "./SettingsGroup";
 import { RefreshIcon } from "@/vendor/t3code-app/apps/web/src/components/ui/refresh-icon";
 import type { AcpRegistryUrlAuthAction } from "@/vendor/t3code-app/packages/contracts/src/acpRegistry";
@@ -27,16 +27,16 @@ import {
   type ModelPreferenceWrite,
   outstandingModelWrites,
   settleModelWrite,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-models";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerModels";
 import {
   finishProviderInstanceSave,
   observeProviderInstance,
   rebaseProviderInstance,
   startProviderInstanceSave,
   trackProviderInstance,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-instance-saves";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerInstanceSaves";
 import { applyServerSettingsPatch } from "@/vendor/t3code-app/packages/shared/src/serverSettings";
-import { providerAccountStatus } from "@/vendor/t3code-app/packages/client-runtime/src/provider-sign-in";
+import { providerAccountStatus } from "@/vendor/t3code-app/packages/client-runtime/src/providerSignIn";
 import { useEnvironmentScope, readEnvironmentScope } from "../../state/session";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import { errorDisplayMessage, thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
@@ -59,7 +59,7 @@ import {
   resolveProviderInstanceEnablement,
   resolveRemoteOperateAccess,
   settleProviderInstanceSave,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-instance-settings";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerInstanceSettings";
 import {
   isAtomCommandInterrupted,
   settlePromise,

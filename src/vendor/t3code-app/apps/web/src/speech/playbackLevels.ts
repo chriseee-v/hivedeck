@@ -3,7 +3,7 @@ import {
   READ_ALOUD_LEVEL_INTERVAL_MS,
   readAloudLevel,
   smoothReadAloudLevel,
-} from "@/vendor/t3code-app/packages/shared/src/read-aloud";
+} from "@/vendor/t3code-app/packages/shared/src/readAloud";
 
 const SAMPLES = 1024;
 

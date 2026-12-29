@@ -5,7 +5,7 @@ import {
   resolvePullRequestReviewAnchor,
 } from "@/vendor/t3code-app/packages/shared/src/pullRequestAnchor";
 import { holdLinkedNodeInView, holdScrollTop } from "./holdLinkedNodeInView";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { useAtomCommand } from "@/vendor/t3code-app/apps/web/src/state/use-atom-command";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
@@ -59,7 +59,7 @@ import {
   type PullRequestTimelineEvent,
   type PullRequestTimelineThread,
 } from "./pullRequestDetail.logic";
-import { canEditPullRequestComment } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-editing";
+import { canEditPullRequestComment } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestEditing";
 import { PullRequestMarkdown } from "./PullRequestMarkdown";
 import { PullRequestMoreReplies } from "./PullRequestMoreReplies";
 import { PullRequestMarkdownEditor } from "./PullRequestMarkdownEditor";
@@ -67,8 +67,8 @@ import { PullRequestReactionBar } from "./PullRequestReactions";
 import {
   newestPullRequestCommitTime,
   pullRequestReviewFreshness,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-reviewers";
-import { canReactPullRequestComment } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-reactions";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestReviewers";
+import { canReactPullRequestComment } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestReactions";
 import { PullRequestResolveThreadButton } from "./PullRequestResolveThreadButton";
 import {
   PullRequestActorAvatar,

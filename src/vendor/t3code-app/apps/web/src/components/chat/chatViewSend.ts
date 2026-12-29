@@ -18,7 +18,7 @@ import {
   getUploadedAttachments,
   refreshExpiredAttachmentUploads,
 } from "../../lib/attachmentUploadQueue";
-import { findRevertCheckpoint } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-checkpoints";
+import { findRevertCheckpoint } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadCheckpoints";
 import { type ChatMessage } from "../../types";
 import { randomUUID } from "@/vendor/t3code-app/apps/web/src/lib/utils";
 import { stackedThreadToast, toastManager } from "../ui/toast";
@@ -63,7 +63,7 @@ import {
 } from "../../lib/composerContextRecords";
 import type { TerminalContextDraft } from "../../lib/terminalContext";
 import type { ReviewCommentContext } from "../../reviewCommentContext";
-import { formatInlineContextReference } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+import { formatInlineContextReference } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 
 // Kept per route so a send in flight, and the multiple-model selections, survive
 // ChatView remounting while the user navigates.

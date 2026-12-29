@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { BrowserSearchEngine } from "@/vendor/t3code-app/packages/contracts/src/settings";
 import * as Schema from "effect/Schema";
 

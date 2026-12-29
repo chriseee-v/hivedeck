@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { isLinkedThreadWorking, linkedThreadFailure } from "@/vendor/t3code-app/packages/client-runtime/src/linked-thread";
+import { isLinkedThreadWorking, linkedThreadFailure } from "@/vendor/t3code-app/packages/client-runtime/src/linkedThread";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { EyeIcon, PlugIcon } from "lucide-react";

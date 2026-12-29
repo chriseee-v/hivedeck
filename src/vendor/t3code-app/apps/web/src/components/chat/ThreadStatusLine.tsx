@@ -1,11 +1,11 @@
 // @ts-nocheck
-import { snoozeRemainingLabel } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+import { snoozeRemainingLabel } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 import { useGT, useMessages } from "gt-react";
 import { AlarmClockIcon, CheckCircle2Icon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { useNowMinute } from "../../hooks/useNowMinute";
-import { formatRelativeTimeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/relative-time";
+import { formatRelativeTimeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/relativeTime";
 import { InlineButton } from "../ui/button";
 
 export function ThreadStatusLine(props: {

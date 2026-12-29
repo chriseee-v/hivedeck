@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export type RankedSearchResult<T> = {
   item: T;
   score: number;

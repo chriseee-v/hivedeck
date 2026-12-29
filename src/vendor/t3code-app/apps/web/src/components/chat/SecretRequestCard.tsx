@@ -15,7 +15,7 @@ import {
   type SecretRequestItem,
   type SecretRequestReply,
   type SecretRequestSource,
-} from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+} from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

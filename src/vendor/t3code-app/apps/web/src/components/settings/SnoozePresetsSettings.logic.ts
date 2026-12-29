@@ -1,6 +1,6 @@
 // @ts-nocheck
 import type { SnoozePresetSetting } from "@/vendor/t3code-app/packages/contracts/src/settings";
-import { resolveSnoozePreset } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+import { resolveSnoozePreset } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 import * as Equal from "effect/Equal";
 
 /**

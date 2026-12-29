@@ -9,7 +9,7 @@ import { Spinner } from "@/vendor/t3code-app/apps/web/src/components/ui/spinner"
 import { ArchiveIcon, ArchiveX, CheckCheckIcon, SearchIcon, Trash2Icon, XIcon } from "lucide-react";
 import { scopeThreadRef, scopedThreadKey } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import { presentThreadShell } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
-import { threadSearchSubject } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-search";
+import { threadSearchSubject } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSearch";
 import {
   foldSearchQuery,
   projectSearchPathTerm,

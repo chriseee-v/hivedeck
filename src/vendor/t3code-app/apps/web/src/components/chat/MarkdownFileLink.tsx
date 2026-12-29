@@ -3,7 +3,7 @@ import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/
 import { useNativeFileDrag } from "../../useNativeFileDrag";
 import { useFileMetadata } from "../../hooks/useFileMetadata";
 import { useAssetUrlState } from "../../assets/assetUrls";
-import { formatFilePathForClipboard } from "@/vendor/t3code-app/packages/client-runtime/src/media-actions";
+import { formatFilePathForClipboard } from "@/vendor/t3code-app/packages/client-runtime/src/mediaActions";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

@@ -11,7 +11,7 @@ import {
   reconcileEnvironmentDraft,
   seedEnvironmentDraft,
   withEnvironmentRowSecret,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-environment-variables";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerEnvironmentVariables";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ProviderInstanceEnvironmentVariable } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import type { ProviderSignInKey } from "@/vendor/t3code-app/packages/provider-core/src/client";

@@ -3,7 +3,7 @@ import {
   createPreviewFramePainter,
   createPreviewStreamClient,
   type PreviewStreamClient,
-} from "@/vendor/t3code-app/packages/client-runtime/src/preview/server-browser-stream";
+} from "@/vendor/t3code-app/packages/client-runtime/src/preview/serverBrowserStream";
 import type { EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { scopedThreadKey } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import { previewPdfAssetUrl } from "@/vendor/t3code-app/packages/shared/src/preview";

@@ -1,16 +1,16 @@
 // @ts-nocheck
 import { useGT } from "gt-react";
 import { useEffect, useRef } from "react";
-import type { DuoViewer } from "@/vendor/t3code-app/packages/client-runtime/src/device/duo-viewer";
+import type { DuoViewer } from "@/vendor/t3code-app/packages/client-runtime/src/device/duoViewer";
 import type { DeviceModelSource } from "@/vendor/t3code-app/packages/client-runtime/src/device/model";
-import type { createPhoneInteraction } from "@/vendor/t3code-app/packages/client-runtime/src/device/phone-interaction";
+import type { createPhoneInteraction } from "@/vendor/t3code-app/packages/client-runtime/src/device/phoneInteraction";
 import { createCanvasFrameSink } from "@/vendor/t3code-app/packages/client-runtime/src/device/frame";
 import type { DeviceScreenSize, DeviceStreamClient } from "@/vendor/t3code-app/packages/client-runtime/src/device/stream";
-import { createDuoPinch } from "@/vendor/t3code-app/packages/client-runtime/src/device/duo-control";
+import { createDuoPinch } from "@/vendor/t3code-app/packages/client-runtime/src/device/duoControl";
 import { mountDeviceViewer } from "./mountDeviceViewer";
 import { isPressMove } from "@/vendor/t3code-app/apps/web/src/lib/pressPointer";
 
-const loadDuoViewer = () => import("@/vendor/t3code-app/packages/client-runtime/src/device/duo-viewer");
+const loadDuoViewer = () => import("@/vendor/t3code-app/packages/client-runtime/src/device/duoViewer");
 
 export function DeviceDuoViewport(props: {
   readonly model: DeviceModelSource;

@@ -4,7 +4,7 @@ import { contextMenuSourceOf } from "../contextMenuSource";
 import { ComposerContextLabel } from "./ComposerContextLabel";
 import { useRightPanelStore } from "../rightPanelStore";
 import { scopeProjectRef, scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
-import { resolveCheckoutBranch } from "@/vendor/t3code-app/packages/client-runtime/src/checkout-branch";
+import { resolveCheckoutBranch } from "@/vendor/t3code-app/packages/client-runtime/src/checkoutBranch";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
@@ -55,7 +55,7 @@ import { cn } from "../lib/utils";
 import { THREAD_DETAILS_PANEL_ICON_CLASS } from "./chat/threadDetailsPanelStyles";
 import { ThreadDetailsThreadPrRows } from "./chat/ThreadDetailsPrRows";
 import { ThreadDetailsThreadIssueRows } from "./chat/ThreadDetailsIssueRows";
-import { parsePullRequestReference } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-link-input";
+import { parsePullRequestReference } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestLinkInput";
 import { getSourceControlPresentation } from "../sourceControlPresentation";
 import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
 import { resolveDefaultWorktreeBaseBranch } from "@/vendor/t3code-app/packages/client-runtime/src/state/vcs";

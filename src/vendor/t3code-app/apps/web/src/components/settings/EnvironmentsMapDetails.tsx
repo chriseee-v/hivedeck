@@ -39,7 +39,7 @@ import {
   isLinkEdge,
   linkNeedsAttention,
   linkTroubleRank,
-} from "@/vendor/t3code-app/packages/client-runtime/src/environments-map";
+} from "@/vendor/t3code-app/packages/client-runtime/src/environmentsMap";
 import { peerLinkStatusText, useForgetPeerLink } from "./LinkedEnvironmentsSettings";
 import { savedBackendStatus } from "./SavedEnvironmentRows";
 

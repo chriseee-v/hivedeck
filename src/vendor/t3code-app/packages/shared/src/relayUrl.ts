@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export function normalizeSecureRelayUrl(value: string): string | null {
   try {
     const url = new URL(value.trim());

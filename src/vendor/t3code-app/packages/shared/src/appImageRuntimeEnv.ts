@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 const APPIMAGE_RUNTIME_ENV_KEYS = ["APPIMAGE", "APPDIR", "ARGV0", "OWD"] as const;
 // ld.so also splits LD_LIBRARY_PATH on semicolons.
 const APPIMAGE_PATH_LIKE_ENV_SEPARATORS = {

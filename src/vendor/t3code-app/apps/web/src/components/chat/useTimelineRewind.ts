@@ -17,7 +17,7 @@ import {
   squashAtomCommandFailure,
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import { readLocalApi } from "../../localApi";
-import { findRevertCheckpoint } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-checkpoints";
+import { findRevertCheckpoint } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadCheckpoints";
 import { type ChatMessage } from "../../types";
 import { newThreadId } from "@/vendor/t3code-app/apps/web/src/lib/utils";
 import { buildThreadRouteParams } from "../../threadRoutes";

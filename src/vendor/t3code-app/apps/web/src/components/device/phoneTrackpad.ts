@@ -2,7 +2,7 @@
 import {
   phoneWheelNavigation,
   type createPhoneInteraction,
-} from "@/vendor/t3code-app/packages/client-runtime/src/device/phone-interaction";
+} from "@/vendor/t3code-app/packages/client-runtime/src/device/phoneInteraction";
 
 /** Safari reports cumulative pinch scale instead of Ctrl-wheel. */
 export function bindPhoneTrackpad(

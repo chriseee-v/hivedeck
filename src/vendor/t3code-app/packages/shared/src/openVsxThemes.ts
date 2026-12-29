@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // oxlint-disable effecttsgo/global-fetch, effecttsgo/global-timers -- Plain-promise browser clients call this; it is not an Effect service.
 import { sha256 } from "@noble/hashes/sha2";
 import { bytesToHex } from "@noble/hashes/utils";

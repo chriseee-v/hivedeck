@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { scopedThreadKey, scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import type { EnvironmentThreadShell } from "@/vendor/t3code-app/packages/client-runtime/src/state/models";
-import { threadSearchMatchKey } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-search";
+import { threadSearchMatchKey } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSearch";
 import { useGT } from "gt-react";
 import { ArrowUpLeftIcon } from "lucide-react";
 import type { ComponentProps, RefObject } from "react";

@@ -24,7 +24,7 @@ import {
   applyThreadStreamItem,
   initialThreadStreamState,
   type ThreadStreamState,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-stream";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadStream";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

@@ -11,7 +11,7 @@ import {
   resolveSnoozePreset,
   resolveSnoozePresets,
   snoozePresetId,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 import * as Equal from "effect/Equal";
 import * as Schema from "effect/Schema";
 import { msg, T, useGT, useLocale, useMessages, Var, plural, type Msg } from "gt-react";

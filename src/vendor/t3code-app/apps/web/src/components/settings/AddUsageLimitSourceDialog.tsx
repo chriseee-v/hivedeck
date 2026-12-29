@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { secretForUrl } from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+import { secretForUrl } from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import {
   type UsageSourceKind,
   usageSourceId,
@@ -9,7 +9,7 @@ import {
   usageSourceUrlProblem,
   usageSourceUrlTaken,
   usageSourceWithUrl,
-} from "@/vendor/t3code-app/packages/client-runtime/src/usage-sources";
+} from "@/vendor/t3code-app/packages/client-runtime/src/usageSources";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { SecretReference } from "@/vendor/t3code-app/packages/contracts/src/secretReference";
 import type { UnifiedSettings, UsageLimitSourceConfig } from "@/vendor/t3code-app/packages/contracts/src/settings";

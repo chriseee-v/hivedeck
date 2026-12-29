@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { deadlineAfter, deadlineStore, type ClockStore } from "./clock.ts";
 
 /** Matches the desktop sidebar, so a quick ⌘N never flashes the hints. */

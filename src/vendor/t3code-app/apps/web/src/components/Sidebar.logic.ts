@@ -5,14 +5,14 @@ import {
   resolveThreadWorkingStartedAt,
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/models";
 import { isShownUnderParent } from "@/vendor/t3code-app/packages/client-runtime/src/state/threads";
-import { type ThreadListSection } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-list";
+import { type ThreadListSection } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadList";
 import {
   hasUnseenCompletion,
   resolveThreadListRowStatus,
   resolveThreadListStatus,
   type ThreadListStatusInput,
   waitsOnlyOnUserAction,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-status";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadStatus";
 import { backgroundWorkHoldsCompletion } from "@/vendor/t3code-app/packages/shared/src/orchestrationV2PendingBackgroundWork";
 import { threadPullRequestSearchTerms } from "@/vendor/t3code-app/packages/shared/src/threadPullRequests";
 import * as React from "react";
@@ -33,7 +33,7 @@ import {
   effectiveSnoozed,
   hasUnseenPermissionDenial,
   type ThreadSnoozeShell,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 import {
   activeOrderKeyAt,
   getThreadSortTimestamp,
@@ -41,11 +41,11 @@ import {
   planPinnedReorder,
   toSortableTimestamp,
   type ThreadSortInput,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-sort";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSort";
 import type { SidebarThreadSummary, Thread } from "../types";
 import { normalizeSearchText } from "../lib/utils";
 import { isLatestRunSettled } from "../session-logic";
-import { THREAD_STATUS_TEXT } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-activity-announcement";
+import { THREAD_STATUS_TEXT } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadActivityAnnouncement";
 import { observeIntersection } from "../lib/observeIntersection";
 import { deadlineAfter, deadlineStore, type ClockStore } from "@/vendor/t3code-app/packages/client-runtime/src/clock";
 import { useDeadlinePassed } from "../hooks/useDeadline";
@@ -1157,7 +1157,7 @@ export function resolveWindowTitleThreadStatus(
   }
 }
 
-export { resolveProjectFolderDot as resolveSidebarFolderDot } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-list";
+export { resolveProjectFolderDot as resolveSidebarFolderDot } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadList";
 
 /**
  * Keys the old per-project sidebar saved folder open state under, most
@@ -1221,7 +1221,7 @@ export type SidebarTopStatusKind =
   | "working";
 
 export { pinOrderKeyBetween };
-export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-sort";
+export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSort";
 
 export function pullRequestMatchesSearchQuery(
   pullRequest: Parameters<typeof threadPullRequestSearchTerms>[0],

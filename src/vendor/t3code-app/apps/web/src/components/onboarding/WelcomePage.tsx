@@ -28,9 +28,9 @@ import {
 } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import type { ServerConfig, ServerProvider } from "@/vendor/t3code-app/packages/contracts/src/server";
 import { vendorCliInstallCommand } from "@/vendor/t3code-app/packages/shared/src/vendorCliInstall";
-import { codexCliSwitch } from "@/vendor/t3code-app/packages/client-runtime/src/codex-cli-switch";
+import { codexCliSwitch } from "@/vendor/t3code-app/packages/client-runtime/src/codexCliSwitch";
 import { scopeProjectRef, scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
-import { resolveProviderInstanceDisplayName as agentName } from "@/vendor/t3code-app/packages/client-runtime/src/state/provider-instance-display";
+import { resolveProviderInstanceDisplayName as agentName } from "@/vendor/t3code-app/packages/client-runtime/src/state/providerInstanceDisplay";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
@@ -105,8 +105,8 @@ import {
 import { terminalEnvironment } from "../../state/terminal";
 import { useThreadRunningTerminalIds } from "../../state/terminalSessions";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { withProviderEnabled } from "@/vendor/t3code-app/packages/client-runtime/src/provider-instance-settings";
-import { getProviderSummary } from "@/vendor/t3code-app/packages/client-runtime/src/provider-status";
+import { withProviderEnabled } from "@/vendor/t3code-app/packages/client-runtime/src/providerInstanceSettings";
+import { getProviderSummary } from "@/vendor/t3code-app/packages/client-runtime/src/providerStatus";
 import { AddProviderInstanceDialog } from "../settings/AddProviderInstanceDialog";
 import { useDesktopCliCommand } from "../settings/CliCommandSettingsRow";
 import { useTelemetryLockedOffMessage } from "../settings/TelemetrySettings";
@@ -129,7 +129,7 @@ import { SidebarInset } from "../ui/sidebar";
 import { toastManager } from "../ui/toast";
 import { WorkspacePageHeader } from "../WorkspacePageHeader";
 import { cn } from "../../lib/utils";
-import { formatCompactRelativeTime } from "@/vendor/t3code-app/packages/client-runtime/src/relative-time";
+import { formatCompactRelativeTime } from "@/vendor/t3code-app/packages/client-runtime/src/relativeTime";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 const AGENT_ONBOARDING_THREAD_ID = ThreadId.make("onboarding-agent-setup");

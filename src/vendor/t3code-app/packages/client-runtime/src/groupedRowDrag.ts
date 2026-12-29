@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { msg } from "gt-i18n";
 
 /** A row's place among the rows of its group, which is as far as it can move. */

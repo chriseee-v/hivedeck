@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { VcsStatusResult, VcsStatusSubscriptionInput } from "@/vendor/t3code-app/packages/contracts/src/git";
 import { WS_METHODS } from "@/vendor/t3code-app/packages/contracts/src/rpc";

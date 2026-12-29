@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { createStore } from "zustand";
 import { copySnapshot } from "./copySnapshot";
-import { composerRequiresModifier } from "@/vendor/t3code-app/packages/client-runtime/src/composer-shortcut-context";
+import { composerRequiresModifier } from "@/vendor/t3code-app/packages/client-runtime/src/composerShortcutContext";
 import { voiceMessageDuration } from "@/vendor/t3code-app/packages/shared/src/speech";
 import { recordingFile } from "../files/voiceWaveform";
 import { attachStoredVoiceRecording } from "./attachStoredVoiceRecording";
@@ -9,7 +9,7 @@ import { readVoiceRecording, saveVoiceRecording } from "../../lib/voiceRecording
 import { VoiceInputSetup } from "./VoiceInputSetup";
 import { useComposerTypingGuard } from "./useComposerTypingGuard";
 import { insertAttachmentReferencesForDraft } from "./composerAttachmentReferences";
-import type { ComposerAttachmentInsertion } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/attachment-insertion";
+import type { ComposerAttachmentInsertion } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/attachmentInsertion";
 import { DESKTOP_PASTE_AS_TEXT_EVENT } from "../../lib/desktopPasteAsText";
 import { useOwnerWindow } from "../../lib/ownerWindow";
 import { isPreviewFocused } from "../../lib/previewFocus";
@@ -89,15 +89,15 @@ import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { projectEnvironment } from "../../state/projects";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { formatComposerModelMention } from "@/vendor/t3code-app/packages/client-runtime/src/composer-model-mentions";
-import { isPasteAsTextShortcut } from "@/vendor/t3code-app/packages/client-runtime/src/text-paste";
+import { formatComposerModelMention } from "@/vendor/t3code-app/packages/client-runtime/src/composerModelMentions";
+import { isPasteAsTextShortcut } from "@/vendor/t3code-app/packages/client-runtime/src/textPaste";
 import {
   detectPastedSecrets,
   pastedSecretReference,
   pastedSecretReferenceFiles,
   secretRequestFailureMessage,
   type PastedSecretSource,
-} from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+} from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import { scopedThreadKey, scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import { isTriggerAtPromptStart, serializeComposerFileLink } from "@/vendor/t3code-app/packages/shared/src/composerTrigger";
 import {
@@ -256,8 +256,8 @@ import {
   insertInlineContextReference,
   inlineContextReferenceReplacement,
   leadingBoundary,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
-import { endsWithDividerOrClosedCodeBlock } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/rich-text-doc";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
+import { endsWithDividerOrClosedCodeBlock } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/richTextDoc";
 import {
   attachmentContextRecord,
   copyableAttachmentContextRecord,
@@ -349,7 +349,7 @@ import {
   resolveComposerDispatchMode,
   type ComposerDispatchMode,
   type ForkLatest,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/composer-dispatch";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/composerDispatch";
 import type { AttachmentAddition } from "@/vendor/t3code-app/packages/client-runtime/src/state/attachments";
 import { parseCodexFeedbackCommand } from "@/vendor/t3code-app/packages/client-runtime/src/state/threads";
 import {

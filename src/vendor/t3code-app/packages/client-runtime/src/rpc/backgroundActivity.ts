@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { BackgroundScope, ClientActivityReportInput } from "@/vendor/t3code-app/packages/contracts/src/background";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { WS_METHODS } from "@/vendor/t3code-app/packages/contracts/src/rpc";

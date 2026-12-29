@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // oxlint-disable effecttsgo/global-timers, effecttsgo/global-date -- Render clocks for React hooks, outside an Effect runtime.
 
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";

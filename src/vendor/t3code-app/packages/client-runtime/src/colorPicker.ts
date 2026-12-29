@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { ProjectIconColor } from "@/vendor/t3code-app/packages/contracts/src/project";
 import { PROJECT_ICON_COLORS } from "@/vendor/t3code-app/packages/shared/src/mobileTheme";
 

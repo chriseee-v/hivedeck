@@ -9,7 +9,7 @@ import type {
 } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
 import { type TimestampFormat } from "@/vendor/t3code-app/packages/contracts/src/settings";
 import { deadlineStore } from "@/vendor/t3code-app/packages/client-runtime/src/clock";
-import { limitRecoveryOwnsSnooze } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-execution";
+import { limitRecoveryOwnsSnooze } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadExecution";
 import {
   CHATGPT_USAGE_LIMIT_CODE,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,

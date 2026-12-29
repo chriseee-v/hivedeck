@@ -1,5 +1,5 @@
 // @ts-nocheck
-import type { FileReadExcerpt } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/item-detail";
+import type { FileReadExcerpt } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/itemDetail";
 import { useGT } from "gt-react";
 import { memo } from "react";
 

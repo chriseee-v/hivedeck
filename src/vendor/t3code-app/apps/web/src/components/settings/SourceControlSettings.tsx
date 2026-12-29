@@ -52,9 +52,9 @@ import {
 } from "./settingsLayout";
 import { useSearchableSetting, sourceControlHostSettingsSearchId } from "./settingsSearch";
 import { PullRequestGlyph } from "@/vendor/t3code-app/apps/web/src/components/pullRequest/pullRequestIcons";
-import { sourceControlInstallHintText } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { sourceControlInstallHintText } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { isSourceControlProviderOffered } from "@/vendor/t3code-app/packages/client-runtime/src/operations/projects";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { sourceControlIcon } from "@/vendor/t3code-app/apps/web/src/sourceControlPresentation";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 

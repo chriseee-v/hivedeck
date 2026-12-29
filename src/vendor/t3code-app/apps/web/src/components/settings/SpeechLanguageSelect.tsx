@@ -1,6 +1,6 @@
 // @ts-nocheck
 import type { EnvironmentSpeechStatus } from "@/vendor/t3code-app/packages/contracts/src/speech";
-import { speechLanguageLabel } from "@/vendor/t3code-app/packages/client-runtime/src/speech-model-search";
+import { speechLanguageLabel } from "@/vendor/t3code-app/packages/client-runtime/src/speechModelSearch";
 import { effectiveSpeechLanguage } from "@/vendor/t3code-app/packages/shared/src/speech";
 import { useGT, useLocale } from "gt-react";
 import { updateClientSettings, useClientSettings } from "../../hooks/useSettings";

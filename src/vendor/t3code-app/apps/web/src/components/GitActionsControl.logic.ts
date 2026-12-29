@@ -11,7 +11,7 @@ import { isTemporaryWorktreeBranch } from "@/vendor/t3code-app/packages/shared/s
 import { mSource, msg, select } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
 import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
-import type { ChangeRequestTerminology } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import type { ChangeRequestTerminology } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import {
   changeRequestTerminologyFor,
   type DefaultBranchActionDialogCopy,

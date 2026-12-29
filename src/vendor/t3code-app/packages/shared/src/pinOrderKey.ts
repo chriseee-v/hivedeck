@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /**
  * Fractional order keys for the sidebar's Pinned section. Keys are lowercase
  * digit strings compared as plain strings; a smaller key sorts higher. Shared

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { readHashParams } from "./remote.ts";
 
 const CONNECT_AUTH_STATE_PARAM = "state";

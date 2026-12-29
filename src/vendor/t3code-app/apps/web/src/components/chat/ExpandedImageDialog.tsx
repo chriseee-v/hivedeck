@@ -41,7 +41,7 @@ import * as Atom from "effect/reactivity/Atom";
 import { appAtomRegistry } from "@/vendor/t3code-app/apps/web/src/rpc/atomRegistry";
 import { expandedImageKey } from "./ExpandedImagePreview";
 import { registerChatOverlay } from "./threadOverlayRetention";
-import { mediaReferenceFileName } from "@/vendor/t3code-app/packages/client-runtime/src/media-reference";
+import { mediaReferenceFileName } from "@/vendor/t3code-app/packages/client-runtime/src/mediaReference";
 import { mediaMimeType, mediaMimeTypeFromExtension } from "@/vendor/t3code-app/packages/shared/src/mediaPreview";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { useOwnerWindow } from "../../lib/ownerWindow";

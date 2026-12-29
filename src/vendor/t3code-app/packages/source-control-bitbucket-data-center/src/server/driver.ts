@@ -1,0 +1,23 @@
+// @ts-nocheck
+import {
+  defineSourceControlDriver,
+  withOwnServices,
+} from "@/vendor/t3code-app/packages/source-control-core/src/server/driver";
+import * as Effect from "effect/Effect";
+
+import { definition } from "../shared/definition.ts";
+import * as BitbucketDataCenterApi from "./BitbucketDataCenterApi.ts";
+import * as BitbucketDataCenterPullRequestProvider from "./BitbucketDataCenterPullRequestProvider.ts";
+import * as BitbucketDataCenterSourceControlProvider from "./BitbucketDataCenterSourceControlProvider.ts";
+
+const makeInstance = Effect.all({
+  sourceControl: BitbucketDataCenterSourceControlProvider.make,
+  discovery: BitbucketDataCenterSourceControlProvider.makeDiscovery,
+  pullRequests: BitbucketDataCenterPullRequestProvider.make,
+});
+
+export const driver = defineSourceControlDriver({
+  kind: definition.kind,
+  definition,
+  make: withOwnServices(makeInstance, BitbucketDataCenterApi.layer),
+});

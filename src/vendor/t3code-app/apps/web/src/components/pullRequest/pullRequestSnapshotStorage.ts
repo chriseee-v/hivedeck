@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { PullRequestDetail } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
 import * as Schema from "effect/Schema";
 

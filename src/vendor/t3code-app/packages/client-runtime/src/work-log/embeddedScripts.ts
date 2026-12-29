@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { getFiletypeFromFileName } from "@pierre/diffs/utils/getFiletypeFromFileName";
 import {
   parse,

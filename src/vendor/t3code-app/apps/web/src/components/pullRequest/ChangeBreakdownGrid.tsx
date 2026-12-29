@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { formatDiffCount } from "@/vendor/t3code-app/packages/client-runtime/src/diff-count";
+import { formatDiffCount } from "@/vendor/t3code-app/packages/client-runtime/src/diffCount";
 import type { PullRequestChangeBreakdown } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
 import { msg, useGT, useMessages, type Msg } from "gt-react";
 

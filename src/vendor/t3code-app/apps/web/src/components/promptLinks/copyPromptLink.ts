@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
-import { promptLinkSourceControl } from "@/vendor/t3code-app/packages/client-runtime/src/prompt-links";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { promptLinkSourceControl } from "@/vendor/t3code-app/packages/client-runtime/src/promptLinks";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import type { EnvironmentProject } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
 import {
   isAttachmentOnlyBootstrapPrompt,

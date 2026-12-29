@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { blankMarkdownCode } from "./markdownLinks.ts";
 
 // Display math delimiters, the end of a line before a blank one, and the escapes that keep `\\[`

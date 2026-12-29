@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { Editor, EditorEvents } from "@tiptap/core";
 import { Selection } from "@tiptap/pm/state";
 import {

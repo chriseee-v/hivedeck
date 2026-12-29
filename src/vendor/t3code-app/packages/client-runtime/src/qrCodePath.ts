@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { QrCode } from "@/vendor/t3code-app/packages/shared/src/qrCode";
 
 const ERROR_CORRECTION_LEVELS = {

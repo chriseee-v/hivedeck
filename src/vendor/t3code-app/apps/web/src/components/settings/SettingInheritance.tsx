@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { idleCompactionModeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { idleCompactionModeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import type { WorktreeSubmodules } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import { resolveEnvironmentMachineKind } from "@/vendor/t3code-app/packages/contracts/src/server";
 import {

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export const SYSTEM_LANGUAGE = "system";
 
 // Menus show `native` so a user can find theirs from any UI language.

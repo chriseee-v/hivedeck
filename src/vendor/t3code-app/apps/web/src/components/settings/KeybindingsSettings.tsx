@@ -44,7 +44,7 @@ import {
 import {
   omitUnsetWhenConditions,
   unsetWhenCondition,
-} from "@/vendor/t3code-app/packages/client-runtime/src/keybinding-when";
+} from "@/vendor/t3code-app/packages/client-runtime/src/keybindingWhen";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

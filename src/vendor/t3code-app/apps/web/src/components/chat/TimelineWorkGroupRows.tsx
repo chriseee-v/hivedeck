@@ -4,7 +4,7 @@ import {
   type WorkEntryIconName,
   toolGroupSummaryIconName,
   workEntryIconName,
-} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/entry-icon";
+} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/entryIcon";
 import { WorkLogButton, WorkLogList, WorkLogRow } from "./WorkLog";
 import type { ToolActivityIcon } from "@/vendor/t3code-app/packages/contracts/src/providerRuntime";
 import type { WorktreeSetupSnapshot } from "@/vendor/t3code-app/packages/contracts/src/worktreeSetup";
@@ -13,7 +13,7 @@ import {
   resolveViewedImageAsset,
   workEntriesViewedImagePaths,
 } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/presentation";
-import { resolveWorkGroupScrollAnchor } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/scroll-anchor";
+import { resolveWorkGroupScrollAnchor } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/scrollAnchor";
 import { useAssetUrls } from "@/vendor/t3code-app/apps/web/src/assets/assetUrls";
 import { useStableCallback } from "@/vendor/t3code-app/apps/web/src/hooks/useStableCallback";
 import { observeResize } from "@/vendor/t3code-app/apps/web/src/lib/observeResize";

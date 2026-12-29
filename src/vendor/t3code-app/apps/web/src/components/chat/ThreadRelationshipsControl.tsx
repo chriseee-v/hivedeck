@@ -12,8 +12,8 @@ import {
   deriveWorkflowGroups,
   projectedSubagentsToRuntime,
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/subagentRuntime";
-import { formatSubagentDisplayTitle } from "@/vendor/t3code-app/packages/client-runtime/src/state/subagent-display";
-import { deriveProviderSubagentStatus } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-execution";
+import { formatSubagentDisplayTitle } from "@/vendor/t3code-app/packages/client-runtime/src/state/subagentDisplay";
+import { deriveProviderSubagentStatus } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadExecution";
 import {
   deriveThreadRelationshipGraph,
   immediateThreadRelationships,
@@ -24,12 +24,12 @@ import {
   selectLatestSubagentsByChildThread,
   type ThreadRelationshipEdge,
   type ThreadRelationshipWalkRow,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-relationships";
-import { isPreferredRemoteSubagent } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-subagents";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRelationships";
+import { isPreferredRemoteSubagent } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSubagents";
 import {
   canDetachThreadProviderSession,
   resolveLatestMergeBackRun,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-workflows";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadWorkflows";
 import { NodeId, type EnvironmentId, type ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import {
@@ -64,7 +64,7 @@ import type { MessageResolver } from "@/vendor/t3code-app/apps/web/src/i18n/mess
 
 import { useArchivedThreadSnapshots } from "../../lib/archivedThreadsState";
 import { buildThreadRouteParams } from "../../threadRoutes";
-import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import { readLinkedThreadOpen, useLinkedThreadOpener } from "../../state/linkedThreadView";
 import {
   useProjects,

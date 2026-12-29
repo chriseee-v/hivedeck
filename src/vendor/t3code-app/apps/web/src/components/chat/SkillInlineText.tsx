@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { collectComposerModelMentions } from "@/vendor/t3code-app/packages/client-runtime/src/composer-model-mentions";
+import { collectComposerModelMentions } from "@/vendor/t3code-app/packages/client-runtime/src/composerModelMentions";
 import {
   providerSkillHasFile,
   type ProviderMentionSkill,

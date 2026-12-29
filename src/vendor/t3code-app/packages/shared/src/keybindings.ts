@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { canonicalJsonDigest } from "@/vendor/t3code-app/packages/contracts/src/canonicalDigest";
 import {
   type KeybindingRule,

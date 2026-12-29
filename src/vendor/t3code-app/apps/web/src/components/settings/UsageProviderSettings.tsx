@@ -3,7 +3,7 @@ import {
   type UsageSourceKind,
   usageSourceKindLabel,
   usageSourceName,
-} from "@/vendor/t3code-app/packages/client-runtime/src/usage-sources";
+} from "@/vendor/t3code-app/packages/client-runtime/src/usageSources";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { UnifiedSettings } from "@/vendor/t3code-app/packages/contracts/src/settings";
 import { UsageLimitSourceId } from "@/vendor/t3code-app/packages/contracts/src/usageLimitSourceId";

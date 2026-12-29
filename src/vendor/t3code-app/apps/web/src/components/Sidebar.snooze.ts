@@ -7,7 +7,7 @@ import {
   resolveSnoozePresets as resolveSharedSnoozePresets,
   snoozeWakeLabel,
   type SnoozePreset,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 
 import type { MessageResolver } from "../i18n/messages";
 import { getFormattingLocale } from "../i18n/runtime";

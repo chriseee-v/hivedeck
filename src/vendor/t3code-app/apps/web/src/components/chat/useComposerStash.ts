@@ -2,7 +2,7 @@
 import { useMessages, msg, plural, part } from "gt-react";
 
 import { scopedThreadKey } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
-import { pastedSecretReferenceFiles } from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+import { pastedSecretReferenceFiles } from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import type { ChatComposerProps } from "./ChatComposer";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@/vendor/t3code-app/packages/contracts/src/chatAttachment";
@@ -35,13 +35,13 @@ import { type PendingUserInput } from "../../session-logic";
 import { type ReviewCommentContext } from "../../reviewCommentContext";
 import { collapseExpandedComposerCursor } from "../../composer-logic";
 import { restoreTrailingTokenSpace } from "@/vendor/t3code-app/packages/shared/src/composerInlineTokens";
-import { collectComposerPromptInlineTokens } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/mentions";
+import { collectComposerPromptInlineTokens } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/mentions";
 import { readResizeImageAttachments } from "../../hooks/useResizeImageAttachments";
 import { compressImageForStash } from "../../lib/imageCompression";
 import {
   formatInlineContextReference,
   removeInlineContextReference,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import { isCommandPaletteOpen } from "../../commandPaletteBus";
 import { isContextMenuOpen } from "../../contextMenuFallback";
 import { pendingDraftWork } from "./pendingDraftWork";

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { isProviderDriverKind, ProviderDriverKind } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@/vendor/t3code-app/packages/contracts/src/settings";
 import { acpRegistryClient } from "@/vendor/t3code-app/packages/provider-acp-registry/src/client";

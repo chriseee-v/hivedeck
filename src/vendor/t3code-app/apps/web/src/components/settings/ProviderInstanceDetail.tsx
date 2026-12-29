@@ -1,15 +1,15 @@
 // @ts-nocheck
-import { usageAccessReadsSentence } from "@/vendor/t3code-app/packages/client-runtime/src/state/usage-access";
+import { usageAccessReadsSentence } from "@/vendor/t3code-app/packages/client-runtime/src/state/usageAccess";
 import {
   readInstanceCustomModels,
   withCustomModels,
-} from "@/vendor/t3code-app/packages/client-runtime/src/custom-model-editor";
+} from "@/vendor/t3code-app/packages/client-runtime/src/customModelEditor";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 import {
   nextProviderEnvironmentWithFieldSecret,
   nextProviderEnvironmentWithFieldValue,
   providerEnvironmentWithoutNames,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-environment-variables";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerEnvironmentVariables";
 import {
   canManageProviderAccount,
   managedInstanceLocks,
@@ -22,8 +22,8 @@ import {
   withProviderEnvironment,
   missingProviderProgram,
   signInKeyText,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-instance-settings";
-import { providerModelsForDisplay } from "@/vendor/t3code-app/packages/client-runtime/src/provider-models";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerInstanceSettings";
+import { providerModelsForDisplay } from "@/vendor/t3code-app/packages/client-runtime/src/providerModels";
 import type { AcpRegistryUrlAuthAction } from "@/vendor/t3code-app/packages/contracts/src/acpRegistry";
 import type { EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { isManagedSettingPath } from "@/vendor/t3code-app/packages/contracts/src/managedPolicy";

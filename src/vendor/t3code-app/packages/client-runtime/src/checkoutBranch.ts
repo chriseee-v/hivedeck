@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { VcsBranchStatus } from "@/vendor/t3code-app/packages/contracts/src/git";
 import { graphemeCutIndex } from "@/vendor/t3code-app/packages/shared/src/String";
 

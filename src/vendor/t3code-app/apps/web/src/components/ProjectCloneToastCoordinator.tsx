@@ -12,7 +12,7 @@ import {
   projectCloneDisplayName,
   type ProjectCloneSnapshot,
 } from "@/vendor/t3code-app/packages/contracts/src/projectClone";
-import { projectCloneProgressSummary } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { projectCloneProgressSummary } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { useEffect, useRef } from "react";
 import { getMessages, useLocale, useMessages, msg } from "gt-react";
 

@@ -1,6 +1,6 @@
 // @ts-nocheck
 import "../../composer-markdown-math";
-import { resolveUserMessagePresentation } from "@/vendor/t3code-app/packages/client-runtime/src/user-message";
+import { resolveUserMessagePresentation } from "@/vendor/t3code-app/packages/client-runtime/src/userMessage";
 import {
   EnvironmentContextRecord,
   ThreadContextRecord,
@@ -18,7 +18,7 @@ import {
 import { restoreTrailingTokenSpace } from "@/vendor/t3code-app/packages/shared/src/composerInlineTokens";
 import { trimMessageText } from "@/vendor/t3code-app/packages/shared/src/model";
 import * as Schema from "effect/Schema";
-import { collectComposerPromptInlineTokens } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/mentions";
+import { collectComposerPromptInlineTokens } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/mentions";
 import { PLAN_IMPLEMENTATION_PROMPT_PREFIX } from "../../proposedPlan";
 
 const CLAUDE_ULTRATHINK_PREFIX = "Ultrathink:\n";

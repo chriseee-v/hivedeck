@@ -7,7 +7,7 @@ import {
   secretRequestReference,
   type PastedSecretSource,
   type SecretRequestSource,
-} from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+} from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import { hasFeatureFlag } from "@/vendor/t3code-app/packages/client-runtime/src/state/server";
 import { AuthProvidersManageScope } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";

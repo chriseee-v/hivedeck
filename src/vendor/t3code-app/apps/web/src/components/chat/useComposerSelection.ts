@@ -12,7 +12,7 @@ import type { Dispatch } from "react";
 import type { ComposerThreadTarget, DraftSessionState } from "../../composerDraftStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { useApplyThreadModelPick } from "./useApplyThreadModelPick";
-import type { deriveThreadStructureRuntime } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-execution";
+import type { deriveThreadStructureRuntime } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadExecution";
 import { type SetStateAction } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { toastManager } from "../ui/toast";

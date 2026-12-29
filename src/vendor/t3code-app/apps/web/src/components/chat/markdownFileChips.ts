@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { classifyMarkdownImageSource } from "@/vendor/t3code-app/packages/client-runtime/src/markdown-images";
+import { classifyMarkdownImageSource } from "@/vendor/t3code-app/packages/client-runtime/src/markdownImages";
 import { chatMarkdownImageSource } from "@/vendor/t3code-app/packages/shared/src/markdownHast";
 import { shouldRenderMarkdownImageAsFileLink } from "@/vendor/t3code-app/packages/shared/src/markdownLinks";
 import { mediaKindFromPath } from "@/vendor/t3code-app/packages/shared/src/mediaPreview";

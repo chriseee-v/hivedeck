@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ProviderAuthMethod, ProviderAuthState } from "@/vendor/t3code-app/packages/contracts/src/providerSetup";
 import { type Msg, msg } from "gt-i18n";
 

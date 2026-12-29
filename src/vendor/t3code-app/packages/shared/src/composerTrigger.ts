@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { parseMarkdownFileLink, SCRIPT_PUNCTUATION } from "./markdownLinks.ts";
 import { trimMessageText } from "./model.ts";
 

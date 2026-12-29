@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { HostResourcesSnapshot } from "@/vendor/t3code-app/packages/contracts/src/resourceTelemetry";
 
 /** Callers supply only connected machines hosting the project and selected provider. */

@@ -1,7 +1,7 @@
 // @ts-nocheck
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { PullRequestAction } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
-import { type EnvironmentPullRequestEntry } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-list-merge";
+import { type EnvironmentPullRequestEntry } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestListMerge";
 import { EyeIcon, LayersIcon, PenLineIcon, UsersIcon, type LucideIcon } from "lucide-react";
 import { useMessages } from "gt-react";
 import { Fragment, useDeferredValue, type RefCallback } from "react";

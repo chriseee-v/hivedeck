@@ -14,7 +14,7 @@ import {
   type ComposerContextReference,
   firstLaterAttachmentPosition,
   stripInlineContextReferences,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import {
   type ComposerFileAttachment,
   type ComposerImageAttachment,
@@ -27,7 +27,7 @@ import {
 } from "../../composerDraftStore";
 import { type ComposerPromptEditorHandle } from "../ComposerPromptEditorTiptap";
 import type { PendingUserInputProgress } from "../../pendingUserInput";
-import type { ComposerAttachmentInsertion } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/attachment-insertion";
+import type { ComposerAttachmentInsertion } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/attachmentInsertion";
 import { type PendingUserInput } from "../../session-logic";
 import { changeQuestionAttachmentPreparation } from "../../questionAttachments";
 import {
@@ -54,7 +54,7 @@ import {
   nextPastedTextFileName,
   pastedTextDisposition,
   wouldTextPasteExceedLimit,
-} from "@/vendor/t3code-app/packages/client-runtime/src/text-paste";
+} from "@/vendor/t3code-app/packages/client-runtime/src/textPaste";
 import { readResizeImageAttachments } from "../../hooks/useResizeImageAttachments";
 import {
   inheritComposerImageThumbnail,

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import type { EnvironmentIssueEntry } from "@/vendor/t3code-app/packages/client-runtime/src/issue-list";
+import type { EnvironmentIssueEntry } from "@/vendor/t3code-app/packages/client-runtime/src/issueList";
 import { formatCount } from "@/vendor/t3code-app/packages/shared/src/usageFormat";
 import { MessageSquareIcon } from "lucide-react";
 import { memo } from "react";

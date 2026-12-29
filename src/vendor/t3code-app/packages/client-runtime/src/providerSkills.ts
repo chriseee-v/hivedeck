@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ProjectReadFileResult } from "@/vendor/t3code-app/packages/contracts/src/project";
 import type { ProviderInstanceId } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";

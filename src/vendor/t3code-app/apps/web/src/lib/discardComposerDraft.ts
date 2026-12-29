@@ -13,7 +13,7 @@ import {
   useComposerDraftStore,
 } from "../composerDraftStore";
 import { showThreadUndoNotice } from "../hooks/showThreadUndoNotice";
-import * as ThreadUndo from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-undo";
+import * as ThreadUndo from "@/vendor/t3code-app/packages/client-runtime/src/state/threadUndo";
 import { releaseDraftAttachments } from "./attachmentUploadQueue";
 import { cancelRawRecordingMatching } from "../speech/voiceInputSession";
 

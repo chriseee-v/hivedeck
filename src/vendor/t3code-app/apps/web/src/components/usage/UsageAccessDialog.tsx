@@ -1,11 +1,11 @@
 // @ts-nocheck
-import { resolveProviderInstanceDisplayName } from "@/vendor/t3code-app/packages/client-runtime/src/state/provider-instance-display";
+import { resolveProviderInstanceDisplayName } from "@/vendor/t3code-app/packages/client-runtime/src/state/providerInstanceDisplay";
 import {
   saveUsageAccess,
   type UsageAccessPrompt,
   usageAccessPromptKey as promptKey,
   usageAccessReadsLabel,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/usage-access";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/usageAccess";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";

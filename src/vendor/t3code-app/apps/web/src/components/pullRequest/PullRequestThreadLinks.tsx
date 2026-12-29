@@ -12,11 +12,11 @@ import { MessageSquareIcon } from "lucide-react";
 import { useMessages, Select, msg, T, useGT, select, plural, part } from "gt-react";
 import { useState } from "react";
 
-import { threadPullRequestLinkMode } from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-request-compatibility";
+import { threadPullRequestLinkMode } from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequestCompatibility";
 import { usePullRequestLinking } from "@/vendor/t3code-app/apps/web/src/hooks/usePullRequestLinking";
 
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
-import { normalizeThreadPullRequestKey } from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-requests";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
+import { normalizeThreadPullRequestKey } from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequests";
 import {
   useAnyEnvironmentHiding,
   useEnvironmentThreadRefs,

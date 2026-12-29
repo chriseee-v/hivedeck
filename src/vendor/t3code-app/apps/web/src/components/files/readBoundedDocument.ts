@@ -3,7 +3,7 @@ import {
   downloadError,
   downloadWithRetry,
   filePreviewResponseSize,
-} from "@/vendor/t3code-app/packages/client-runtime/src/file-preview";
+} from "@/vendor/t3code-app/packages/client-runtime/src/filePreview";
 import { isPreviewError, PreviewError } from "./previewFailure";
 
 interface ReadOptions {

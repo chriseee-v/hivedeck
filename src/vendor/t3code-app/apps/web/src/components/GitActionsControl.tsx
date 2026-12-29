@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
-import { sourceControlInstallHintText } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { sourceControlInstallHintText } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { mSource, msg, T, useGT, useMessages, Var, select } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
 import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
@@ -137,7 +137,7 @@ import {
   isSourceControlProviderOffered,
   type OfferedSourceControlProviders,
 } from "@/vendor/t3code-app/packages/client-runtime/src/operations/projects";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { scopeProjectRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import { useFormattingLocale } from "@/vendor/t3code-app/apps/web/src/i18n/I18nProvider";
 import { ChangeBreakdownGrid } from "./pullRequest/ChangeBreakdownGrid";

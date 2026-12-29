@@ -13,7 +13,7 @@ import {
   ATTACHMENT_UPLOADS_PER_ENVIRONMENT,
   attachmentUploadError,
   createAttachmentUploadRegistry,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/attachment-uploads";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/attachmentUploads";
 import {
   deletePendingAttachmentUpload,
   runAttachmentUploadCycle,

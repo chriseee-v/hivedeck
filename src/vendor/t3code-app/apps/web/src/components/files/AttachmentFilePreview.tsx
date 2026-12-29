@@ -8,7 +8,7 @@ import type { AssetResource } from "@/vendor/t3code-app/packages/contracts/src/a
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import { formatAttachmentSize } from "@/vendor/t3code-app/packages/client-runtime/src/state/attachments";
-import { downloadWithRetry, readFilePreviewResponse } from "@/vendor/t3code-app/packages/client-runtime/src/file-preview";
+import { downloadWithRetry, readFilePreviewResponse } from "@/vendor/t3code-app/packages/client-runtime/src/filePreview";
 import { settlePromise } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";

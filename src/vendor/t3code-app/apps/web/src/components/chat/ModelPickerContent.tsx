@@ -39,7 +39,7 @@ import {
   parseModelPickerLegacySectionKey,
   parseModelPickerModelKey,
 } from "./modelPickerKeys";
-import { rankModelPickerSearch } from "@/vendor/t3code-app/packages/client-runtime/src/model-search";
+import { rankModelPickerSearch } from "@/vendor/t3code-app/packages/client-runtime/src/modelSearch";
 import {
   Combobox,
   ComboboxEmpty,
@@ -75,7 +75,7 @@ import {
   shouldShowInstanceBadge,
   type ProviderInstanceEntry,
 } from "../../providerInstances";
-import { providerModelKey, sortProviderModelItems } from "@/vendor/t3code-app/packages/client-runtime/src/model-ordering";
+import { providerModelKey, sortProviderModelItems } from "@/vendor/t3code-app/packages/client-runtime/src/modelOrdering";
 import { hasRuntimeModelCatalog } from "../../providerModels";
 
 type ModelPickerItem = {

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
 import type { CommandId, EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { FilesystemBrowseError } from "@/vendor/t3code-app/packages/contracts/src/filesystem";

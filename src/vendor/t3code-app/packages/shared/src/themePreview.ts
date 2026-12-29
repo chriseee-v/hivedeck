@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ThemeAppearance } from "./themePalettes.js";
 
 export type ThemePreviewColors = Readonly<{

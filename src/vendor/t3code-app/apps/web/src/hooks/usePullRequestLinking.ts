@@ -9,12 +9,12 @@ import {
 import {
   planThreadPullRequestMutation,
   threadPullRequestLinkMode,
-} from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-request-compatibility";
+} from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequestCompatibility";
 import {
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-requests";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequests";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import { useMessages, msg } from "gt-react";

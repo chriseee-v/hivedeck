@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { draftPromptPreview } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+import { draftPromptPreview } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import type { ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { msg } from "gt-react";
 import {

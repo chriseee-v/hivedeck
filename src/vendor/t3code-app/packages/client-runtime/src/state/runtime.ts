@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { mSource, msg, type M } from "gt-i18n";
 import { errorDisplayMessage, translatableMessage } from "../errors/translatable.ts";
 import type { QueryPersistence } from "./queryPersistence.ts";

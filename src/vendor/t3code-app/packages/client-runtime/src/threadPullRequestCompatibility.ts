@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ExecutionEnvironmentCapabilities } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { ThreadPullRequestKey } from "@/vendor/t3code-app/packages/contracts/src/threadPullRequest";

@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";
 
-import { splitPromptIntoComposerSegments } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/mentions";
+import { splitPromptIntoComposerSegments } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/mentions";
 import { composerFileNeedsReattach } from "@/vendor/t3code-app/apps/web/src/composerDraftStore";
 import type {
   ComposerDraftContextRecord,

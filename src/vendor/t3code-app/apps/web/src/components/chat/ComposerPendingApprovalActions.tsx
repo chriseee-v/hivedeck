@@ -5,7 +5,7 @@ import type {
   ProviderApprovalDecision,
   ProviderApprovalOption,
 } from "@/vendor/t3code-app/packages/contracts/src/providerPolicy";
-import { PROJECT_APPROVAL_LABEL } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-requests";
+import { PROJECT_APPROVAL_LABEL } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRequests";
 import { msg, useGT, useMessages } from "gt-react";
 import { memo } from "react";
 import { EllipsisIcon, TriangleAlertIcon } from "lucide-react";

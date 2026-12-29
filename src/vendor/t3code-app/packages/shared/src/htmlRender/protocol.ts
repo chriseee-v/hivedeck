@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export const HOST_CONTEXT_CHANGED_METHOD = "ui/notifications/host-context-changed";
 export const OPEN_LINK_METHOD = "ui/open-link";
 export const SIZE_CHANGED_METHOD = "ui/notifications/size-changed";

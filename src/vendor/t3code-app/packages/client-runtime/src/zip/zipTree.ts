@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { foldSearchText } from "@/vendor/t3code-app/packages/shared/src/path";
 
 export interface ZipEntry {

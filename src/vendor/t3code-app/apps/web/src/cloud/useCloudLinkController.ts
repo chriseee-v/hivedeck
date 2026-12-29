@@ -3,7 +3,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { useAuth } from "@clerk/react";
 import { findErrorTraceId, thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
-import { type CloudLinkDesiredState, reconcileCloudLink } from "@/vendor/t3code-app/packages/client-runtime/src/cloud-link";
+import { type CloudLinkDesiredState, reconcileCloudLink } from "@/vendor/t3code-app/packages/client-runtime/src/cloudLink";
 import { useState } from "react";
 import { useMessages, msg } from "gt-react";
 
@@ -28,7 +28,7 @@ import { readCachedCloudLinkState, useCloudLinkState } from "./cloudLinkState";
 import {
   cloudChangeReplacesLink,
   isManagedTunnelActive,
-} from "@/vendor/t3code-app/packages/client-runtime/src/t3-connect-state";
+} from "@/vendor/t3code-app/packages/client-runtime/src/t3ConnectState";
 import { resolveRelayClerkTokenOptions } from "./publicConfig";
 
 export function useCloudLinkController(environmentId: EnvironmentId | null) {

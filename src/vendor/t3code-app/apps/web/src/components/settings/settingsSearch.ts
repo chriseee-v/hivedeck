@@ -9,7 +9,7 @@ import type { EnvironmentConnectionPhase } from "@/vendor/t3code-app/packages/cl
 import {
   sourceControlClients,
   type SourceControlDefinition,
-} from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { DEFAULT_KEYBINDINGS } from "@/vendor/t3code-app/packages/shared/src/keybindings";
 import * as Schema from "effect/Schema";
 import { mSource, msg, useMessages, type Msg } from "gt-react";

@@ -4,7 +4,7 @@ import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src
 import type { OrchestrationV2SearchThreadResult } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
 import type { ProviderInstanceId } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import { scopedThreadKey } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
-import { noneSelectedLabel } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/user-input";
+import { noneSelectedLabel } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/userInput";
 import { useMessages } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useStore } from "zustand";

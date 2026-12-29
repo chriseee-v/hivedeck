@@ -1,5 +1,5 @@
 // @ts-nocheck
-import "@/vendor/t3code-app/packages/client-runtime/src/highlighting-extensions";
+import "@/vendor/t3code-app/packages/client-runtime/src/highlightingExtensions";
 import {
   getSharedHighlighter,
   type DiffsHighlighter,

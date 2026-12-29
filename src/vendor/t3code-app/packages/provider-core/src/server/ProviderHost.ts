@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { BackgroundScope } from "@/vendor/t3code-app/packages/contracts/src/background";
 import type { ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ChatAttachment } from "@/vendor/t3code-app/packages/contracts/src/chatAttachment";

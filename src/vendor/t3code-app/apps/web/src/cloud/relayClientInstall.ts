@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { CloudEnvironmentLinkError } from "@/vendor/t3code-app/packages/client-runtime/src/cloud-link";
+import { CloudEnvironmentLinkError } from "@/vendor/t3code-app/packages/client-runtime/src/cloudLink";
 import { EnvironmentRegistry } from "@/vendor/t3code-app/packages/client-runtime/src/connection";
 import { request, runStream } from "@/vendor/t3code-app/packages/client-runtime/src/rpc";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";

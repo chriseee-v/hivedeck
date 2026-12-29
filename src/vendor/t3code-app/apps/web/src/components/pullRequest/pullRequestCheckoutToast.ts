@@ -1,5 +1,5 @@
 // @ts-nocheck
-import type { ChangeRequestTerminology } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import type { ChangeRequestTerminology } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { type M, msg, select } from "gt-react";
 
 import { changeRequestTermKind } from "./changeRequestTerm";

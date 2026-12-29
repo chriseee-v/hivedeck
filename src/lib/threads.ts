@@ -4,7 +4,7 @@ import { uid, useStored } from "@/lib/store";
 
 export type ThreadMessage = {
   id: string;
-  role: "user" | "assistant" | "tool" | "system";
+  role: "user" | "assistant" | "thinking" | "tool" | "system";
   text: string;
   time: string;
 };
@@ -15,6 +15,8 @@ export type Thread = {
   sessionId?: string;
   model?: string;
   cwd?: string;
+  /** Set when this thread was spawned as a subagent of another thread. */
+  parentThreadId?: string;
   status: "running" | "idle" | "error";
   createdAt: number;
   updatedAt: number;
@@ -60,14 +62,14 @@ export function useThreads() {
   );
 
   const streamText = useCallback(
-    (threadId: string, text: string) => {
+    (threadId: string, text: string, role: "assistant" | "thinking" = "assistant") => {
       patch(threadId, (t) => {
         const messages = [...t.messages];
         const last = messages[messages.length - 1];
-        if (last?.role === "assistant") {
+        if (last?.role === role) {
           messages[messages.length - 1] = { ...last, text: last.text + text };
         } else {
-          messages.push({ id: uid("m"), role: "assistant", text, time: timeOf(Date.now()) });
+          messages.push({ id: uid("m"), role, text, time: timeOf(Date.now()) });
         }
         return { ...t, updatedAt: Date.now(), messages };
       });
@@ -79,13 +81,14 @@ export function useThreads() {
     (threadId: string, prompt: string, model?: string) => {
       const trimmed = prompt.trim();
       if (!trimmed) return;
+      const wasEmpty = (threads.find((t) => t.id === threadId)?.messages.length ?? 0) === 0;
       appendMessage(threadId, "user", trimmed);
       patch(threadId, (t) => ({
         ...t,
         status: "running",
         unread: false,
         ...(model ? { model } : {}),
-        title: t.messages.length === 0 ? trimmed.slice(0, 64) : t.title,
+        title: wasEmpty && t.title === "New thread" ? trimmed.slice(0, 64) : t.title,
       }));
 
       const thread = threads.find((t) => t.id === threadId);
@@ -101,6 +104,8 @@ export function useThreads() {
         (event: OpenCodeEvent) => {
           if (event.type === "text" && event.text) {
             streamText(threadId, event.text);
+          } else if (event.type === "thinking" && event.text) {
+            streamText(threadId, event.text, "thinking");
           } else if (event.type === "tool") {
             appendMessage(threadId, "tool", event.tool ?? "tool call");
           } else if (event.type === "step") {
@@ -126,12 +131,13 @@ export function useThreads() {
   );
 
   const createThread = useCallback(
-    (opts?: { title?: string; model?: string; cwd?: string; prompt?: string }) => {
+    (opts?: { title?: string; model?: string; cwd?: string; prompt?: string; parentThreadId?: string }) => {
       const thread: Thread = {
         id: uid("thread"),
         title: opts?.title ?? "New thread",
         ...(opts?.model ? { model: opts.model } : {}),
         ...(opts?.cwd ? { cwd: opts.cwd } : {}),
+        ...(opts?.parentThreadId ? { parentThreadId: opts.parentThreadId } : {}),
         status: "idle",
         createdAt: Date.now(),
         updatedAt: Date.now(),
@@ -195,9 +201,25 @@ export function useThreads() {
     [patch],
   );
 
+  const spawnSubagent = useCallback(
+    (parentThreadId: string, prompt: string, model?: string) => {
+      const parent = threads.find((t) => t.id === parentThreadId);
+      const resolvedModel = model ?? parent?.model;
+      return createThread({
+        parentThreadId,
+        title: `Subagent · ${prompt.trim().slice(0, 44)}`,
+        ...(parent?.cwd ? { cwd: parent.cwd } : {}),
+        ...(resolvedModel ? { model: resolvedModel } : {}),
+        prompt,
+      });
+    },
+    [createThread, threads],
+  );
+
   return {
     threads,
     createThread,
+    spawnSubagent,
     sendToThread,
     abortThread,
     removeThread,

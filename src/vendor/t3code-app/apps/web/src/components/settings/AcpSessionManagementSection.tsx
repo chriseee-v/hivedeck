@@ -6,7 +6,7 @@ import {
   createAcpSessionList,
   EMPTY_ACP_SESSION_LIST,
   needsAcpSessionImport,
-} from "@/vendor/t3code-app/packages/client-runtime/src/acp-sessions";
+} from "@/vendor/t3code-app/packages/client-runtime/src/acpSessions";
 import type {
   AcpRegistryConfigurableProvider,
   AcpRegistrySession,

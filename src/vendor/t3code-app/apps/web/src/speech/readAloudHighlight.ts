@@ -1,5 +1,5 @@
 // @ts-nocheck
-import type { ReadAloudHighlight } from "@/vendor/t3code-app/packages/client-runtime/src/read-aloud";
+import type { ReadAloudHighlight } from "@/vendor/t3code-app/packages/client-runtime/src/readAloud";
 import { fileLinkLabelParts } from "@/vendor/t3code-app/packages/shared/src/fileLinks";
 import {
   readAloudFileParts,
@@ -7,7 +7,7 @@ import {
   readAloudSourceAtShown,
   spokenWordAt,
   type ReadAloudCue,
-} from "@/vendor/t3code-app/packages/shared/src/read-aloud";
+} from "@/vendor/t3code-app/packages/shared/src/readAloud";
 import { isElementOfAnyWindow } from "../lib/ownerWindow";
 import { readAloudController } from "./readAloud";
 

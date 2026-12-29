@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { GENERIC_MIME_TYPES } from "./image.ts";
 
 export function filePreviewDelimiter(file: { name: string; mimeType?: string }): "," | "\t" | null {

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { projectEntryPath, projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/project-entry-path";
+import { projectEntryPath, projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/projectEntryPath";
 import type { ProjectEntry } from "@/vendor/t3code-app/packages/contracts/src/project";
 import { isWindowsAbsolutePath, isHostPath } from "@/vendor/t3code-app/packages/shared/src/path";
 

@@ -2,7 +2,7 @@
 import {
   pullRequestRepositoryKey,
   type AssignableProject,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-list-merge";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestListMerge";
 import type { EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { EnvironmentMachineKind } from "@/vendor/t3code-app/packages/contracts/src/environment";
 

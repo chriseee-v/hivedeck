@@ -9,7 +9,7 @@ import {
 import type { EnvironmentServerConfig } from "@/vendor/t3code-app/packages/client-runtime/src/connection";
 import type { EnvironmentThreadShell } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
 import { threadRuntimeCanArchive } from "@/vendor/t3code-app/packages/client-runtime/src/state/models";
-import { hasUnseenCompletion } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-status";
+import { hasUnseenCompletion } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadStatus";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget } from "../../composerDraftStore";
 import type { ComposerHandleRef } from "../../composerHandleContext";
@@ -32,12 +32,12 @@ import type { EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contr
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { ProviderDriverKind } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import { ProviderInteractionMode, RuntimeMode } from "@/vendor/t3code-app/packages/contracts/src/providerPolicy";
-import { effectiveSnoozed, threadWokeAt } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+import { effectiveSnoozed, threadWokeAt } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 import {
   BACKGROUND_WORK_STOP_RETRY_AFTER_MS,
   type BackgroundWorkStopRequest,
   isBackgroundWorkStopPending,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-execution";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadExecution";
 import { useMarkThreadVisited, useThreadActions } from "../../hooks/useThreadActions";
 import { settleAndAdvance } from "../../settleAndAdvance";
 import type { ChatShortcutCommands } from "./useChatShortcuts";
@@ -93,10 +93,10 @@ import {
 } from "./ThreadActivityBanners";
 import { useForceStopThread } from "./useForceStopThread";
 import { useAtomValue } from "@effect/atom-react";
-import type { RunStopPresentation } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-execution";
+import type { RunStopPresentation } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadExecution";
 import * as Atom from "effect/reactivity/Atom";
 import { environmentThreadDetails } from "../../state/threads";
-import { type SideThreadOpenIntent, sideThreadKindOf } from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+import { type SideThreadOpenIntent, sideThreadKindOf } from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import { openSideThread, resolveThreadOpenRoute } from "../../lib/sideChatPane";
 import type { useLocalDispatchState } from "./useLocalDispatchState";
 const RELATED_THREAD_SHELL_WAIT_MS = 1_000;

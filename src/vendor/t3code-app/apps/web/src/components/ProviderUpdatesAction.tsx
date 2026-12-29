@@ -26,7 +26,7 @@ import {
   uncheckedProviderNames,
   uncheckedProvidersNote,
   updateProvidersOn,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-update-all";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerUpdateAll";
 import { Button } from "./ui/button";
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";

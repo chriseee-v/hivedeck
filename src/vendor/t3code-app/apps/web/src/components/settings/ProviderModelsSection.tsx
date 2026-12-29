@@ -8,7 +8,7 @@ import {
   customModelPlaceholder,
   customModelSlugProblem,
   supportsCustomModels,
-} from "@/vendor/t3code-app/packages/client-runtime/src/custom-model-editor";
+} from "@/vendor/t3code-app/packages/client-runtime/src/customModelEditor";
 import {
   bulkHideModels,
   describeModelCapabilities,
@@ -17,7 +17,7 @@ import {
   listProviderModels,
   moveProviderModel,
   providerModelCounts,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-models";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerModels";
 import type { CustomModelDefinition } from "@/vendor/t3code-app/packages/shared/src/model";
 
 import { useStableCallback } from "../../hooks/useStableCallback";

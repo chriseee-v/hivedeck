@@ -15,7 +15,7 @@ import {
   settlePromise,
   squashAtomCommandFailure,
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
-import { canSnooze, effectiveSnoozed } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+import { canSnooze, effectiveSnoozed } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 import { AuthOrchestrationOperateScope } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
@@ -38,7 +38,7 @@ import { copyThreadReference } from "../lib/copyThreadReference";
 import { popOutThread } from "../threadPopoutActions";
 import { closeThreadPopout, isThreadPoppedOut, threadPopoutsSupported } from "../threadPopoutStore";
 import { buildThreadRouteParams } from "../threadRoutes";
-import { threadChipCopyTarget } from "@/vendor/t3code-app/packages/client-runtime/src/thread-reference";
+import { threadChipCopyTarget } from "@/vendor/t3code-app/packages/client-runtime/src/threadReference";
 import { threadCanStartHandoff } from "@/vendor/t3code-app/packages/client-runtime/src/state/peerLinks";
 import { canMoveThreadWorkspace, openThreadWorkspaceDialog } from "../state/threadWorkspace";
 import { openThreadHandoffDialog, readCanMoveThreads } from "../state/threadHandoff";
@@ -59,7 +59,7 @@ import {
   deriveLogicalProjectKeyFromSettings,
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import { buildPhysicalToLogicalProjectKeyMap } from "../sidebarProjectGrouping";
 import { threadRuntimeCanArchive } from "@/vendor/t3code-app/packages/client-runtime/src/state/models";
 import { useCopyToClipboard } from "./useCopyToClipboard";

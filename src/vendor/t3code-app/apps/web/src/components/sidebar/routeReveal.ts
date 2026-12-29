@@ -6,7 +6,7 @@ import { observeResize } from "@/vendor/t3code-app/apps/web/src/lib/observeResiz
 import {
   filterVisibleThreadListThreads,
   type VisibleThreadListThread,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-list";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadList";
 
 // AppSidebarLayout owns this so drawer and Settings remounts preserve the chosen project scope.
 // Only route changes may widen that scope; scroll position is lost on remount.

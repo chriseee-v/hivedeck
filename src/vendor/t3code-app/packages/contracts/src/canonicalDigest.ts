@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 function canonicalizeJson(value: unknown): string {
   if (value === null || typeof value !== "object") {
     return JSON.stringify(value) ?? "null";

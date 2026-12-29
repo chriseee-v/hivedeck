@@ -6,7 +6,7 @@ import {
   sideThreadComposer,
   sideThreadKindOf,
   type SideThreadOpenIntent,
-} from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import { threadKey } from "@/vendor/t3code-app/packages/client-runtime/src/state/entities";
 import {
   formatSubagentDisplayTitle,
@@ -14,7 +14,7 @@ import {
   subagentCardDetail,
   subagentDetailPreview,
   summarizeSubagentStatuses,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/subagent-display";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/subagentDisplay";
 import {
   isTerminalSubagentStatus,
   promptTitle,
@@ -24,7 +24,7 @@ import {
 import {
   deriveThreadSubagentsOverview,
   type ThreadSubagentOverviewRow,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-subagents";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSubagents";
 import { subagentRequest, threadFamilyRead } from "@/vendor/t3code-app/packages/client-runtime/src/state/threads";
 import { AuthOrchestrationOperateScope } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";

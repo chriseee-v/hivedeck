@@ -12,7 +12,7 @@ import { isManagedSettingPath } from "@/vendor/t3code-app/packages/contracts/src
 import type { McpGatewayServer } from "@/vendor/t3code-app/packages/contracts/src/provider";
 import { codexMcpToolApprovalKey, type ServerSettings } from "@/vendor/t3code-app/packages/contracts/src/settings";
 import { useAtomValue } from "@effect/atom-react";
-import { T3_TOOLS_TITLE, alwaysAllowedCount } from "@/vendor/t3code-app/packages/client-runtime/src/state/shared-settings";
+import { T3_TOOLS_TITLE, alwaysAllowedCount } from "@/vendor/t3code-app/packages/client-runtime/src/state/sharedSettings";
 import { FoldedSettingsSection } from "./FoldedSettingsSection";
 import { scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import { writeAgentMcpServerOff } from "@/vendor/t3code-app/packages/client-runtime/src/state/server";
@@ -81,7 +81,7 @@ import {
   type McpServerNote,
   type McpServerNoteTone,
   type McpServerSource,
-} from "@/vendor/t3code-app/packages/client-runtime/src/tools-settings";
+} from "@/vendor/t3code-app/packages/client-runtime/src/toolsSettings";
 
 const TOOLS_GRID_ACTIONS =
   "@min-[42rem]/tools-table:grid @min-[42rem]/tools-table:grid-cols-[13rem_minmax(0,1fr)_max-content_max-content]";

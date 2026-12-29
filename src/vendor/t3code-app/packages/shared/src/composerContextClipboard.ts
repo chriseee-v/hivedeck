@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   ComposerContextClipboardFragment,

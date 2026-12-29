@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { EDITORS } from "@/vendor/t3code-app/packages/contracts/src/editor";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

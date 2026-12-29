@@ -6,7 +6,7 @@ import {
   readHostCredentialSettings,
   type SourceControlAppSignIn,
   type SourceControlDefinition,
-} from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
 import { type M, msg, T, useGT, Var, useMessages } from "gt-react";

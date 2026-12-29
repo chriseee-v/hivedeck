@@ -5,7 +5,7 @@ import type {
   PullRequestRef,
   PullRequestConversationThread,
 } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
-import { canResolvePullRequestThread } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-editing";
+import { canResolvePullRequestThread } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestEditing";
 import { useMessages, msg, useGT } from "gt-react";
 import { useState } from "react";
 

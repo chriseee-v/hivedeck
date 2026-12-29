@@ -14,7 +14,7 @@ import {
   readHostCredentialSettings,
   type SourceControlDefinition,
   type SourceControlHostCredentials,
-} from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { Button, InlineButton } from "../ui/button";

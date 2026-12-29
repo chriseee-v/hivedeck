@@ -3,7 +3,7 @@ import { T, msg, useGT, useMessages } from "gt-react";
 import { type MessageResolver } from "@/vendor/t3code-app/apps/web/src/i18n/messages";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { WorktreeSetupSnapshot, WorktreeSetupStage } from "@/vendor/t3code-app/packages/contracts/src/worktreeSetup";
-import { worktreeSetupStageLabel } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { worktreeSetupStageLabel } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { formatDuration } from "@/vendor/t3code-app/packages/shared/src/orchestrationTimingCopy";
 import {
   CheckIcon,

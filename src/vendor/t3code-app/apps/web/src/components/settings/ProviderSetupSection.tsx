@@ -11,10 +11,10 @@ import {
   isProviderInstallActive,
   providerRuntimeState,
   vendorInstallerNote,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-install";
-import { isProviderSignInActive } from "@/vendor/t3code-app/packages/client-runtime/src/provider-sign-in";
-import { isProviderCheckPending } from "@/vendor/t3code-app/packages/client-runtime/src/state/provider-instance-display";
-import { providerVersionState } from "@/vendor/t3code-app/packages/client-runtime/src/provider-update";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerInstall";
+import { isProviderSignInActive } from "@/vendor/t3code-app/packages/client-runtime/src/providerSignIn";
+import { isProviderCheckPending } from "@/vendor/t3code-app/packages/client-runtime/src/state/providerInstanceDisplay";
+import { providerVersionState } from "@/vendor/t3code-app/packages/client-runtime/src/providerUpdate";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ProviderInstanceId } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import type { ServerProvider } from "@/vendor/t3code-app/packages/contracts/src/server";

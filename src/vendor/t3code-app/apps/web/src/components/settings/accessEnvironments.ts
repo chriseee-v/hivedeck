@@ -2,7 +2,7 @@
 import {
   createAccessEnvironmentsAtom,
   refreshAccessEnvironment,
-} from "@/vendor/t3code-app/packages/client-runtime/src/access-matrix";
+} from "@/vendor/t3code-app/packages/client-runtime/src/accessMatrix";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 
 import { appAtomRegistry } from "../../rpc/atomRegistry";

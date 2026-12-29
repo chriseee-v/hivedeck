@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { fitImageAttachmentSize } from "@/vendor/t3code-app/packages/client-runtime/src/image-attachment-size";
+import { fitImageAttachmentSize } from "@/vendor/t3code-app/packages/client-runtime/src/imageAttachmentSize";
 import {
   IMAGE_DIMENSIONS_HEADER_BYTES,
   readImageDimensions,

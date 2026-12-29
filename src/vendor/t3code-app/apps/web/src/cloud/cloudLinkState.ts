@@ -3,7 +3,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { AuthRelayReadScope } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { EnvironmentCloudLinkStateResult } from "@/vendor/t3code-app/packages/contracts/src/environmentHttp";
-import { type CloudLinkTarget, createCloudLinkStateAtom } from "@/vendor/t3code-app/packages/client-runtime/src/cloud-link";
+import { type CloudLinkTarget, createCloudLinkStateAtom } from "@/vendor/t3code-app/packages/client-runtime/src/cloudLink";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 import * as Cause from "effect/Cause";
 import { useGT, useMessages } from "gt-react";

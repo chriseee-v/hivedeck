@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { videoMimeType } from "./video.ts";
 
 const ICON_EXTENSION_BY_MIME_TYPE: Readonly<Record<string, string>> = {

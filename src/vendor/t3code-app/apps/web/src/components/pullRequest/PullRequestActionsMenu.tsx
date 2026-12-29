@@ -4,8 +4,8 @@ import {
   canEditPullRequestMaintainerEdits,
   maintainerEditsChoiceInForce,
   type MaintainerEditsChoice,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-editing";
-import type { ChangeRequestTerminology } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestEditing";
+import type { ChangeRequestTerminology } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { squashAtomCommandFailure } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";

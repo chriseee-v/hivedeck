@@ -9,7 +9,7 @@ import {
   MAX_XML_NODES,
   tryParseXmlFast,
   type XmlNode,
-} from "@/vendor/t3code-app/packages/client-runtime/src/xml-document";
+} from "@/vendor/t3code-app/packages/client-runtime/src/xmlDocument";
 
 export type { XmlNode };
 

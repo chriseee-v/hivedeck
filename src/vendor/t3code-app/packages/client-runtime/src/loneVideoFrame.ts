@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 interface Size {
   readonly width: number;
   readonly height: number;

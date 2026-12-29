@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
-import { groupIconFallbacks } from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+import { groupIconFallbacks } from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { EnvironmentMachineKind } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { ResolvedKeybindingsConfig } from "@/vendor/t3code-app/packages/contracts/src/keybindings";

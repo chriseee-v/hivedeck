@@ -11,7 +11,7 @@ import {
   nextThreadAnnouncement,
   type ThreadActivitySnapshot,
   type ThreadAnnouncementMemory,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-activity-announcement";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadActivityAnnouncement";
 import {
   nextTurnDetailAnnouncement,
   NO_TURN_DETAIL,

@@ -2,7 +2,7 @@
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+} from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import { hasFeatureFlag } from "@/vendor/t3code-app/packages/client-runtime/src/state/server";
 import { getCloudSpeechKeys, setCloudSpeechKey } from "@/vendor/t3code-app/packages/client-runtime/src/voice-input";
 import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@/vendor/t3code-app/packages/contracts/src/auth";

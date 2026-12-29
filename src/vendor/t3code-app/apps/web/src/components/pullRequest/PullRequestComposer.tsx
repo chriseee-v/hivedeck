@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { PullRequestDetailView, PullRequestRef } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
 import { MessageSquareIcon, Trash2Icon, XIcon } from "lucide-react";

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import type { LinkedThreadTarget } from "@/vendor/t3code-app/packages/client-runtime/src/linked-thread";
+import type { LinkedThreadTarget } from "@/vendor/t3code-app/packages/client-runtime/src/linkedThread";
 import { EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 
 /** A linked environment's thread as a right panel tab, read through `viaEnvironmentId`. */

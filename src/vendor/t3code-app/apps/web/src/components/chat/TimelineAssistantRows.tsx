@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { htmlRenderCitation } from "@/vendor/t3code-app/packages/client-runtime/src/html-render-citation";
+import { htmlRenderCitation } from "@/vendor/t3code-app/packages/client-runtime/src/htmlRenderCitation";
 import { ReadAloudButton, toastReadAloudError } from "./ReadAloudButton";
 import {
   clearReadAloudHover,
@@ -9,12 +9,12 @@ import {
 } from "../../speech/readAloudHighlight";
 import { shouldPreserveAssistantLineBreaks } from "@/vendor/t3code-app/packages/shared/src/assistantInsights";
 import { MessageId, type TurnItemId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
-import { canForkProjectedAssistantItem } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-workflows";
+import { canForkProjectedAssistantItem } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadWorkflows";
 import {
   agentDelegateWorktrees,
   agentGitDirectories,
   agentWorkingDirectories,
-} from "@/vendor/t3code-app/packages/client-runtime/src/workspace-basename-lookup";
+} from "@/vendor/t3code-app/packages/client-runtime/src/workspaceBasenameLookup";
 import { T, useGT, useMessages } from "gt-react";
 import { use, useState } from "react";
 import { type ChatMessage } from "../../types";

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export type TextDirection = "ltr" | "rtl";
 
 // Hebrew through Arabic Extended-A, their presentation forms, and the

@@ -7,7 +7,7 @@ import {
   SAVED_VIEW_NAME_MAX_LENGTH,
   savedViewNameError,
   savedViewSelection,
-} from "@/vendor/t3code-app/packages/client-runtime/src/saved-views";
+} from "@/vendor/t3code-app/packages/client-runtime/src/savedViews";
 
 import { getLocalStorageItem, useLocalStorage } from "../hooks/useLocalStorage";
 import { randomUUID } from "../lib/utils";

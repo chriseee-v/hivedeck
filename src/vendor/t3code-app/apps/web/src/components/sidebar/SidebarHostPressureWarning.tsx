@@ -12,7 +12,7 @@ import {
   hostPressureTitle,
   macOSMemoryMessage,
   shownHostPressureKinds,
-} from "@/vendor/t3code-app/packages/client-runtime/src/host-pressure-dismissals";
+} from "@/vendor/t3code-app/packages/client-runtime/src/hostPressureDismissals";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import {
   HOST_PRESSURE_KINDS,

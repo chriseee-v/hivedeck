@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { scopedIdleCompaction } from "@/vendor/t3code-app/packages/client-runtime/src/provider-advanced";
+import { scopedIdleCompaction } from "@/vendor/t3code-app/packages/client-runtime/src/providerAdvanced";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 
 import { useAtomValue } from "@effect/atom-react";
@@ -37,7 +37,7 @@ import {
 import {
   managedUpdatesDenial,
   managedUpdatesMessage,
-} from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+} from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { desktopDownloadPage, desktopUpdateChannelOf } from "@/vendor/t3code-app/packages/shared/src/cliRelease";
 import { createModelSelection, pickModelSelection } from "@/vendor/t3code-app/packages/shared/src/model";
 import { resolvePastedPath } from "@/vendor/t3code-app/packages/shared/src/path";

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { filePreviewResponseSize } from "@/vendor/t3code-app/packages/client-runtime/src/file-preview";
+import { filePreviewResponseSize } from "@/vendor/t3code-app/packages/client-runtime/src/filePreview";
 import { createCsvPreviewDetector, parseDelimitedPreview } from "@/vendor/t3code-app/packages/shared/src/delimitedPreview";
 import {
   createLegacyTextEncodingDetector,

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { type EnvironmentId, TrimmedNonEmptyString } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { ProviderInstanceId } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import { WS_METHODS } from "@/vendor/t3code-app/packages/contracts/src/rpc";

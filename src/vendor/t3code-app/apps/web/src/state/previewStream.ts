@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { useAtomValue } from "@effect/atom-react";
-import { PREVIEW_STREAM_BASE_PATH } from "@/vendor/t3code-app/packages/client-runtime/src/preview/server-browser-stream";
+import { PREVIEW_STREAM_BASE_PATH } from "@/vendor/t3code-app/packages/client-runtime/src/preview/serverBrowserStream";
 import {
   type DeviceHubAccess,
   resolveDeviceHubAccess,

@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { useAtomValue } from "@effect/atom-react";
-import { projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/project-entry-path";
+import { projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/projectEntryPath";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useState, type ReactNode } from "react";
 

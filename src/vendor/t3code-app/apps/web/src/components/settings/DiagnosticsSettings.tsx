@@ -1,9 +1,9 @@
 // @ts-nocheck
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
-import { isStaleProcessSignalMessage } from "@/vendor/t3code-app/packages/client-runtime/src/process-signal";
+import { isStaleProcessSignalMessage } from "@/vendor/t3code-app/packages/client-runtime/src/processSignal";
 
 import { ProcessSignalActions } from "./ProcessSignalActions";
-import { resolveUsageAccess } from "@/vendor/t3code-app/packages/client-runtime/src/state/usage-access";
+import { resolveUsageAccess } from "@/vendor/t3code-app/packages/client-runtime/src/state/usageAccess";
 import { environmentSession } from "../../state/session";
 import {
   AuthOrchestrationOperateScope,

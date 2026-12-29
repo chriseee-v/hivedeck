@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { deriveProjectGroupLabel } from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+import { deriveProjectGroupLabel } from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import type { ProjectIconOverride } from "@/vendor/t3code-app/packages/contracts/src/project";
 
 import type {

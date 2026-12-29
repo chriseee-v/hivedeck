@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { resolveThreadConnectionStatus, type EnvironmentThreadShell } from "./models.ts";
 import { hasUnseenPermissionDenial, hasUnseenRunFailure } from "./threadSettled.ts";
 

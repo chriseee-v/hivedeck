@@ -3,7 +3,7 @@ import {
   CHATGPT_ACCOUNT_HINT,
   OTHER_CHATGPT_ACCOUNT_METHOD,
   savedChatGptAccounts,
-} from "@/vendor/t3code-app/packages/client-runtime/src/chatgpt-accounts";
+} from "@/vendor/t3code-app/packages/client-runtime/src/chatGptAccounts";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 import type { ProviderAuthMethod } from "@/vendor/t3code-app/packages/contracts/src/providerSetup";

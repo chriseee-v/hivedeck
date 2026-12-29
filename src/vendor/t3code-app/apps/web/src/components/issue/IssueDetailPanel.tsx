@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { issueEventSentence, issueWriteAccess } from "@/vendor/t3code-app/packages/client-runtime/src/issue-presentation";
+import { issueEventSentence, issueWriteAccess } from "@/vendor/t3code-app/packages/client-runtime/src/issuePresentation";
 import { createIssueCommentPager } from "@/vendor/t3code-app/packages/client-runtime/src/state/issues";
 import { workflowRunsAboutIssue } from "@/vendor/t3code-app/packages/client-runtime/src/workflows";
 import {
@@ -13,9 +13,9 @@ import {
   issueWriteAfterPicks,
   matchingIssueLabels,
   noIssuePicks,
-} from "@/vendor/t3code-app/packages/client-runtime/src/issue-selection";
-import { isSelected, toggleSelection } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-selection";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/issueSelection";
+import { isSelected, toggleSelection } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestSelection";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { executeAtomQuery, squashAtomCommandFailure } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";

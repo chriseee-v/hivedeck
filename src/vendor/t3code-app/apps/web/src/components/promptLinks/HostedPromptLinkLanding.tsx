@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { parseNewThreadLink } from "@/vendor/t3code-app/packages/client-runtime/src/prompt-links";
+import { parseNewThreadLink } from "@/vendor/t3code-app/packages/client-runtime/src/promptLinks";
 import {
   type LinkedPrompt,
   promptLinkAppPath,

@@ -6,7 +6,7 @@ import {
   nextShownOrder,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-search";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSearch";
 import {
   foldSearchQuery,
   isMessageWordMatch,
@@ -37,7 +37,7 @@ import { threadEnvironment } from "../state/threads";
 import { useStableCallback } from "../hooks/useStableCallback";
 import { useAtomCommand } from "../state/use-atom-command";
 import { buildThreadRouteParams } from "../threadRoutes";
-import { formatRelativeTimeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/relative-time";
+import { formatRelativeTimeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/relativeTime";
 import type { SidebarThreadSummary } from "../types";
 import { buildThreadActionItems, ITEM_ICON_CLASS } from "./CommandPalette.logic";
 import { useEnvironmentLookups, useProjectLookups } from "./CommandPaletteLookups";

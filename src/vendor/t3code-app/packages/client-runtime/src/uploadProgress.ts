@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export function wholeUploadPercent(progress: number): number {
   const bounded = Math.max(0, Math.min(1, Number.isFinite(progress) ? progress : 0));
   const nearestPercent = Math.round(bounded * 100);

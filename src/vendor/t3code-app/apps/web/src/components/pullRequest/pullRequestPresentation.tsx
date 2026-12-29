@@ -11,7 +11,7 @@ import type {
   PullRequestReviewDecision,
   PullRequestState,
 } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
-import { formatDiffCount } from "@/vendor/t3code-app/packages/client-runtime/src/diff-count";
+import { formatDiffCount } from "@/vendor/t3code-app/packages/client-runtime/src/diffCount";
 import {
   CircleCheckIcon,
   CircleDashedIcon,

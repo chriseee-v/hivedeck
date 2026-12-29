@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // oxlint-disable effecttsgo/global-timers -- imperative WebSocket callbacks own and clear their response deadline.
 import { msg } from "gt-i18n";
 import { translatableError } from "../errors/translatable.ts";

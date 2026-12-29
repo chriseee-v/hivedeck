@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { closeHistory, history, redo, redoDepth, undo, undoDepth } from "@tiptap/pm/history";
 import type { Schema } from "@tiptap/pm/model";
 import { EditorState, type Plugin, Selection } from "@tiptap/pm/state";

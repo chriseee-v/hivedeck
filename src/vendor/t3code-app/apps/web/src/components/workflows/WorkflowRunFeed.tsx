@@ -61,7 +61,7 @@ import { providersIgnoringCheckedAtAtom, serverEnvironment } from "../../state/s
 import { useEnvironmentSessionId } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { textDirection } from "../../textDirection";
-import { formatRelativeTimeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/relative-time";
+import { formatRelativeTimeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/relativeTime";
 import ChatMarkdown from "../ChatMarkdown";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { Button } from "../ui/button";

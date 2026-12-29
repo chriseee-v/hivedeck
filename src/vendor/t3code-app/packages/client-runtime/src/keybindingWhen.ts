@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { KeybindingWhenNode } from "@/vendor/t3code-app/packages/contracts/src/keybindings";
 
 type KnownWhenContext = Readonly<Record<string, boolean>>;

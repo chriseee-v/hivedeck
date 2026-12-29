@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { getProviderClient } from "@/vendor/t3code-app/packages/client-runtime/src/provider-clients";
+import { getProviderClient } from "@/vendor/t3code-app/packages/client-runtime/src/providerClients";
 import type { WrappedFamily } from "@/vendor/t3code-app/packages/contracts/src/wrapped";
 import type { WrappedReport } from "@/vendor/t3code-app/packages/shared/src/wrappedReport";
 import type { CSSProperties } from "react";

@@ -16,12 +16,12 @@ import {
 import type { EnvironmentMachineKind } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { OrchestrationV2LinkedSender } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
 import { isThreadMoveMessage } from "@/vendor/t3code-app/packages/contracts/src/orchestratorMcp";
-import { messageSenderReference, threadReferenceRef } from "@/vendor/t3code-app/packages/client-runtime/src/thread-origin";
+import { messageSenderReference, threadReferenceRef } from "@/vendor/t3code-app/packages/client-runtime/src/threadOrigin";
 import {
   resolveUserMessageDelivery,
   resolveUserMessagePresentation,
   splitUserMessageFileQuotes,
-} from "@/vendor/t3code-app/packages/client-runtime/src/user-message";
+} from "@/vendor/t3code-app/packages/client-runtime/src/userMessage";
 import { Link } from "@tanstack/react-router";
 import { SideThreadsOpenContext } from "../../hooks/useSideThreadTrigger";
 import { useThreadTitle } from "../../state/threadTitles";
@@ -105,8 +105,8 @@ import {
   OwnerMessageAuthorContext,
   TimelineRowTimestamp,
 } from "./TimelineRowParts";
-import { loneVideoFrame } from "@/vendor/t3code-app/packages/client-runtime/src/lone-video-frame";
-import { linkPastedSecretReferences } from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+import { loneVideoFrame } from "@/vendor/t3code-app/packages/client-runtime/src/loneVideoFrame";
+import { linkPastedSecretReferences } from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import { SavedSecretChip } from "./SavedSecretChip";
 import { UserMessageContextReferenceChip } from "./UserMessageContextChips";
 import {

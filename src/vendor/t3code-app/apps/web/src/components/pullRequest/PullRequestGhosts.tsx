@@ -17,7 +17,7 @@ import type { ReactNode } from "react";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 
 import { useOpenLink } from "@/vendor/t3code-app/apps/web/src/browser/useOpenLink";
 import { useFormattingLocale } from "@/vendor/t3code-app/apps/web/src/i18n/I18nProvider";

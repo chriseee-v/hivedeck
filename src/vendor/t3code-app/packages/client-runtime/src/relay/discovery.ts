@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
 import type {

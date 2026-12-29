@@ -142,7 +142,7 @@ import { useReviewFilePatches } from "./diffs/useReviewFilePatches";
 import { DiffFileLoadingBoundary } from "./diffs/DiffFileLoadingBoundary";
 import { DiffFileStatus } from "./diffs/DiffFileStatus";
 import { RelativeTime } from "./RelativeTime";
-import { projectCommitUrl } from "@/vendor/t3code-app/packages/client-runtime/src/change-request-links";
+import { projectCommitUrl } from "@/vendor/t3code-app/packages/client-runtime/src/changeRequestLinks";
 import {
   isRelativePathInsideFolder,
   repositorySectionForPath,
@@ -150,7 +150,7 @@ import {
   threadGitRepositories,
   turnDiffSections,
   type TurnDiffSection,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-repositories";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRepositories";
 import { useOpenLink } from "../browser/useOpenLink";
 
 type DiffThemeType = "light" | "dark";

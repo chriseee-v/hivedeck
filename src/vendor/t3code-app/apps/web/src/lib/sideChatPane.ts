@@ -3,13 +3,13 @@ import { scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/
 import {
   resolveSideThreadOpenTarget,
   type SideThreadOpenIntent,
-} from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { OrchestrationV2ThreadShell } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
 import type { SideThreadOpenTarget } from "@/vendor/t3code-app/packages/contracts/src/settings";
 
 import type { ToolCallDiffTarget } from "../diffPanelStore";
-import type { LinkedThreadTarget } from "@/vendor/t3code-app/packages/client-runtime/src/linked-thread";
+import type { LinkedThreadTarget } from "@/vendor/t3code-app/packages/client-runtime/src/linkedThread";
 import type { useNavigate } from "@tanstack/react-router";
 
 import { getClientSettings } from "../hooks/useSettings";

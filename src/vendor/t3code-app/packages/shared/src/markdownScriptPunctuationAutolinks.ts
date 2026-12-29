@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { Heading, Link, Paragraph, Root, RootContent, TableCell, Text } from "mdast";
 import type { Processor, Transformer } from "unified";
 import { SCRIPT_PUNCTUATION, scriptPunctuationAfterAscii } from "./markdownLinks.ts";

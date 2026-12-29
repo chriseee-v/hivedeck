@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { scopeThreadRef, scopedThreadKey } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
-import { effectiveSnoozed } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+import { effectiveSnoozed } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 import { isListedThreadLineage } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
 import type { AnyRouter } from "@tanstack/react-router";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";

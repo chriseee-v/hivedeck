@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { resolveTextGenerationProvider } from "@/vendor/t3code-app/packages/client-runtime/src/provider-instance-settings";
+import { resolveTextGenerationProvider } from "@/vendor/t3code-app/packages/client-runtime/src/providerInstanceSettings";
 import type { ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import {
   DEFAULT_TEXT_GENERATION_MODEL,
@@ -44,9 +44,9 @@ import {
   resolveDefaultProviderModelSelection,
   resolveProjectDefaultProviderModelSelection,
 } from "./providerInstances";
-import { MAX_CUSTOM_MODEL_LENGTH } from "@/vendor/t3code-app/packages/client-runtime/src/custom-model-editor";
-import { sortModelsForProviderInstance } from "@/vendor/t3code-app/packages/client-runtime/src/model-ordering";
-import { resolveModelShortName } from "@/vendor/t3code-app/packages/client-runtime/src/provider-clients";
+import { MAX_CUSTOM_MODEL_LENGTH } from "@/vendor/t3code-app/packages/client-runtime/src/customModelEditor";
+import { sortModelsForProviderInstance } from "@/vendor/t3code-app/packages/client-runtime/src/modelOrdering";
+import { resolveModelShortName } from "@/vendor/t3code-app/packages/client-runtime/src/providerClients";
 
 const DEFAULT_TEXT_GENERATION_INSTANCE_ID = ProviderInstanceId.make("codex");
 

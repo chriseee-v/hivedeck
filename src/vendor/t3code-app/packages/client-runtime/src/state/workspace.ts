@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ServerConfig } from "@/vendor/t3code-app/packages/contracts/src/server";
 import * as Atom from "effect/reactivity/Atom";

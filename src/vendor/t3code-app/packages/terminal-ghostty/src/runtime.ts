@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import ghosttyWasmUrl from "./vendor/ghostty-vt.wasm?url";
 import ghosttyWritePtyWasmUrl from "./vendor/ghostty-write-pty.wasm?url&no-inline";
 

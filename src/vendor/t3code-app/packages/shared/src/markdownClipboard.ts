@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { scriptNumber } from "./scriptNumber.ts";
 import { UNFINISHED_DRIVE_PATH } from "./markdownLinks.ts";
 import { markdownMathRanges } from "./markdownMath.ts";

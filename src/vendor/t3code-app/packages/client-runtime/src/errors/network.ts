@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { msg } from "gt-i18n";
 
 export const NETWORK_BLOCKING_HINT = msg(

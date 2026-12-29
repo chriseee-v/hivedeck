@@ -23,7 +23,7 @@ import { formatAttachmentSize } from "@/vendor/t3code-app/packages/client-runtim
 import {
   EMPTY_EARLIER_HISTORY_CONTINUATION_BUDGET,
   nextEarlierHistoryContinuationBudget,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-history-merge";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadHistoryMerge";
 import { useFormattingLocale } from "@/vendor/t3code-app/apps/web/src/i18n/I18nProvider";
 import { ArrowUpIcon, PaperclipIcon, XIcon } from "lucide-react";
 import {

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { chatGptSwitchBack, codexCliSwitch } from "@/vendor/t3code-app/packages/client-runtime/src/codex-cli-switch";
+import { chatGptSwitchBack, codexCliSwitch } from "@/vendor/t3code-app/packages/client-runtime/src/codexCliSwitch";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type {
   ProviderInstanceConfig,

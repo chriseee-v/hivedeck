@@ -1,10 +1,10 @@
 // @ts-nocheck
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
-import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { useAtomValue } from "@effect/atom-react";
 import { connectionStatusTitle } from "@/vendor/t3code-app/packages/client-runtime/src/connection";
-import { isServerConfigPending } from "@/vendor/t3code-app/packages/client-runtime/src/state/shared-settings";
-import { scheduledTaskDestinationRows } from "@/vendor/t3code-app/packages/client-runtime/src/scheduled-task-destination";
+import { isServerConfigPending } from "@/vendor/t3code-app/packages/client-runtime/src/state/sharedSettings";
+import { scheduledTaskDestinationRows } from "@/vendor/t3code-app/packages/client-runtime/src/scheduledTaskDestination";
 import type { EnvironmentThreadShell } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import {
@@ -62,23 +62,23 @@ import {
   webhookFilterDraftsChanged,
   type WebhookFilterDraft,
   cannotInheritWebhookSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/scheduled-task-webhook";
+} from "@/vendor/t3code-app/packages/client-runtime/src/scheduledTaskWebhook";
 import {
   nextLocalHour,
   scheduledRunAtDraft,
   scheduleTimeZoneLabel,
-} from "@/vendor/t3code-app/packages/client-runtime/src/scheduled-task-time-zone";
-import { scheduledTaskDefaultModel } from "@/vendor/t3code-app/packages/client-runtime/src/scheduled-task-model";
+} from "@/vendor/t3code-app/packages/client-runtime/src/scheduledTaskTimeZone";
+import { scheduledTaskDefaultModel } from "@/vendor/t3code-app/packages/client-runtime/src/scheduledTaskModel";
 import {
   SCHEDULED_TASK_TEMPLATES,
   scheduledTaskGateScriptExample,
   type ScheduledTaskTemplate,
-} from "@/vendor/t3code-app/packages/client-runtime/src/scheduled-task-templates";
-import { scheduledTaskWorktreeBaseRef } from "@/vendor/t3code-app/packages/client-runtime/src/scheduled-task-worktree";
+} from "@/vendor/t3code-app/packages/client-runtime/src/scheduledTaskTemplates";
+import { scheduledTaskWorktreeBaseRef } from "@/vendor/t3code-app/packages/client-runtime/src/scheduledTaskWorktree";
 import {
   SCHEDULED_TASK_SEND_MODE_COPY,
   SCHEDULED_TASK_SEND_MODES,
-} from "@/vendor/t3code-app/packages/client-runtime/src/scheduled-task-send-mode";
+} from "@/vendor/t3code-app/packages/client-runtime/src/scheduledTaskSendMode";
 import {
   isAtomCommandInterrupted,
   atomCommandFailureMessage,
@@ -102,7 +102,7 @@ import { getCustomModelOptionsByInstance, selectsPlanAgent } from "../../modelSe
 import { providerInstanceEntriesFor } from "../../providerInstances";
 import { usePrimaryCloudLinkState } from "../../cloud/cloudLinkState";
 import { requestConfirmDialog } from "../../confirmDialog";
-import { webhookAddress } from "@/vendor/t3code-app/packages/client-runtime/src/webhook-address";
+import { webhookAddress } from "@/vendor/t3code-app/packages/client-runtime/src/webhookAddress";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { ScheduledRelativeLabel } from "./ScheduledRelativeLabel";
@@ -121,7 +121,7 @@ import { buildThreadRouteParams } from "../../threadRoutes";
 import { linkedThreadRouteParams } from "../../linkedThreadSurface";
 import { useLinkedThreadOpen } from "../../state/linkedThreadView";
 import { useThreadTitle } from "../../state/threadTitles";
-import { threadReferenceRef } from "@/vendor/t3code-app/packages/client-runtime/src/thread-origin";
+import { threadReferenceRef } from "@/vendor/t3code-app/packages/client-runtime/src/threadOrigin";
 import { scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import { environmentAtomList, environmentIdsKey } from "../../state/environmentAtomList";
 import { usePaginatedBranches, useThreadSearch } from "../../state/queries";

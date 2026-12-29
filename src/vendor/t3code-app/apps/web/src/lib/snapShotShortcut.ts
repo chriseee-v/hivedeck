@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { canWhenClauseMatch } from "@/vendor/t3code-app/packages/client-runtime/src/keybinding-when";
+import { canWhenClauseMatch } from "@/vendor/t3code-app/packages/client-runtime/src/keybindingWhen";
 import type { KeybindingShortcut, KeybindingWhenNode } from "@/vendor/t3code-app/packages/contracts/src/keybindings";
 import {
   isModifierPairShortcut,

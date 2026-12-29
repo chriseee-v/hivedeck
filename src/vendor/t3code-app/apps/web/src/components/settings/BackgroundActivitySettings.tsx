@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { backgroundActivityOverrideSettings } from "@/vendor/t3code-app/packages/client-runtime/src/provider-advanced";
+import { backgroundActivityOverrideSettings } from "@/vendor/t3code-app/packages/client-runtime/src/providerAdvanced";
 import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
 import { SettingsIcon } from "lucide-react";
 import { msg, plural, T, useGT, useMessages, type Msg } from "gt-react";

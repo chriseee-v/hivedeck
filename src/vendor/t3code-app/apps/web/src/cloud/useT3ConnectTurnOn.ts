@@ -7,7 +7,7 @@ import { useManagedPolicy } from "../state/managedPolicy";
 import { useEnvironmentCanConfigureRelay, useEnvironmentScope } from "../state/session";
 import { useCloudLinkState } from "./cloudLinkState";
 import { hasCloudPublicConfig } from "./publicConfig";
-import { resolveT3ConnectTurnOn } from "@/vendor/t3code-app/packages/client-runtime/src/t3-connect-state";
+import { resolveT3ConnectTurnOn } from "@/vendor/t3code-app/packages/client-runtime/src/t3ConnectState";
 
 /** Whether this client can turn on T3 Connect for `environmentId`, and if not, why. */
 export function useT3ConnectTurnOn(environmentId: EnvironmentId | null) {

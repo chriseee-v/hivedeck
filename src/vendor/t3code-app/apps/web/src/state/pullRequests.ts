@@ -1,13 +1,13 @@
 // @ts-nocheck
-import { findProjectOnChangeRequestHost } from "@/vendor/t3code-app/packages/client-runtime/src/change-request-links";
+import { findProjectOnChangeRequestHost } from "@/vendor/t3code-app/packages/client-runtime/src/changeRequestLinks";
 import {
   mergePullRequestLists,
   type MergedPullRequestList,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-list-merge";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestListMerge";
 import type { EnvironmentProject } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
 import { scopeProjectRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import {
   applyPullRequestSummaryEdits,
   acceptsObservedMergeability,
@@ -19,7 +19,7 @@ import {
   pullRequestPendingEditsFor,
   pullRequestHostAnswer,
   type PullRequestPendingEdit,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/pull-requests";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/pullRequests";
 import { isAwaitingAnswer } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 
 export { newestPullRequestSummary };
@@ -44,7 +44,7 @@ import {
   resolveThreadPullRequestBadge,
   threadPullRequestKeyOf,
   visibleThreadPullRequests,
-} from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-requests";
+} from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequests";
 import { useMessages } from "gt-react";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";

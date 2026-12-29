@@ -3,7 +3,7 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   hasSignedInAccount,
   MULTIPLE_ACCOUNTS_FAQ_URL,
-} from "@/vendor/t3code-app/packages/client-runtime/src/new-provider";
+} from "@/vendor/t3code-app/packages/client-runtime/src/newProvider";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ProviderDriverKind } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import { T, Var } from "gt-react";

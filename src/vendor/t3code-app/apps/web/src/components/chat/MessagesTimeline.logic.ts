@@ -6,12 +6,12 @@ import {
   selectSupersededTurnFoldUpdateIds,
   turnItemFoldReplyEntry,
   type TurnFoldReplyEntry,
-} from "@/vendor/t3code-app/packages/client-runtime/src/turn-fold-replies";
+} from "@/vendor/t3code-app/packages/client-runtime/src/turnFoldReplies";
 import {
   worktreeSetupAgentStarted,
   worktreeSetupSettledTurn,
-} from "@/vendor/t3code-app/packages/client-runtime/src/worktree-setup";
-import { resolveUserMessagePresentation } from "@/vendor/t3code-app/packages/client-runtime/src/user-message";
+} from "@/vendor/t3code-app/packages/client-runtime/src/worktreeSetup";
+import { resolveUserMessagePresentation } from "@/vendor/t3code-app/packages/client-runtime/src/userMessage";
 import {
   isLiveSubagentTurnItem,
   countLiveSubagentTurnItems,
@@ -25,14 +25,14 @@ import { claudeResumeCompactionAge } from "@/vendor/t3code-app/packages/shared/s
 import {
   IDLE_COMPACTING_LABELS,
   IDLE_COMPACTION_TITLES,
-} from "@/vendor/t3code-app/packages/client-runtime/src/user-message";
-import type { CutOffRun } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-history-merge";
+} from "@/vendor/t3code-app/packages/client-runtime/src/userMessage";
+import type { CutOffRun } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadHistoryMerge";
 import type { HandoffTimelineRun } from "@/vendor/t3code-app/packages/client-runtime/src/handoff";
 import { renderCodexDirectivesForCopy } from "@/vendor/t3code-app/apps/web/src/markdown/markdownText";
 import {
   commandDisplayText,
   commandProgramName,
-} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/command-label";
+} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/commandLabel";
 import {
   commandlessCommandLabel,
   workEntryCommandDescription,

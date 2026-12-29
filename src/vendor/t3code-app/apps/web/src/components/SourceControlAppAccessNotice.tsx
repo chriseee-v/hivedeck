@@ -3,7 +3,7 @@ import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/b
 import {
   readHostCredentialSettings,
   sourceControlClients,
-} from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { ExternalLinkIcon } from "lucide-react";
 import { T, Var } from "gt-react";
 

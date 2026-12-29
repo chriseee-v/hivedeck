@@ -23,7 +23,7 @@ import type { ResolvedKeybindingsConfig } from "@/vendor/t3code-app/packages/con
 import type { PreviewSessionSnapshot } from "@/vendor/t3code-app/packages/contracts/src/preview";
 import type { PullRequestState } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
 import { getTerminalLabel } from "@/vendor/t3code-app/packages/shared/src/terminalLabelsCopy";
-import { formatSubagentDisplayTitle } from "@/vendor/t3code-app/packages/client-runtime/src/state/subagent-display";
+import { formatSubagentDisplayTitle } from "@/vendor/t3code-app/packages/client-runtime/src/state/subagentDisplay";
 import { closestCenter, DndContext, type DragEndEvent, useSensor, useSensors } from "@dnd-kit/core";
 import { restrictToFirstScrollableAncestor, restrictToHorizontalAxis } from "@dnd-kit/modifiers";
 import {

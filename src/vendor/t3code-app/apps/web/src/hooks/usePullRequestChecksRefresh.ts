@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { pullRequestChecksRefreshIntervalMs } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-checks";
+import { pullRequestChecksRefreshIntervalMs } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestChecks";
 import type { PullRequestCheck } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
 
 import { useLiveRefresh } from "./useLiveRefresh";

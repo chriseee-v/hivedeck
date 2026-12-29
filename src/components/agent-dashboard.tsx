@@ -72,6 +72,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import CorbelLanding from "@/features/landing/corbel-landing";
 import { T3ThreadPane } from "@/features/chat/t3-thread-pane";
+import { T3ChatView } from "@/features/chat/t3-chat";
 import { NerveFullApp } from "@/features/automations/nerve-app";
 import { ODFullApp } from "@/features/design/od-app";
 import { ElectronBrowser } from "@/features/browser/electron-browser";
@@ -1102,191 +1103,17 @@ export function AgentDashboard() {
 
       {view === "chat" && (
         <>
-          <ChannelSidebar
-            channels={channels}
-            activeChannelId={activeId}
-            agents={agents}
-            channelQuery={channelQuery}
-            onChannelQueryChange={setChannelQuery}
-            onSelectChannel={selectChannel}
-            onNewChannel={() => setNewChannelOpen(true)}
-            onOpenAgents={() => setSidePanel("agents")}
-          />
-
           <main className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b px-4 sm:px-5">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-channel-active text-primary">
-              {activeChannel.isPrivate ? <Lock className="size-5" /> : <Hash className="size-5" />}
-            </span>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h1 className="truncate text-[15px] font-semibold">#{activeChannel.name}</h1>
-                <button
-                  type="button"
-                  onClick={() => setSidePanel("details")}
-                  className="hidden items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground sm:flex"
-                >
-                  <Users className="size-3.5" />
-                  {activeChannel.members}
-                </button>
-              </div>
-              <p className="hidden truncate text-[11px] text-muted-foreground sm:block">{activeChannel.description}</p>
-            </div>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-0.5">
-            <div className="mr-2 hidden items-center -space-x-1.5 xl:flex">
-              <Avatar initials="MC" tone="pink" size="sm" className="border-2 border-background" />
-              <Avatar initials="AR" tone="blue" size="sm" className="border-2 border-background" />
-              <Avatar initials="JL" tone="amber" size="sm" className="border-2 border-background" />
-            </div>
-            <IconButton
-              label="Search messages"
-              active={searchOpen}
-              onClick={() => {
-                setSearchOpen((current) => !current);
-                if (searchOpen) setMessageQuery("");
-              }}
-            >
-              <Search className="size-4.5" />
-            </IconButton>
-            <IconButton label={starred ? "Unstar channel" : "Star channel"} active={starred} onClick={toggleStar}>
-              <Star className={cn("size-4.5", starred && "fill-current")} />
-            </IconButton>
-            <button
-              type="button"
-              onClick={() => {
-                setThreadsOpen((v) => !v);
-                setSidePanel(null);
-              }}
-              aria-pressed={threadsOpen}
-              className={cn(
-                "mr-1 hidden h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-primary transition-colors hover:bg-primary/10 md:flex",
-                threadsOpen && "bg-primary/10",
-              )}
-            >
-              <PanelRight className="size-4" />
-              Threads
-              {runningNow > 0 && (
-                <span className="rounded-full bg-success px-1.5 py-px text-[9px] font-bold text-white">
-                  {runningNow}
-                </span>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSidePanel(sidePanel === "agents" ? null : "agents")}
-              className={cn(
-                "mr-1 hidden h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-primary transition-colors hover:bg-primary/10 md:flex",
-                sidePanel === "agents" && "bg-primary/10",
-              )}
-            >
-              <Bot className="size-4" />
-              Agents
-            </button>
-            <ChannelMenu
-              open={channelMenuOpen}
-              onOpenChange={setChannelMenuOpen}
-              starred={starred}
-              muted={muted}
-              onViewDetails={() => setSidePanel("details")}
-              onCopyLink={() => void copyChannelLink()}
-              onMarkRead={markAsRead}
-              onToggleStar={toggleStar}
-              onToggleMute={toggleMute}
-              onManageAgents={() => setSidePanel("agents")}
-              onSettings={() => toast.info("Channel settings will be available with your live workspace.")}
+            <T3ChatView
+              threadsApi={threadsApi}
+              activeThreadId={activeThreadId}
+              onSelectThread={setActiveThreadId}
+              threadsOpen={threadsOpen}
+              onToggleThreads={() => setThreadsOpen((v) => !v)}
+              runningNow={runningNow}
             />
-          </div>
-        </header>
-
-        {searchOpen ? (
-          <div className="flex h-12 shrink-0 items-center gap-2 border-b px-5">
-            <Search className="size-4 text-muted-foreground" />
-            <input
-              autoFocus
-              value={messageQuery}
-              onChange={(event) => setMessageQuery(event.target.value)}
-              aria-label="Search messages in this channel"
-              placeholder={`Search messages in #${activeChannel.name}`}
-              className="min-w-0 flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
-            />
-            {messageQuery ? (
-              <button type="button" onClick={() => setMessageQuery("")} className="text-xs text-muted-foreground hover:text-foreground">
-                Clear
-              </button>
-            ) : null}
-          </div>
-        ) : null}
-
-        <div className="flex min-h-0 flex-1">
-          <section aria-label={`#${activeChannel.name} conversation`} className="flex min-w-0 flex-1 flex-col">
-            <div className="min-h-0 flex-1 overflow-y-auto">
-              <div className="flex min-h-full flex-col justify-end py-4">
-                <div className="mx-5 mb-2 flex items-center gap-3 sm:mx-6">
-                  <span className="h-px flex-1 bg-border" />
-                  <span className="text-[11px] font-medium text-muted-foreground">Today</span>
-                  <span className="h-px flex-1 bg-border" />
-                </div>
-                {visibleMessages.map((message) => (
-                  <MessageItem
-                    key={message.id}
-                    message={message}
-                    onAssign={assignMessage}
-                    onResolve={resolveMessage}
-                    onReply={(author) => setDraft(`@${author} `)}
-                  />
-                ))}
-                {visibleMessages.length === 0 ? (
-                  <div className="flex flex-1 flex-col items-center justify-center px-6 py-16 text-center">
-                    <span className="flex size-12 items-center justify-center rounded-xl bg-secondary text-muted-foreground">
-                      {messageQuery ? <Search className="size-5" /> : <MessageSquare className="size-5" />}
-                    </span>
-                    <h2 className="mt-4 text-sm font-semibold">{messageQuery ? "No messages found" : "Start the conversation"}</h2>
-                    <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-                      {messageQuery
-                        ? "Try a different keyword or clear your search."
-                        : `Send the first message in #${activeChannel.name} or ask an AI agent to help.`}
-                    </p>
-                  </div>
-                ) : null}
-              </div>
-            </div>
-            <Composer
-              channelName={activeChannel.name}
-              draft={draft}
-              attachment={attachment}
-              onDraftChange={setDraft}
-              onAttachmentChange={setAttachment}
-              onSend={sendMessage}
-              onAskAI={() =>
-                askAIInThread(
-                  `@Design Critic review the latest designs in #${activeChannel.name} and summarize the next steps.`,
-                )
-              }
-            />
-          </section>
-
-          {sidePanel === "agents" ? (
-            <AgentPanel
-              agents={agents}
-              onToggle={toggleAgent}
-              onToggleAll={toggleAllAgents}
-              onConnect={() => setConnectDialogOpen(true)}
-              onClose={() => setSidePanel(null)}
-            />
-          ) : null}
-          {sidePanel === "details" ? (
-            <DetailsPanel
-              channel={activeChannel}
-              agents={agents}
-              muted={muted}
-              onToggleMute={toggleMute}
-              onClose={() => setSidePanel(null)}
-            />
-          ) : null}
-          {threadsOpen && sidePanel === null && (
+          </main>
+          {threadsOpen && (
             <T3ThreadPane
               api={threadsApi}
               open={threadsOpen}
@@ -1295,11 +1122,8 @@ export function AgentDashboard() {
               onSelectThread={setActiveThreadId}
             />
           )}
-        </div>
-          </main>
         </>
       )}
-
       <NewChannelDialog open={newChannelOpen} onOpenChange={setNewChannelOpen} onCreate={createChannel} />
       <ConnectAgentDialog open={connectDialogOpen} onOpenChange={setConnectDialogOpen} />
     </div>

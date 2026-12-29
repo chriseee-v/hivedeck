@@ -1,8 +1,8 @@
 // @ts-nocheck
 import type { PullRequestAction } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
-import { type EnvironmentPullRequestEntry } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-list-merge";
+import { type EnvironmentPullRequestEntry } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestListMerge";
 import { contextMenuSourceOf } from "../../contextMenuSource";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { T, useMessages } from "gt-react";
 import { EyeIcon, SearchIcon, type LucideIcon } from "lucide-react";
 import { PullRequestChangeBreakdownStat } from "./PullRequestChangeBreakdownStat";

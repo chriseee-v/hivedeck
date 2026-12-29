@@ -39,7 +39,7 @@ import {
   pullRequestRoutingConnectionKey,
   pullRequestRoutingPermissionFor,
 } from "@/vendor/t3code-app/packages/client-runtime/src/connection";
-import { EnvironmentQueryStore } from "@/vendor/t3code-app/packages/client-runtime/src/state/query-persistence";
+import { EnvironmentQueryStore } from "@/vendor/t3code-app/packages/client-runtime/src/state/queryPersistence";
 import { EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { VcsListRefsResult } from "@/vendor/t3code-app/packages/contracts/src/git";
 import { ServerConfig } from "@/vendor/t3code-app/packages/contracts/src/server";

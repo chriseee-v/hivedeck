@@ -36,7 +36,7 @@ import {
   toViewerSide,
 } from "../PullRequestReviewAnnotation";
 import type { PendingReviewComment } from "../pullRequestReviewStore";
-import { excerptRows, fileDiffRows, rowsToPatch } from "@/vendor/t3code-app/packages/client-runtime/src/review-guide-tour";
+import { excerptRows, fileDiffRows, rowsToPatch } from "@/vendor/t3code-app/packages/client-runtime/src/reviewGuideTour";
 import type { PullRequestCompletionScope } from "../PullRequestMarkdownTextarea";
 import { excerptLoader } from "./GuideExcerpt.logic";
 import { GuideNoteMarker } from "./GuideNotes";

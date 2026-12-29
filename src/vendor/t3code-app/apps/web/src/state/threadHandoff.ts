@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { offersLinkedEnvironments } from "@/vendor/t3code-app/packages/client-runtime/src/link-request";
+import { offersLinkedEnvironments } from "@/vendor/t3code-app/packages/client-runtime/src/linkRequest";
 import { createThreadHandoffEnvironmentAtoms } from "@/vendor/t3code-app/packages/client-runtime/src/state/peerLinks";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";

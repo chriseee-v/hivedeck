@@ -1,6 +1,6 @@
 // @ts-nocheck
 import type { OrchestrationV2FileSearchResult } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
-import { groupFileSearchResults } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/item-detail";
+import { groupFileSearchResults } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/itemDetail";
 import { splitSearchText, type SearchRange } from "@/vendor/t3code-app/packages/shared/src/paletteSearch";
 import { useGT, plural, part as gtPart } from "gt-react";
 

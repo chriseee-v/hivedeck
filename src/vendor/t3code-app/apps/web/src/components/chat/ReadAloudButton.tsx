@@ -5,7 +5,7 @@ import { Volume2Icon } from "lucide-react";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ReadAloudSettings } from "@/vendor/t3code-app/packages/contracts/src/readAloud";
 import { useClientSettings } from "../../hooks/useSettings";
-import { readAloudButtonAction } from "@/vendor/t3code-app/packages/client-runtime/src/read-aloud";
+import { readAloudButtonAction } from "@/vendor/t3code-app/packages/client-runtime/src/readAloud";
 import { readAloudController, warmReadAloud } from "../../speech/readAloud";
 import { Button } from "../ui/button";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";

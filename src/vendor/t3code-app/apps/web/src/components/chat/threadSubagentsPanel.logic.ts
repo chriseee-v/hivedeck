@@ -7,8 +7,8 @@ import {
   resolveShellReconciledSubagentTiming,
   type OverviewSubagentStopTarget,
   type SubagentShellTimingSource,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-subagents";
-import { resolveActiveThreadRun } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-workflows";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSubagents";
+import { resolveActiveThreadRun } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadWorkflows";
 import type { NodeId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import {
   isOrchestrationV2WorkActive,

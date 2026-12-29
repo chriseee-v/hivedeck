@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /** A synchronous, borrowed frame. The producer releases its source after present returns. */
 export interface DeviceFrameSink {
   readonly present: (source: CanvasImageSource, width: number, height: number) => boolean;

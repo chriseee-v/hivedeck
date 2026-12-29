@@ -1,5 +1,5 @@
 // @ts-nocheck
-import type { DuoPose } from "@/vendor/t3code-app/packages/client-runtime/src/device/duo-control";
+import type { DuoPose } from "@/vendor/t3code-app/packages/client-runtime/src/device/duoControl";
 import { cn } from "@/vendor/t3code-app/apps/web/src/lib/utils";
 
 const stancePaths = {

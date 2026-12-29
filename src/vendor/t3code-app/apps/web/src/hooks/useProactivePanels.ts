@@ -3,7 +3,7 @@ import type { RunId } from "@/vendor/t3code-app/packages/contracts/src/baseSchem
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { ThreadLinkedPullRequest } from "@/vendor/t3code-app/packages/contracts/src/threadPullRequest";
 import { scopedThreadKey, scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
-import { sideThreadComposer, sideThreadKindOf } from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+import { sideThreadComposer, sideThreadKindOf } from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import { useEffect, useRef } from "react";
 import { useDiffPanelStore } from "../diffPanelStore";
 import {

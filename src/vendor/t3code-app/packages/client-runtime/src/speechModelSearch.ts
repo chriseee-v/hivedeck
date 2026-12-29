@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { EnvironmentSpeechModel } from "@/vendor/t3code-app/packages/contracts/src/speech";
 import { foldSearchText } from "@/vendor/t3code-app/packages/shared/src/path";
 

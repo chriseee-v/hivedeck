@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { resolveAccessEnvironmentId } from "@/vendor/t3code-app/packages/client-runtime/src/environment-access";
+import { resolveAccessEnvironmentId } from "@/vendor/t3code-app/packages/client-runtime/src/environmentAccess";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 
 import { useEnvironments, usePrimaryEnvironmentId } from "../../state/environments";

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { EditorState } from "@tiptap/pm/state";
 
 export type ComposerEditorMode = "rich" | "plain" | "literal";

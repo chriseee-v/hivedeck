@@ -16,7 +16,7 @@ import {
   matchingPullRequestLabels,
   selectionChanges,
   toggleSelection,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-selection";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestSelection";
 
 import { textDirection } from "@/vendor/t3code-app/apps/web/src/textDirection";
 import { toastManager } from "../ui/toast";

@@ -6,7 +6,7 @@ import {
   type PendingSubagentRequest,
   presentThreadShell,
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/models";
-import { resolveThreadAlertKinds } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-alert-kinds";
+import { resolveThreadAlertKinds } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadAlertKinds";
 import { isShownUnderParent } from "@/vendor/t3code-app/packages/client-runtime/src/state/threads";
 import type { AnyRouter } from "@tanstack/react-router";
 import { parseThreadKey, threadKey } from "@/vendor/t3code-app/packages/client-runtime/src/state/entities";
@@ -42,7 +42,7 @@ import { resolveBackgroundThreadRequest } from "./backgroundThreadAnnouncement";
 import {
   resolveThreadListStatus,
   type ThreadListStatus,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-status";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadStatus";
 import {
   createThreadNotificationGate,
   isSnoozedForNotification,
@@ -51,8 +51,8 @@ import {
 } from "./ThreadNotificationCoordinator.logic";
 import { isThreadPoppedOut, isThreadPopoutFocused, revealThreadPopout } from "../threadPopoutStore";
 import { toastManager } from "./ui/toast";
-import { hasUnseenPermissionDenial } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
-import { selectProjectGroupingSettings } from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+import { hasUnseenPermissionDenial } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
+import { selectProjectGroupingSettings } from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import {
   buildSidebarProjectSnapshots,
   resolveSidebarProjectScope,

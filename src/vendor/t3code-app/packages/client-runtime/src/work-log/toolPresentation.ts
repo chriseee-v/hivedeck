@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { viewedImagePreviewPath } from "@/vendor/t3code-app/packages/shared/src/mediaPreview";
 import { COMPUTER_USE_TOOL_SOURCE, dynamicToolSurface } from "@/vendor/t3code-app/packages/shared/src/toolActivity";
 import type {

@@ -5,7 +5,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
-import { readFilePreviewSize } from "@/vendor/t3code-app/packages/client-runtime/src/file-preview";
+import { readFilePreviewSize } from "@/vendor/t3code-app/packages/client-runtime/src/filePreview";
 import { formatAttachmentSize } from "@/vendor/t3code-app/packages/client-runtime/src/state/attachments";
 import { resolveEventKeys } from "@/vendor/t3code-app/packages/shared/src/keybindingMatching";
 

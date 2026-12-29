@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export const normalizeHostname = (host: string): string => {
   const name = host.toLowerCase().replace(/^\[|\]$/g, "");
   // `/\.+$/` is quadratic on a long run of dots that doesn't end the host.

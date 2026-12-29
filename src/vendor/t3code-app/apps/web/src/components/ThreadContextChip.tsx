@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { useAtomValue } from "@effect/atom-react";
-import { selectProjectGroupingSettings } from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+import { selectProjectGroupingSettings } from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import { scopeProjectRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import type { EnvironmentThreadShell } from "@/vendor/t3code-app/packages/client-runtime/src/state/models";
 import type { ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";

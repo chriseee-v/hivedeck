@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 let segmenter: Intl.Segmenter | undefined;
 
 const isSinhalaConsonant = (code: number) => code >= 0x0d9a && code <= 0x0dc6;

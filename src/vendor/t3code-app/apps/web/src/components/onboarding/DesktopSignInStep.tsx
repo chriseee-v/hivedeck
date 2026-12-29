@@ -2,7 +2,7 @@
 import type { Clerk } from "@clerk/clerk-js";
 import { passkeys } from "@clerk/electron/passkeys";
 import { useAuth, useClerk } from "@clerk/react";
-import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import * as Schema from "effect/Schema";
 import { T, useGT } from "gt-react";
 import { FingerprintPatternIcon, MailIcon } from "lucide-react";

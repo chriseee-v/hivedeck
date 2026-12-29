@@ -30,7 +30,7 @@ import { useClientSettings, usePrimarySettings } from "../../hooks/useSettings";
 import { useNowMinute } from "../../hooks/useNowMinute";
 import { EMPTY_SERVER_PROVIDERS, serverEnvironment } from "../../state/server";
 import { useEnvironmentScope } from "../../state/session";
-import type { ContextWindowSnapshot } from "@/vendor/t3code-app/packages/client-runtime/src/state/context-window";
+import type { ContextWindowSnapshot } from "@/vendor/t3code-app/packages/client-runtime/src/state/contextWindow";
 import { resolveProvidersForCwd } from "@/vendor/t3code-app/packages/client-runtime/src/providerSkills";
 import { useFormattingLocale } from "../../i18n/I18nProvider";
 import { formatContextWindowTokens } from "../../lib/contextWindow";

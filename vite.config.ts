@@ -7,6 +7,8 @@
 // the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import { fileURLToPath } from "node:url";
+
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
@@ -14,5 +16,26 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+  },
+  vite: {
+    resolve: {
+      // Vendored T3 web app deep-imports Pierre subpaths that its packages
+      // only expose via upstream pnpm patches / tsconfig paths. Alias them
+      // to the dist files directly (same targets as upstream).
+      alias: [
+        {
+          find: /^@pierre\/diffs\/utils\/(.*)$/,
+          replacement: fileURLToPath(new URL("./node_modules/@pierre/diffs/dist/utils", import.meta.url)) + "/$1",
+        },
+        {
+          find: /^@pierre\/words\/core$/,
+          replacement: fileURLToPath(new URL("./node_modules/@pierre/words/dist/core.js", import.meta.url)),
+        },
+        {
+          find: /^@pierre\/words\/wasm$/,
+          replacement: fileURLToPath(new URL("./node_modules/@pierre/words/dist/words.wasm.mjs", import.meta.url)),
+        },
+      ],
+    },
   },
 });

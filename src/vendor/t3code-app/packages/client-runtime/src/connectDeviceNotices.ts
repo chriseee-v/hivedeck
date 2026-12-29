@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { AuthConnectDevice } from "@/vendor/t3code-app/packages/contracts/src/auth";
 
 /**

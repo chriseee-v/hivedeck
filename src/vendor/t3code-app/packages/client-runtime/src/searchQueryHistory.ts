@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export function rememberSearchQuery(history: ReadonlyArray<string>, value: string) {
   const query = value.trim();
   return query.length === 0

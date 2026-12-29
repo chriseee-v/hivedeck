@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ClientConnectionMethod, EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { EnvironmentAuthInvalidError } from "@/vendor/t3code-app/packages/contracts/src/environmentHttp";
 import type { RelayProtectedError } from "@/vendor/t3code-app/packages/contracts/src/relay";

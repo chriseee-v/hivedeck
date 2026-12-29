@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { isLocalEditorFileUrl, LOCAL_FILE_LINK_SCHEMES } from "@/vendor/t3code-app/packages/contracts/src/editor";
 import type { Root } from "hast";
 import { defaultSchema, sanitize, type Schema } from "hast-util-sanitize";

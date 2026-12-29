@@ -1,5 +1,5 @@
 // @ts-nocheck
-import type { CommandOutputView } from "@/vendor/t3code-app/packages/client-runtime/src/state/command-output";
+import type { CommandOutputView } from "@/vendor/t3code-app/packages/client-runtime/src/state/commandOutput";
 import type { EnvironmentId, ThreadId, TurnItemId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { TERMINAL_PALETTES, terminalOutputSpans } from "@/vendor/t3code-app/packages/shared/src/terminalOutput";
 import { useAtomValue } from "@effect/atom-react";

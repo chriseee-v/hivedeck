@@ -22,7 +22,7 @@ import {
   withOption,
   withOptionPreset,
   withoutOption,
-} from "@/vendor/t3code-app/packages/client-runtime/src/custom-model-editor";
+} from "@/vendor/t3code-app/packages/client-runtime/src/customModelEditor";
 import type { CustomModelDefinition } from "@/vendor/t3code-app/packages/shared/src/model";
 
 import { Button } from "../ui/button";

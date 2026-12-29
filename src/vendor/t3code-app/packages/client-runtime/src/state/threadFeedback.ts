@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { thrownErrorMessage } from "../errors/translatable.ts";
 import { MessageId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ProviderUploadFeedbackResult } from "@/vendor/t3code-app/packages/contracts/src/provider";

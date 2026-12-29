@@ -6,14 +6,14 @@ import {
   hostReviewerQuery,
   reviewerCandidateView,
   type ReviewerTruncation,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-reviewers";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestReviewers";
 import {
   emptySelection,
   isSelected,
   changeBatches,
   selectionChanges,
   toggleSelection,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-selection";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestSelection";
 import { CheckIcon, UserPlusIcon } from "lucide-react";
 import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";

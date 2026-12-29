@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { getFiletypeFromFileName } from "@pierre/diffs/utils/getFiletypeFromFileName";
 import type { DiffsStreamTokenizer, ThemedToken } from "@pierre/diffs";
-import type { FileReadExcerpt } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/item-detail";
+import type { FileReadExcerpt } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/itemDetail";
 import { startTransition, useState } from "react";
 
 import { useRenderedAppearance } from "../../hooks/useTheme";

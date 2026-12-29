@@ -56,7 +56,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
-import { mediaFileReference } from "@/vendor/t3code-app/packages/client-runtime/src/media-reference";
+import { mediaFileReference } from "@/vendor/t3code-app/packages/client-runtime/src/mediaReference";
 import { FolderTree, Globe2, WrapTextIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import {

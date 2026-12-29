@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /**
  * The machine triage runs on: the one on screen, else the primary if it is
  * connected and supports triage, else the first connected machine that does.

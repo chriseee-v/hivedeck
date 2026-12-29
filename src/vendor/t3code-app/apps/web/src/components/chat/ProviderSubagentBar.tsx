@@ -3,7 +3,7 @@ import { toServerClock } from "@/vendor/t3code-app/packages/client-runtime/src/c
 import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-execution";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadExecution";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { isOrchestrationV2WorkActive } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
 import { T, useGT, useMessages } from "gt-react";

@@ -14,7 +14,7 @@ import {
   findPromptLinkPullRequestThread,
   pickPromptLinkPullRequestThread,
   resolvePromptLinkModelSelection,
-} from "@/vendor/t3code-app/packages/client-runtime/src/prompt-links";
+} from "@/vendor/t3code-app/packages/client-runtime/src/promptLinks";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

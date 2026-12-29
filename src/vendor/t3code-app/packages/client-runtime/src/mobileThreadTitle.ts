@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { graphemeCutIndex } from "@/vendor/t3code-app/packages/shared/src/String";
 
 // With a title menu UIKit moves the whole trailing group into More before it

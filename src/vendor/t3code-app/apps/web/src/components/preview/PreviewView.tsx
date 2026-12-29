@@ -22,7 +22,7 @@ import {
   PREVIEW_ZOOM_LEVELS,
   type PreviewAdjustInput,
 } from "@/vendor/t3code-app/packages/contracts/src/preview";
-import { previewStreamDownloadUrl } from "@/vendor/t3code-app/packages/client-runtime/src/preview/server-browser-stream";
+import { previewStreamDownloadUrl } from "@/vendor/t3code-app/packages/client-runtime/src/preview/serverBrowserStream";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

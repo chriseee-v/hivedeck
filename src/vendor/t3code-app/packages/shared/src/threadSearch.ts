@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // A typed straight apostrophe or double quote finds a curly one: iOS keyboards type "’" and "“”".
 const FOLDABLE_CHARACTER = /[ς‘’“”]/;
 const foldCharacters = (text: string) =>

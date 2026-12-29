@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // Coordinates in the original 640 × 380 illustration.
 const orbits = [
   [322, 155, 185, 44, -18],

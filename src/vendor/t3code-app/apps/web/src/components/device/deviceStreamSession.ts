@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { createCanvasFrameSink } from "@/vendor/t3code-app/packages/client-runtime/src/device/frame";
-import type { DuoControlState } from "@/vendor/t3code-app/packages/client-runtime/src/device/duo-control";
+import type { DuoControlState } from "@/vendor/t3code-app/packages/client-runtime/src/device/duoControl";
 import {
   createDeviceStreamClient,
   type DeviceScreenSize,

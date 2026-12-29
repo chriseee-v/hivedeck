@@ -1,5 +1,6 @@
 // @ts-nocheck
-import type { SpeakEmoji } from "@/vendor/t3code-app/packages/shared/src/read-aloud";
+// @ts-nocheck
+import type { SpeakEmoji } from "@/vendor/t3code-app/packages/shared/src/readAloud";
 
 const HAS_EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|⃣/u;
 // Presentation selectors and skin tones do not change an emoji's name.

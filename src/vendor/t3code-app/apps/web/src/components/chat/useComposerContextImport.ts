@@ -59,7 +59,7 @@ import {
 import {
   collectInlineContextIds,
   formatInlineContextReference,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import { elementContextToPreviewAnnotation } from "../../lib/elementContext";
 import { orchestrationEnvironment } from "@/vendor/t3code-app/apps/web/src/state/orchestration";
 import { pendingDraftWork } from "./pendingDraftWork";

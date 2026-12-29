@@ -5,7 +5,7 @@ import {
   isReasoningControl,
   selectableProviderOptionChoices,
   serviceTierSpeed,
-} from "@/vendor/t3code-app/packages/client-runtime/src/model-traits";
+} from "@/vendor/t3code-app/packages/client-runtime/src/modelTraits";
 import type { ProviderOptionDescriptor } from "@/vendor/t3code-app/packages/contracts/src/model";
 import type { RuntimeMode } from "@/vendor/t3code-app/packages/contracts/src/providerPolicy";
 import type { EffortDisplay } from "@/vendor/t3code-app/packages/contracts/src/settings";

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/project-entry-path";
+import { projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/projectEntryPath";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import { joinPath } from "@/vendor/t3code-app/packages/shared/src/fileLinks";
 import {

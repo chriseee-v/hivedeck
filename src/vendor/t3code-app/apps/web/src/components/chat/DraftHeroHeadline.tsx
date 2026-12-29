@@ -32,7 +32,7 @@ import {
   pickableProjectGroups,
   resolveProjectDisplayTitle,
   selectProjectGroupingSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import {
   buildSidebarProjectPickerEntries,
   projectGroupsSpanEnvironments,

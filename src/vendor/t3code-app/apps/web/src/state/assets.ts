@@ -1,5 +1,5 @@
 // @ts-nocheck
-import type { ProjectFaviconTarget } from "@/vendor/t3code-app/packages/client-runtime/src/project-favicon-cache";
+import type { ProjectFaviconTarget } from "@/vendor/t3code-app/packages/client-runtime/src/projectFaviconCache";
 import {
   createAssetEnvironmentAtoms,
   createProjectFaviconUrlAtomFamily,

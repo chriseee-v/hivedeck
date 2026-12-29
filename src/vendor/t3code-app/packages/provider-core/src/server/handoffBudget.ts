@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ChatAttachment } from "@/vendor/t3code-app/packages/contracts/src/chatAttachment";
 import type { ModelSelection } from "@/vendor/t3code-app/packages/contracts/src/modelSelection";
 import {

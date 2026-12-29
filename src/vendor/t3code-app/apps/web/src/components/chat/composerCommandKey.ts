@@ -4,7 +4,7 @@ import { type ComposerCommandItem } from "./ComposerCommandMenu";
 import {
   type ComposerDispatchMode,
   resolveComposerDispatchMode,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/composer-dispatch";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/composerDispatch";
 import { type ComposerPromptEditorHandle } from "../ComposerPromptEditorTiptap";
 import {
   type ComposerPromptHistory,
@@ -30,7 +30,7 @@ import {
   listContinuationForEnter,
   listIndentForTab,
   listOutdentForTab,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/list-continuation";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/listContinuation";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 
 const continueListForEnter = (value: string, start: number, end: number) =>

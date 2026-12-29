@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /**
  * What the surface needs from the app it runs in, passed as the surface's `host` option. Fields an
  * app leaves out get the defaults: a plain ResizeObserver, English labels and no monospace probe.

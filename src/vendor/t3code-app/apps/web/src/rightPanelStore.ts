@@ -11,8 +11,8 @@ import { persist } from "zustand/middleware";
 
 import { useClosedViewStore } from "./closedViewStore";
 import { createTabMergedStorage } from "./lib/storage";
-import type { LinkedThreadTarget } from "@/vendor/t3code-app/packages/client-runtime/src/linked-thread";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import type { LinkedThreadTarget } from "@/vendor/t3code-app/packages/client-runtime/src/linkedThread";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import {
   decodeLinkedThreadSurface,
   linkedThreadSurface,

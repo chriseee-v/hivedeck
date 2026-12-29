@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export const RTF_CHARACTERS: ReadonlyMap<string, string> = new Map([
   ["endash", "–"],
   // oxlint-disable-next-line t3code/no-em-dash-copy -- Preserve the RTF document's punctuation.

@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { useMessages, msg, useGT } from "gt-react";
-import { pastedSecretReferenceFiles } from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+import { pastedSecretReferenceFiles } from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 
 import { useLoadBalancedEnvironment } from "../../hooks/useLoadBalancedEnvironment";
@@ -29,7 +29,7 @@ import { stackedThreadToast, toastManager } from "../ui/toast";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import { useComposerDraftStore, DraftId } from "../../composerDraftStore";
 import { type EnvironmentPresentation, useEnvironmentProviders } from "../../state/environments";
 import { currentClientMetadata } from "../../connection/platform";

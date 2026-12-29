@@ -8,7 +8,7 @@ import {
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { promptLinkAppPath } from "@/vendor/t3code-app/packages/shared/src/promptLinks";
 import { readPairingAppLink, resolveRemotePairingTarget } from "@/vendor/t3code-app/packages/shared/src/remote";
 import { useRouter } from "@tanstack/react-router";

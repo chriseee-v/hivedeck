@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { threadReferenceRef } from "@/vendor/t3code-app/packages/client-runtime/src/thread-origin";
+import { threadReferenceRef } from "@/vendor/t3code-app/packages/client-runtime/src/threadOrigin";
 import type { EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { OrchestrationV2ThreadReference } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
 import { useGT } from "gt-react";

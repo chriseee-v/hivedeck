@@ -3,7 +3,7 @@ import {
   delayedStatusDeadline,
   shownDelayedStatus,
   stepDelayedStatus,
-} from "@/vendor/t3code-app/packages/client-runtime/src/delayed-status";
+} from "@/vendor/t3code-app/packages/client-runtime/src/delayedStatus";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./useDeadline";

@@ -14,7 +14,7 @@ import { shortcutLabelForCommand } from "../keybindings";
 import { announce, cancelAnnouncement } from "../lib/announce";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { primaryServerKeybindingsAtom } from "../state/server";
-import * as ThreadUndo from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-undo";
+import * as ThreadUndo from "@/vendor/t3code-app/packages/client-runtime/src/state/threadUndo";
 
 type UndoResult =
   | AtomCommandResult<unknown, unknown>

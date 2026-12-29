@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { Extension } from "@tiptap/core";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { type EditorState, Plugin, PluginKey } from "@tiptap/pm/state";

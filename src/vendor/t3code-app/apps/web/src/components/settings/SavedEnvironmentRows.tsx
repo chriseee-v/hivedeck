@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
-import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { SessionPermissions } from "./SessionPermissions";
 import {
   ChevronRightIcon,
@@ -61,12 +61,12 @@ import {
 } from "@/vendor/t3code-app/apps/web/src/versionSkew";
 import { hasCloudPublicConfig } from "@/vendor/t3code-app/apps/web/src/cloud/publicConfig";
 import { useT3ConnectTurnOn } from "@/vendor/t3code-app/apps/web/src/cloud/useT3ConnectTurnOn";
-import { accessSettingTarget, tunnelOffQuestion } from "@/vendor/t3code-app/packages/client-runtime/src/access-settings";
+import { accessSettingTarget, tunnelOffQuestion } from "@/vendor/t3code-app/packages/client-runtime/src/accessSettings";
 import { requestConfirmDialog } from "@/vendor/t3code-app/apps/web/src/confirmDialog";
 import { useAccessSettingsEnvironment } from "./AccessSettingsSection";
 import { useCloudLinkController } from "@/vendor/t3code-app/apps/web/src/cloud/useCloudLinkController";
 import { usePrimaryCloudLinkState } from "@/vendor/t3code-app/apps/web/src/cloud/cloudLinkState";
-import { t3ConnectMcpUrl } from "@/vendor/t3code-app/packages/client-runtime/src/t3-connect-state";
+import { t3ConnectMcpUrl } from "@/vendor/t3code-app/packages/client-runtime/src/t3ConnectState";
 import { useManagedTunnelUsage } from "@/vendor/t3code-app/apps/web/src/cloud/managedRelayState";
 import { useT3ConnectAccountPage } from "../clerk/T3ConnectAccountPages";
 import { TunnelLimitAlert, TunnelUsageMeter, TunnelUsageMeterSkeleton } from "../cloud/TunnelUsage";

@@ -3,7 +3,7 @@ import {
   downscalableImageMimeType,
   fitImageAttachmentSize,
   IMAGE_ATTACHMENT_MAX_EDGE,
-} from "@/vendor/t3code-app/packages/client-runtime/src/image-attachment-size";
+} from "@/vendor/t3code-app/packages/client-runtime/src/imageAttachmentSize";
 import { isHeicImage } from "@/vendor/t3code-app/packages/shared/src/image";
 import { msg } from "gt-react";
 

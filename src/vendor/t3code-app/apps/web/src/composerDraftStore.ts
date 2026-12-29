@@ -8,7 +8,7 @@ import {
   clearComposerDraftHistory,
   clearComposerDraftHistoryWhere,
   forgetComposerDraftEditorState,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/draft-history-cache";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/draftHistoryCache";
 import {
   clearPendingKeysWhere,
   hasPendingKeys,
@@ -109,7 +109,7 @@ import {
   ensureInlineContextReferences,
   formatInlineContextReference,
   removeInlineContextReference,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import {
   fileContextReference,
   previewAnnotationContextId,

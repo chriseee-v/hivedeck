@@ -8,7 +8,7 @@ import * as Schema from "effect/Schema";
 import { type M, mSource, msg } from "gt-react";
 import { refSearchMatches, sanitizeNewRefName } from "@/vendor/t3code-app/packages/shared/src/git";
 import { workspaceRelativeFilePath } from "@/vendor/t3code-app/packages/shared/src/path";
-import { toSortableTimestamp } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-sort";
+import { toSortableTimestamp } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSort";
 import type { MessageResolver } from "../i18n/messages";
 import { deriveCanInterruptRunningThread } from "../session-logic";
 export { deriveLocalBranchNameFromRemoteRef, sanitizeNewRefName } from "@/vendor/t3code-app/packages/shared/src/git";

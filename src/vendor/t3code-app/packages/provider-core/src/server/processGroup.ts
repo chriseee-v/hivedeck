@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /** `kill(0)` signals this server's group; `kill(-1)` signals every process the user owns. */
 export function signalProcessGroup(pid: number, signal: NodeJS.Signals | 0): void {
   if (!Number.isSafeInteger(pid) || pid <= 1) {

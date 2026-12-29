@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import {
   SPEECH_SYNTHESIS_MAX_TEXT,
@@ -33,7 +34,7 @@ import {
   type ReadAloudPosition,
   type ReadAloudWords,
   type SpeakMath,
-} from "@/vendor/t3code-app/packages/shared/src/read-aloud";
+} from "@/vendor/t3code-app/packages/shared/src/readAloud";
 import { prepareReadAloudEmoji } from "./readAloudEmoji.ts";
 import { mSource, msg, type M } from "gt-i18n";
 

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { PullRequestAction, PullRequestDetail } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
 
 export type PullRequestActionSubject = Pick<

@@ -2,7 +2,7 @@
 import {
   commandHighlightLanguage,
   withVisibleControlCharacters,
-} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/command-label";
+} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/commandLabel";
 import { msg, useGT, useMessages } from "gt-react";
 import { Suspense, use, useId, useState, type ReactNode } from "react";
 
@@ -16,10 +16,10 @@ import { HighlightedTokens } from "./HighlightedTokens";
 const WORD_CLASS_NAME = "[overflow-wrap:anywhere]";
 
 let embeddedScriptsModule:
-  | Promise<typeof import("@/vendor/t3code-app/packages/client-runtime/src/work-log/embedded-scripts")>
+  | Promise<typeof import("@/vendor/t3code-app/packages/client-runtime/src/work-log/embeddedScripts")>
   | undefined;
 function loadEmbeddedScripts() {
-  embeddedScriptsModule ??= import("@/vendor/t3code-app/packages/client-runtime/src/work-log/embedded-scripts");
+  embeddedScriptsModule ??= import("@/vendor/t3code-app/packages/client-runtime/src/work-log/embeddedScripts");
   return embeddedScriptsModule;
 }
 

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { isProviderInstallActive } from "@/vendor/t3code-app/packages/client-runtime/src/provider-install";
+import { isProviderInstallActive } from "@/vendor/t3code-app/packages/client-runtime/src/providerInstall";
 import type {
   ChatGptHandoffState,
   ProviderAuthState,

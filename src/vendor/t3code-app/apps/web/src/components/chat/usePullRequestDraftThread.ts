@@ -12,7 +12,7 @@ import { newDraftId, newThreadId } from "@/vendor/t3code-app/apps/web/src/lib/ut
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import { buildDraftThreadRouteParams } from "../../threadRoutes";
 import {
   type DraftCheckoutPullRequest,

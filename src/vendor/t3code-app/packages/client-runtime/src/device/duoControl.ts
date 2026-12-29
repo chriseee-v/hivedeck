@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // oxlint-disable effecttsgo/global-timers -- The stream owns this browser control queue and its timeout.
 import type { DeviceScreenSize } from "./stream.ts";
 

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { isProviderCheckPending } from "@/vendor/t3code-app/packages/client-runtime/src/state/provider-instance-display";
+import { isProviderCheckPending } from "@/vendor/t3code-app/packages/client-runtime/src/state/providerInstanceDisplay";
 import { toServerClock } from "@/vendor/t3code-app/packages/client-runtime/src/clock";
 import { deriveThreadTitleSeed } from "@/vendor/t3code-app/packages/client-runtime/src/operations";
 import { replaceComposerContextReferences } from "@/vendor/t3code-app/packages/shared/src/composerContextReferences";
@@ -42,9 +42,9 @@ import {
 import type { ServerProvider } from "@/vendor/t3code-app/packages/contracts/src/server";
 import type { ThreadLinkedPullRequest } from "@/vendor/t3code-app/packages/contracts/src/threadPullRequest";
 import type { WorktreeSetupSnapshot } from "@/vendor/t3code-app/packages/contracts/src/worktreeSetup";
-import { findRevertCheckpoint } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-checkpoints";
-import { turnChanges } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-repositories";
-import { COMPACT_COMMAND_PATTERN } from "@/vendor/t3code-app/packages/client-runtime/src/state/context-window";
+import { findRevertCheckpoint } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadCheckpoints";
+import { turnChanges } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRepositories";
+import { COMPACT_COMMAND_PATTERN } from "@/vendor/t3code-app/packages/client-runtime/src/state/contextWindow";
 import * as Option from "effect/Option";
 import type { SetStateAction } from "react";
 import {
@@ -65,7 +65,7 @@ import type {
   ThreadStructure,
   ThreadStructureRuntime,
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
-import { worktreeSetupAgentStarted } from "@/vendor/t3code-app/packages/client-runtime/src/worktree-setup";
+import { worktreeSetupAgentStarted } from "@/vendor/t3code-app/packages/client-runtime/src/worktreeSetup";
 import * as DateTime from "effect/DateTime";
 import { resolveAssetUrl } from "@/vendor/t3code-app/packages/client-runtime/src/state/assets";
 import {
@@ -104,13 +104,13 @@ import {
   formatInlineContextReference,
   removeInlineContextReference,
   stripInlineContextReferences,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import {
   previewAnnotationContextLabel,
   reviewCommentContextLabel,
   terminalContextReference,
 } from "../lib/composerContextRecords";
-import type { ComposerDispatchMode } from "@/vendor/t3code-app/packages/client-runtime/src/state/composer-dispatch";
+import type { ComposerDispatchMode } from "@/vendor/t3code-app/packages/client-runtime/src/state/composerDispatch";
 import type { DraftThreadEnvMode } from "../composerDraftStore";
 import { type ComposerSubmissionIntent } from "../composer-logic";
 import type { ReviewCommentContext } from "../reviewCommentContext";
@@ -377,7 +377,7 @@ export {
   holdWorktreeSetupSnapshot,
   resolveVisibleWorktreeSetup,
   type HeldWorktreeSetup,
-} from "@/vendor/t3code-app/packages/client-runtime/src/worktree-setup";
+} from "@/vendor/t3code-app/packages/client-runtime/src/worktreeSetup";
 
 export function resolveWorktreeSetupProgress(input: {
   threadId: ThreadId;
@@ -1320,7 +1320,7 @@ export function mergeDirectPreviewAnnotation(input: {
   return { images, previewAnnotations };
 }
 
-export { isThreadWokeUnseen } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+export { isThreadWokeUnseen } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 
 export function formatOutgoingPrompt(params: {
   provider: ProviderDriverKind;

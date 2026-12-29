@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { ProviderDriverKind, ProviderInstanceId } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import type { ProviderDriverCreateInput } from "./driver.ts";
 export type { ProviderDriverCreateInput as ProviderAdapterDriverCreateInput } from "./driver.ts";

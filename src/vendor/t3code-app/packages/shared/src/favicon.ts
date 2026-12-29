@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { isPublicFaviconHost } from "./hostClassification.ts";
 
 function faviconUrlForPage(rawUrl: string | null | undefined, _size = 32): string | null {

@@ -6,7 +6,7 @@ import {
   replaceDescriptorCurrentValue,
   selectableProviderOptionChoices,
   isReasoningSelect,
-} from "@/vendor/t3code-app/packages/client-runtime/src/model-traits";
+} from "@/vendor/t3code-app/packages/client-runtime/src/modelTraits";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@/vendor/t3code-app/packages/contracts/src/model";
 import type { ModelSelection } from "@/vendor/t3code-app/packages/contracts/src/modelSelection";

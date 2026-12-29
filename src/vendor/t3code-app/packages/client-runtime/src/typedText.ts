@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 const SMART_QUOTES: ReadonlyMap<string, string> = new Map([
   ["\u2018", "'"],
   ["\u2019", "'"],

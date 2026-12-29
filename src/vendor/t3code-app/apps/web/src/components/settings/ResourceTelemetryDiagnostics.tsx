@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
-import { isStaleProcessSignalMessage } from "@/vendor/t3code-app/packages/client-runtime/src/process-signal";
+import { isStaleProcessSignalMessage } from "@/vendor/t3code-app/packages/client-runtime/src/processSignal";
 import { ProcessSignalActions } from "./ProcessSignalActions";
 import { AuthEnvironmentMaintainScope } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { BackgroundBooleanState } from "@/vendor/t3code-app/packages/contracts/src/background";

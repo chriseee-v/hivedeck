@@ -6,11 +6,11 @@ import {
   isProviderSignedIn,
   isProviderSignInActive,
   providerNames,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-sign-in";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerSignIn";
 import {
   isProviderCheckPending,
   isProviderSnapshotHealthy,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/provider-instance-display";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/providerInstanceDisplay";
 import { useGT, useMessages } from "gt-react";
 
 import { useEnvironmentQuery } from "../../state/query";

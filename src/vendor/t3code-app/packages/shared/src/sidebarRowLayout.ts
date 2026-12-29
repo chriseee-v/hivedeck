@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export const SIDEBAR_ROW_LINES = ["top", "middle", "bottom", "hidden"] as const;
 export type SidebarRowLine = (typeof SIDEBAR_ROW_LINES)[number];
 

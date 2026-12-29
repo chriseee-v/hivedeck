@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export type RichTextMark = "bold" | "italic" | "strike" | "code";
 
 /** A line the composer draws as a divider. */

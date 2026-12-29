@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { DevicePlatform } from "@/vendor/t3code-app/packages/contracts/src/device";
 
 export interface DeviceShapeProfile {

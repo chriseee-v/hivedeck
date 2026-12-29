@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import * as Schema from "effect/Schema";
 
 /** A plain encoded failure crosses IPC and contextBridge without an arbitrary Error or stack. */

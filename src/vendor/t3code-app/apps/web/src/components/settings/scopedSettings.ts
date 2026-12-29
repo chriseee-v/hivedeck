@@ -15,11 +15,11 @@ import {
 } from "@/vendor/t3code-app/packages/contracts/src/settings";
 import type { T3ProjectFile } from "@/vendor/t3code-app/packages/contracts/src/t3ProjectFile";
 import type { EnvironmentConnectionPhase } from "@/vendor/t3code-app/packages/client-runtime/src/connection";
-import { isSettingsConfigPending } from "@/vendor/t3code-app/packages/client-runtime/src/state/shared-settings";
+import { isSettingsConfigPending } from "@/vendor/t3code-app/packages/client-runtime/src/state/sharedSettings";
 import {
   environmentWorktreeCleanupPatch,
   projectWorktreeCleanupOverride,
-} from "@/vendor/t3code-app/packages/client-runtime/src/worktree-cleanup-settings";
+} from "@/vendor/t3code-app/packages/client-runtime/src/worktreeCleanupSettings";
 import { resolveServerBackgroundActivitySettings } from "@/vendor/t3code-app/packages/shared/src/backgroundActivitySettings";
 import {
   clearProjectSettingsOverrides,

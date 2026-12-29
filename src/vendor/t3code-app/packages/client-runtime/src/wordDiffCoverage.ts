@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 const MAX_LINE_LENGTH = 1_000;
 const ASCII_ONLY = /^[\x00-\x7f]*$/;
 const NON_WHITESPACE_TOKEN = /\w+|\S/g;

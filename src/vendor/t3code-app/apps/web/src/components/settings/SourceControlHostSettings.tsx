@@ -1,6 +1,6 @@
 // @ts-nocheck
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
-import type { SourceControlDefinition } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import type { SourceControlDefinition } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import * as Equal from "effect/Equal";
 import { T } from "gt-react";
 import { useState } from "react";

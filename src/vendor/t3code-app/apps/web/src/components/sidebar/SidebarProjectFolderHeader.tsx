@@ -1,7 +1,7 @@
 // @ts-nocheck
 import type { EnvironmentThreadShell } from "@/vendor/t3code-app/packages/client-runtime/src/state/models";
 import { scopedThreadKey, scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
-import { groupIconFallbacks } from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+import { groupIconFallbacks } from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import type { ContextMenuSource } from "@/vendor/t3code-app/packages/contracts/src/ipc";
 import { ChevronDownIcon, PinIcon, PlusIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";

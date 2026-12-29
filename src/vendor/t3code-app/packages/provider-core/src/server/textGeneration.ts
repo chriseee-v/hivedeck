@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ChatAttachment } from "@/vendor/t3code-app/packages/contracts/src/chatAttachment";
 import type { TextGenerationError } from "@/vendor/t3code-app/packages/contracts/src/git";

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /** Shared ranking keeps command palettes and MCP thread search consistent across surfaces. */
 
 import type { OrchestrationV2ThreadOpens } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";

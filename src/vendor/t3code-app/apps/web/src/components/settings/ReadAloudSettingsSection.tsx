@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { resolveEnvironmentMachineKind } from "@/vendor/t3code-app/packages/contracts/src/server";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
-import { speechLanguageLabel } from "@/vendor/t3code-app/packages/client-runtime/src/speech-model-search";
+import { speechLanguageLabel } from "@/vendor/t3code-app/packages/client-runtime/src/speechModelSearch";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { plural, part, T, useGT, useLocale, Var } from "gt-react";
 import * as Option from "effect/Option";

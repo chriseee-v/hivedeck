@@ -2,7 +2,7 @@
 import { RefreshIcon } from "@/vendor/t3code-app/apps/web/src/components/ui/refresh-icon";
 import { Spinner } from "@/vendor/t3code-app/apps/web/src/components/ui/spinner";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
-import { projectEntryPath, projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/project-entry-path";
+import { projectEntryPath, projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/projectEntryPath";
 import { ArrowLeftIcon, ChevronRightIcon } from "lucide-react";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";

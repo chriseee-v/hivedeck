@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export const BUILT_IN_THEME_IDS = ["t3-chat", "grove", "ocean", "ember", "iris"] as const;
 
 export const MOBILE_DEFAULT_THEME_ID = "t3-code";

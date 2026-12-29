@@ -5,7 +5,7 @@ import {
   resolveV2ItemSupport,
   v2ItemSupportEqual,
   type V2ItemSupport,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/item-support";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/itemSupport";
 import type { EnvironmentId, ThreadId, TurnItemId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import * as Atom from "effect/reactivity/Atom";

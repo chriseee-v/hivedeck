@@ -1,12 +1,12 @@
 // @ts-nocheck
 import { TimelinePendingApprovalRow } from "./TimelinePendingApprovalRow";
-import { workEntryIconName } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/entry-icon";
+import { workEntryIconName } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/entryIcon";
 import { WorkLogDetails, WorkLogRow } from "./WorkLog";
 import {
   getQuestionAnswerHistory,
   getQuestionTextPreview,
   userInputRequestQuestions,
-} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/user-input";
+} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/userInput";
 import type { EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import {
   ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
@@ -14,10 +14,10 @@ import {
   type OrchestrationV2TurnItem,
 } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
 import { scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
-import { splitThreadNames } from "@/vendor/t3code-app/packages/client-runtime/src/thread-origin";
+import { splitThreadNames } from "@/vendor/t3code-app/packages/client-runtime/src/threadOrigin";
 import { useSyncLayout } from "@legendapp/list/react";
 import { Link } from "@tanstack/react-router";
-import { notificationChildThreadId } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-execution";
+import { notificationChildThreadId } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadExecution";
 import {
   resolveViewedImageAsset,
   resolveWorkEntryToolPresentation,
@@ -31,7 +31,7 @@ import {
   threadReadTarget,
   turnItemDetailRevision,
   turnItemNeedsDetailFetch,
-} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/item-detail";
+} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/itemDetail";
 import { claudeSkillInvocation, commandNotificationLabel } from "@/vendor/t3code-app/packages/shared/src/toolActivity";
 import { msg, T, useGT, useMessages, Var, select, part } from "gt-react";
 import { memo, use, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
@@ -56,7 +56,7 @@ import {
   XIcon,
   RotateCcwIcon,
 } from "lucide-react";
-import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import { Button, InlineButton } from "../ui/button";
 import { SideThreadsOpenContext, useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
 import { useAssetUrls } from "../../assets/assetUrls";

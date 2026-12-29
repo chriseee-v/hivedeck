@@ -5,7 +5,7 @@ import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src
 import {
   pullRequestLinkProject,
   resolveLinkPullRequestInput,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-link-input";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestLinkInput";
 import { scopedThreadKey } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import { useAtomValue } from "@effect/atom-react";
 import { settlePromise, squashAtomCommandFailure } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";

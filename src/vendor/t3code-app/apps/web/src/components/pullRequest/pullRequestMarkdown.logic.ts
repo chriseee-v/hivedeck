@@ -1,12 +1,12 @@
 // @ts-nocheck
-import { changeRequestReferenceAutolinker } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-references";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { changeRequestReferenceAutolinker } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestReferences";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import type { Nodes } from "hast";
 
 import {
   splitPullRequestBody as splitBody,
   type PullRequestBodySegment as BodySegment,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-markdown";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestMarkdown";
 import {
   markdownFootnoteCitations,
   markdownFootnoteLabels,

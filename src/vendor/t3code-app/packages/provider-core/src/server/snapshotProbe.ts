@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { CustomModelSetting, ModelCapabilities } from "@/vendor/t3code-app/packages/contracts/src/model";
 import type { ProviderDriverKind } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import type { RuntimeMode } from "@/vendor/t3code-app/packages/contracts/src/providerPolicy";

@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { useAtomCommand } from "@/vendor/t3code-app/apps/web/src/state/use-atom-command";
-import { type EnvironmentPullRequestEntry } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-list-merge";
+import { type EnvironmentPullRequestEntry } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestListMerge";
 import { scopeProjectRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import {
   isAtomCommandInterrupted,
@@ -21,14 +21,14 @@ import { flushSync } from "react-dom";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { resolveProjectSettings } from "@/vendor/t3code-app/packages/shared/src/projectSettings";
 import { useClientSettings, useEnvironmentSettings } from "@/vendor/t3code-app/apps/web/src/hooks/useSettings";
 import {
   deriveLogicalProjectKeyFromSettings,
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import { buildPhysicalToLogicalProjectKeyMap } from "@/vendor/t3code-app/apps/web/src/sidebarProjectGrouping";
 import { useProjects } from "@/vendor/t3code-app/apps/web/src/state/entities";
 import { usePrimaryEnvironmentId } from "@/vendor/t3code-app/apps/web/src/state/environments";

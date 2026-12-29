@@ -25,7 +25,7 @@ import { relayFailureReason } from "@/vendor/t3code-app/packages/client-runtime/
 import { useClientSettings, useClientSettingsHydrated } from "../../hooks/useSettings";
 import { useNowMinute } from "../../hooks/useNowMinute";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { formatRelativeTimeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/relative-time";
+import { formatRelativeTimeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/relativeTime";
 import { ClerkUserProfileRow } from "../clerk/ClerkUserProfilePage";
 import { DialogWindow } from "../DialogWindow";
 import {

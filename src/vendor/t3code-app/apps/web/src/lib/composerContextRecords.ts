@@ -2,7 +2,7 @@
 import {
   capitalizeTerm,
   sourceControlClients,
-} from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import type { EnvironmentId, MessageId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ChatFileAttachment, ChatImageAttachment } from "@/vendor/t3code-app/packages/contracts/src/chatAttachment";
 import {
@@ -47,7 +47,7 @@ import {
 import {
   type ComposerContextReference,
   producerIdFromComposerContextId,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import type { ComposerFileAttachment, ComposerImageAttachment } from "@/vendor/t3code-app/apps/web/src/composerDraftStore";
 import type { AttachmentUploadState } from "./attachmentUploadState";
 import {

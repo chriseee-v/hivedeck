@@ -12,7 +12,7 @@ import {
   scopedThreadKey,
 } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import { settlePromise, squashAtomCommandFailure } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
-import { canSnooze, threadWokeAt } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+import { canSnooze, threadWokeAt } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 import { threadRuntimeCanArchive } from "@/vendor/t3code-app/packages/client-runtime/src/state/models";
 import {
   AuthOrchestrationOperateScope,
@@ -73,7 +73,7 @@ import { buildThreadRouteParams, resolveThreadRouteRef } from "../threadRoutes";
 import { formatWorktreePathForDisplay, getOrphanedWorktreePathForThread } from "../worktreeCleanup";
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { useClientSettings } from "./useSettings";
-import * as ThreadUndo from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-undo";
+import * as ThreadUndo from "@/vendor/t3code-app/packages/client-runtime/src/state/threadUndo";
 import { showThreadUndoNotice } from "./showThreadUndoNotice";
 import { useAtomCommand } from "../state/use-atom-command";
 import { threadTriagePermitted, useOrchestrationCommand } from "../state/use-orchestration-command";

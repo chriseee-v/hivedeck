@@ -2,7 +2,7 @@
 import {
   managedNightlyDeniedMessage,
   managedUpdatesDenial,
-} from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+} from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { refusedUpdateReason, type ServerUpdateState } from "@/vendor/t3code-app/packages/client-runtime/src/state/server";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ServerSelfUpdateCapability } from "@/vendor/t3code-app/packages/contracts/src/environment";
@@ -12,7 +12,7 @@ import type { ProviderDriverKind } from "@/vendor/t3code-app/packages/contracts/
 import type { ServerConfig } from "@/vendor/t3code-app/packages/contracts/src/server";
 import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@/vendor/t3code-app/packages/shared/src/cliRelease";
 import { compareSemverVersions } from "@/vendor/t3code-app/packages/shared/src/semver";
-import { formatConjunctionList } from "@/vendor/t3code-app/packages/client-runtime/src/list-format";
+import { formatConjunctionList } from "@/vendor/t3code-app/packages/client-runtime/src/listFormat";
 import { getLocale, type M, mSource, msg, plural, part } from "gt-react";
 
 import type { MessageResolver } from "@/vendor/t3code-app/apps/web/src/i18n/messages";
@@ -24,7 +24,7 @@ import {
 import {
   countUpdatedProviders,
   type ProviderUpdateRunOutcome,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-update-all";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerUpdateAll";
 import type { ServerUpdateOutcome, ServerUpdateTarget } from "../ServerUpdateAction";
 
 export interface UpdateEverythingMachine {

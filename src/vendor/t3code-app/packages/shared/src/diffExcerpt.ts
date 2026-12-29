@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export interface DiffExcerptLine {
   readonly change: "context" | "add" | "delete";
   readonly oldLineNumber: number | null;

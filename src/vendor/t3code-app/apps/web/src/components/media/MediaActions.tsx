@@ -4,11 +4,11 @@ import { contextMenuSourceOf } from "../../contextMenuSource";
 import {
   formatFilePathForClipboard,
   type MediaActionId,
-} from "@/vendor/t3code-app/packages/client-runtime/src/media-actions";
+} from "@/vendor/t3code-app/packages/client-runtime/src/mediaActions";
 import {
   mediaReferenceFileName,
   type MediaReference,
-} from "@/vendor/t3code-app/packages/client-runtime/src/media-reference";
+} from "@/vendor/t3code-app/packages/client-runtime/src/mediaReference";
 import { resolveAssetUrl } from "@/vendor/t3code-app/packages/client-runtime/src/state/assets";
 import { previewFileMimeType } from "@/vendor/t3code-app/packages/client-runtime/src/state/attachments";
 import { settlePromise, squashAtomCommandFailure } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";

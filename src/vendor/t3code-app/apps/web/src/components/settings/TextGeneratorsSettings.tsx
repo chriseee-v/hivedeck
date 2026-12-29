@@ -7,8 +7,8 @@ import {
   textGeneratorDisplayName,
   textGeneratorKeyNote,
   textGeneratorKeyProblem,
-} from "@/vendor/t3code-app/packages/client-runtime/src/text-generators";
-import { secretForUrl } from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+} from "@/vendor/t3code-app/packages/client-runtime/src/textGenerators";
+import { secretForUrl } from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ProviderInstanceId } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import type { SecretReference } from "@/vendor/t3code-app/packages/contracts/src/secretReference";

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { msg } from "gt-i18n";
 import { type MarkedText, markedTextEnglish } from "../errors/translatable.ts";
 import { EnvironmentAuthInvalidError } from "@/vendor/t3code-app/packages/contracts/src/environmentHttp";

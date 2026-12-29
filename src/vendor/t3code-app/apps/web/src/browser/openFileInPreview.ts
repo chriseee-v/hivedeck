@@ -3,7 +3,7 @@ import type { AssetCreateUrlResult, AssetResource } from "@/vendor/t3code-app/pa
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { PreviewOpenInput, PreviewSessionSnapshot } from "@/vendor/t3code-app/packages/contracts/src/preview";
-import { mediaFileReference } from "@/vendor/t3code-app/packages/client-runtime/src/media-reference";
+import { mediaFileReference } from "@/vendor/t3code-app/packages/client-runtime/src/mediaReference";
 import {
   type AtomCommandResult,
   mapAtomCommandResult,

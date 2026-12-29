@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { pullRequestFilterProjects } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-project-filter";
+import { pullRequestFilterProjects } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestProjectFilter";
 import type { EnvironmentProject } from "@/vendor/t3code-app/packages/client-runtime/src/state/models";
 import type { EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { ISSUE_LIST_MAX_EXCLUDED_PROJECTS, type IssueListInput } from "@/vendor/t3code-app/packages/contracts/src/issue";

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { isManagedSettingPath } from "@/vendor/t3code-app/packages/contracts/src/managedPolicy";
 import {
   type BackgroundActivitySettings,

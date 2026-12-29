@@ -43,7 +43,7 @@ import {
 } from "../ChatView.logic";
 import type { Dispatch, RefObject } from "react";
 import type { ThreadStructureVisibleTurnItem } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
-import type { deriveThreadActivityRun } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-execution";
+import type { deriveThreadActivityRun } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadExecution";
 import type { EnvironmentThreadStatus } from "@/vendor/t3code-app/packages/client-runtime/src/state/threads";
 import type { TimelineEntry } from "../../session-logic";
 

@@ -4,12 +4,12 @@ import {
   getProviderUpdatedDescription,
   type ProviderUpdateCandidate,
   providerUpdateTargets,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-update-all";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerUpdateAll";
 import {
   getProviderRestartNotice,
   isProviderUpdateActive,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-update";
-import { formatConjunctionList } from "@/vendor/t3code-app/packages/client-runtime/src/list-format";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerUpdate";
+import { formatConjunctionList } from "@/vendor/t3code-app/packages/client-runtime/src/listFormat";
 import { PROVIDER_DISPLAY_NAMES } from "@/vendor/t3code-app/packages/contracts/src/model";
 import type { ProviderDriverKind } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import type { ServerProvider } from "@/vendor/t3code-app/packages/contracts/src/server";

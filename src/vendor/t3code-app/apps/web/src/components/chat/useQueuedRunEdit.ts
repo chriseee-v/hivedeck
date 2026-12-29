@@ -9,10 +9,10 @@ import {
   makeQueuedRunsAtom,
   queuedRunEditBlockedReason,
   withoutRemovedScreenshots,
-} from "@/vendor/t3code-app/packages/client-runtime/src/queued-run-edit";
-import type { ComposerDispatchMode } from "@/vendor/t3code-app/packages/client-runtime/src/state/composer-dispatch";
+} from "@/vendor/t3code-app/packages/client-runtime/src/queuedRunEdit";
+import type { ComposerDispatchMode } from "@/vendor/t3code-app/packages/client-runtime/src/state/composerDispatch";
 import type { ThreadStructure } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
-import { deriveThreadQueueWorkflowState } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-workflows";
+import { deriveThreadQueueWorkflowState } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadWorkflows";
 import type { EnvironmentId, MessageId, RunId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
@@ -56,7 +56,7 @@ import { asKnownContextRecord, buildMessageContext } from "../../lib/composerCon
 import {
   collectInlineContextIds,
   removeInlineContextReference,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import { readFileAsDataUrl } from "../../lib/imageCompression";
 import type { TerminalContextDraft } from "../../lib/terminalContext";
 import type { ComposerSubmissionIntent } from "../../composer-logic";

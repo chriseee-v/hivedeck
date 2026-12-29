@@ -7,7 +7,7 @@ import type { Thread } from "../../types";
 import { useServerConfigs } from "../../state/entities";
 import { orchestrationEnvironment } from "../../state/orchestration";
 import { useEnvironmentQuery } from "../../state/query";
-import { offeredPromptSuggestion } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-activity-announcement";
+import { offeredPromptSuggestion } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadActivityAnnouncement";
 
 // Dismissed suggestions, keyed by environment and run, shared by every mounted composer and kept
 // across remounts. Run ids derive from thread ids, which can repeat across environments.

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/project-entry-path";
+import { projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/projectEntryPath";
 import type { ProviderMentionSkill } from "@/vendor/t3code-app/packages/client-runtime/src/providerSkills";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 import { msg, T, useGT, useMessages } from "gt-react";
@@ -73,8 +73,8 @@ import { codexArtifactTemplatePresentationLabel } from "@/vendor/t3code-app/pack
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@/vendor/t3code-app/packages/client-runtime/src/markdown-images";
-import { mediaUrlReference } from "@/vendor/t3code-app/packages/client-runtime/src/media-reference";
+} from "@/vendor/t3code-app/packages/client-runtime/src/markdownImages";
+import { mediaUrlReference } from "@/vendor/t3code-app/packages/client-runtime/src/mediaReference";
 import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@/vendor/t3code-app/packages/shared/src/mediaPreview";
 import { InlineAudioPreview } from "./files/InlineAudioPreview";
 import { AttachedImagesContext, HostImageUrlContext } from "./chat/hostImageUrl";
@@ -164,7 +164,7 @@ import { resolveRemoteOpenState, useRemoteOpenResolution } from "../remoteOpen";
 import { rightPanelHostRef, startPanelOpen, useRightPanelStore } from "../rightPanelStore";
 import { FileLinkOpenerContext } from "./files/fileLinkOpener";
 import { useDiffPanelStore } from "../diffPanelStore";
-import { findLatestTurnChangingFile } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-checkpoints";
+import { findLatestTurnChangingFile } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadCheckpoints";
 import { useOpenIssueLink } from "../lib/openIssueLink";
 import {
   preloadIssueDetailPanel,
@@ -195,13 +195,13 @@ import {
   pickWorkspaceLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceLinkLookupQuery,
-} from "@/vendor/t3code-app/packages/client-runtime/src/workspace-basename-lookup";
-import { resolvePullRequestPreviewTarget } from "@/vendor/t3code-app/packages/client-runtime/src/change-request-links";
+} from "@/vendor/t3code-app/packages/client-runtime/src/workspaceBasenameLookup";
+import { resolvePullRequestPreviewTarget } from "@/vendor/t3code-app/packages/client-runtime/src/changeRequestLinks";
 import {
   mayContainStandaloneIssueLink,
   resolveIssueLinkTarget,
-} from "@/vendor/t3code-app/packages/client-runtime/src/issue-links";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/issueLinks";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import {
   pullRequestLinkPanelTarget,
   startDeferredChangeRequestLinkOpen,
@@ -234,7 +234,7 @@ import {
 } from "./chat/markdownIslands";
 import type { Element as HastElement, Root as HastRoot } from "hast";
 import { matchInlineSkills } from "@/vendor/t3code-app/packages/shared/src/inlineSkills";
-import { collectComposerModelMentions } from "@/vendor/t3code-app/packages/client-runtime/src/composer-model-mentions";
+import { collectComposerModelMentions } from "@/vendor/t3code-app/packages/client-runtime/src/composerModelMentions";
 import {
   splitMarkdownStreamBlocks,
   type MarkdownStreamBlocks,

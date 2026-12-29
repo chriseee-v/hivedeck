@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { resolveQueuedEditExit } from "@/vendor/t3code-app/packages/client-runtime/src/queued-run-edit";
+import { resolveQueuedEditExit } from "@/vendor/t3code-app/packages/client-runtime/src/queuedRunEdit";
 import type { EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type {
   ChatAttachment,
@@ -17,14 +17,14 @@ import type {
 } from "@/vendor/t3code-app/packages/contracts/src/composerContext";
 import type { PreviewAnnotationPayload } from "@/vendor/t3code-app/packages/contracts/src/ipc";
 import type { ModelSelection } from "@/vendor/t3code-app/packages/contracts/src/modelSelection";
-import { collectComposerPromptInlineTokens } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/mentions";
+import { collectComposerPromptInlineTokens } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/mentions";
 import {
   collectInlineContextIds,
   formatInlineContextReference,
   producerIdFromComposerContextId,
   removeInlineContextReference,
   type ComposerContextReference,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import {
   replaceComposerContextReferences,
   toComposerContextId,

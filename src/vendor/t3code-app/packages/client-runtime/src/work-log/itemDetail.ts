@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { AssetResource } from "@/vendor/t3code-app/packages/contracts/src/assets";
 import { EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type {

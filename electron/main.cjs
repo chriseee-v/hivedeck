@@ -87,6 +87,8 @@ ipcMain.handle("opencode:run", (event, req) => {
     if (type === "text" && (part.text || obj.text)) {
       emittedText = true;
       send({ type: "text", text: part.text || obj.text });
+    } else if (type === "reasoning" && (part.text || obj.text)) {
+      send({ type: "thinking", text: part.text || obj.text });
     } else if (/tool/.test(type)) {
       send({ type: "tool", tool: part.tool || obj.tool || type, text: part.state?.title || obj.tool || "" });
     } else if (/step/.test(type)) {

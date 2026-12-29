@@ -12,7 +12,7 @@ import type {
   ServerSelfUpdateCapability,
 } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { DesktopUpdateChannel } from "@/vendor/t3code-app/packages/contracts/src/ipc";
-import { managedUpdatesDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { managedUpdatesDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import { environmentSession } from "@/vendor/t3code-app/apps/web/src/state/session";
 import {

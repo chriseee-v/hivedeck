@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { elevenLabsIcon, openRouterIcon, xaiIcon } from "@/vendor/t3code-app/packages/client-runtime/src/provider-clients";
+import { elevenLabsIcon, openRouterIcon, xaiIcon } from "@/vendor/t3code-app/packages/client-runtime/src/providerClients";
 import { ProviderDriverKind } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import type { ReadAloudSettings } from "@/vendor/t3code-app/packages/contracts/src/readAloud";
 import { CLOUD_SPEECH_LABELS, type CloudSpeechProvider } from "@/vendor/t3code-app/packages/contracts/src/speech";

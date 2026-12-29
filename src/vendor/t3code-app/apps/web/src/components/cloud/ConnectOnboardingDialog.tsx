@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { useAuth } from "@clerk/react";
 import { useAtomValue } from "@effect/atom-react";
-import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import {
   AuthAccessWriteScope,
   AuthRelayReadScope,

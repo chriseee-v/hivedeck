@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { KeybindingShortcut } from "@/vendor/t3code-app/packages/contracts/src/keybindings";
 
 // Matching only: the desktop preview guest bundles this file without the rest of the

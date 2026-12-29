@@ -2,7 +2,7 @@
 import {
   NAVIGATION_ENTRY_LABELS,
   OPTIONAL_NAVIGATION_ENTRIES,
-} from "@/vendor/t3code-app/packages/client-runtime/src/navigation-entries";
+} from "@/vendor/t3code-app/packages/client-runtime/src/navigationEntries";
 import { T, useGT, useLocale, useMessages } from "gt-react";
 import { ChartNoAxesColumnIcon, ChevronDownIcon } from "lucide-react";
 import { useHiddenNavigationEntries } from "../../hooks/useHiddenNavigationEntries";

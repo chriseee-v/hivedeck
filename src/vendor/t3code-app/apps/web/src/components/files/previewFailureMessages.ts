@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { errorDisplayMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
-import { isZipError } from "@/vendor/t3code-app/packages/client-runtime/src/zip/error";
-import { ZIP_ERROR_MESSAGES } from "@/vendor/t3code-app/packages/client-runtime/src/zip/error-messages";
+import { isZipError } from "@/vendor/t3code-app/packages/client-runtime/src/zip/zipError";
+import { ZIP_ERROR_MESSAGES } from "@/vendor/t3code-app/packages/client-runtime/src/zip/zipErrorMessages";
 import { type M, mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "@/vendor/t3code-app/apps/web/src/i18n/messages";

@@ -5,15 +5,15 @@ import type { ProviderInstanceId } from "@/vendor/t3code-app/packages/contracts/
 import type { ProviderAuthState, ProviderInstallState } from "@/vendor/t3code-app/packages/contracts/src/providerSetup";
 import type { ServerProvider } from "@/vendor/t3code-app/packages/contracts/src/server";
 import type { ServerSettings } from "@/vendor/t3code-app/packages/contracts/src/settings";
-import { resolveProviderInstanceDisplayName as agentName } from "@/vendor/t3code-app/packages/client-runtime/src/state/provider-instance-display";
+import { resolveProviderInstanceDisplayName as agentName } from "@/vendor/t3code-app/packages/client-runtime/src/state/providerInstanceDisplay";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
-import { plaintextStorageQuestion } from "@/vendor/t3code-app/packages/client-runtime/src/provider-sign-in";
-import { vendorInstallerNote } from "@/vendor/t3code-app/packages/client-runtime/src/provider-install";
+import { plaintextStorageQuestion } from "@/vendor/t3code-app/packages/client-runtime/src/providerSignIn";
+import { vendorInstallerNote } from "@/vendor/t3code-app/packages/client-runtime/src/providerInstall";
 import { vendorCliInstallCommand } from "@/vendor/t3code-app/packages/shared/src/vendorCliInstall";
 import type * as Atom from "effect/reactivity/Atom";
 import { type M, msg, T, useGT, useMessages } from "gt-react";

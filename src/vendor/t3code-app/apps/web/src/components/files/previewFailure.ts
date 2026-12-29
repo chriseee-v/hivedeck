@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { isZipError } from "@/vendor/t3code-app/packages/client-runtime/src/zip/error";
+import { isZipError } from "@/vendor/t3code-app/packages/client-runtime/src/zip/zipError";
 import * as Schema from "effect/Schema";
 import type { PreviewFailureCode } from "./previewFailureMessages";
 

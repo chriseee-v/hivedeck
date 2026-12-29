@@ -12,7 +12,7 @@ import {
   isWaitingForServerSettings,
   starPromptServersToStamp,
   type StarPromptServer,
-} from "@/vendor/t3code-app/packages/client-runtime/src/github-star-prompt";
+} from "@/vendor/t3code-app/packages/client-runtime/src/githubStarPrompt";
 import { runAtomCommand } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";

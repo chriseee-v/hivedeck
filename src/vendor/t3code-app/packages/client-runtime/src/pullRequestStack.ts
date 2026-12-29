@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { PullRequestRef, PullRequestStack } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
 import type { ThreadPullRequestLink } from "@/vendor/t3code-app/packages/contracts/src/threadPullRequest";
 import { mSource, msg, part, plural, type M } from "gt-i18n";

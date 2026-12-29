@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export type MarkdownRange = readonly [start: number, end: number];
 
 /**

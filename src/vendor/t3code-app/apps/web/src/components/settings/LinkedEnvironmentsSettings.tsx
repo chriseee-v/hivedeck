@@ -4,14 +4,14 @@ import {
   linkBackBlockLabel,
   linkBatchFailureLabel,
   linkWithMintedCode,
-} from "@/vendor/t3code-app/packages/client-runtime/src/link-batch";
+} from "@/vendor/t3code-app/packages/client-runtime/src/linkBatch";
 import {
   ANOTHER_ADDRESS,
   type LinkPairingInput,
   linkPairing,
   staleLinkChoices,
   linkRequestFailureMessage,
-} from "@/vendor/t3code-app/packages/client-runtime/src/link-request";
+} from "@/vendor/t3code-app/packages/client-runtime/src/linkRequest";
 import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { PeerLinkSummary } from "@/vendor/t3code-app/packages/contracts/src/peerLink";

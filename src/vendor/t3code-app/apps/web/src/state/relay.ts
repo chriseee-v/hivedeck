@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { createRelayEnvironmentDiscoveryAtoms } from "@/vendor/t3code-app/packages/client-runtime/src/state/relay";
+import { createRelayEnvironmentDiscoveryAtoms } from "@/vendor/t3code-app/packages/client-runtime/src/state/relayDiscovery";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

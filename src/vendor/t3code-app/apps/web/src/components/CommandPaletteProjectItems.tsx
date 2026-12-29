@@ -1,7 +1,7 @@
 // @ts-nocheck
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { EnvironmentMachineKind } from "@/vendor/t3code-app/packages/contracts/src/environment";
-import { groupIconFallbacks } from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+import { groupIconFallbacks } from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import { projectSearchPathTerm } from "@/vendor/t3code-app/packages/shared/src/paletteSearch";
 import { mSource, T, useGT } from "gt-react";
 import { MessageSquareDashedIcon } from "lucide-react";

@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { useLocation, useNavigate } from "@tanstack/react-router";
-import { composerRequiresModifier } from "@/vendor/t3code-app/packages/client-runtime/src/composer-shortcut-context";
+import { composerRequiresModifier } from "@/vendor/t3code-app/packages/client-runtime/src/composerShortcutContext";
 import { useAtomValue } from "@effect/atom-react";
 import { mSource, useMessages } from "gt-react";
 import { SettingsIcon } from "lucide-react";

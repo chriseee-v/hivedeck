@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /** The year Wrapped covers, in UTC. The end is the day the numbers below were taken. */
 export const WRAPPED_YEAR = 2026;
 export const WRAPPED_FROM = "2026-01-01T00:00:00.000Z";

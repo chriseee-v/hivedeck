@@ -21,7 +21,7 @@ import {
   makeUnconfirmedSideChatForks,
   sideChatHasStarted,
   sideChatTurnKey,
-} from "@/vendor/t3code-app/packages/client-runtime/src/unconfirmed-side-chat-fork";
+} from "@/vendor/t3code-app/packages/client-runtime/src/unconfirmedSideChatFork";
 import { useRef } from "react";
 
 import { newMessageId, newThreadId, randomUUID } from "@/vendor/t3code-app/apps/web/src/lib/utils";

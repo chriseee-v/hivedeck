@@ -6,13 +6,13 @@ import {
   type MergedPullRequestList,
   pullRequestProjectQueries,
   type PullRequestHostAvailability,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-list-merge";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestListMerge";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import {
   boundPullRequestFilters,
   combinePullRequestFilters,
   parsePullRequestQuery,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-query";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestQuery";
 import type { EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type {
   PullRequestInvolvement,
@@ -45,7 +45,7 @@ import {
 } from "./pullRequestList.logic";
 import type { PullRequestExpectedHost } from "./PullRequestListFilters";
 import type { PullRequestListPreferences, PullRequestListSort } from "./pullRequestListPreferences";
-import { pullRequestFilterProjects } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-project-filter";
+import { pullRequestFilterProjects } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestProjectFilter";
 import { pullRequestListEntryId } from "./pullRequestListGroups.logic";
 
 export interface PullRequestsSearch extends PullRequestListPreferences {

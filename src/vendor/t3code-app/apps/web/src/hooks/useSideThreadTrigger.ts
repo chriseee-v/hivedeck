@@ -2,7 +2,7 @@
 import {
   type SideThreadOpenIntent,
   sideThreadOpenIntentOf,
-} from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import { useGT } from "gt-react";
 import { createContext, use, type KeyboardEvent, type MouseEvent } from "react";
 

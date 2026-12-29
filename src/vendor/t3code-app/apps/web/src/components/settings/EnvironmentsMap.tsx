@@ -12,7 +12,7 @@ import {
   ANOTHER_ADDRESS,
   linkableMachines,
   offersLinkedEnvironments,
-} from "@/vendor/t3code-app/packages/client-runtime/src/link-request";
+} from "@/vendor/t3code-app/packages/client-runtime/src/linkRequest";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 import type { PeerLinkHealth } from "@/vendor/t3code-app/packages/client-runtime/src/state/peerLinks";
 import { AuthAccessWriteScope } from "@/vendor/t3code-app/packages/contracts/src/auth";
@@ -124,7 +124,7 @@ import {
   worseLinkHealth,
   zoomFleetView,
   nextFleetNode,
-} from "@/vendor/t3code-app/packages/client-runtime/src/environments-map";
+} from "@/vendor/t3code-app/packages/client-runtime/src/environmentsMap";
 import {
   AccessMeter,
   accessLevel,

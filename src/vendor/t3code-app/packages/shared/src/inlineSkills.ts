@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ServerProviderSkill } from "@/vendor/t3code-app/packages/contracts/src/server";
 import { SKILL_MENTION_PATTERN } from "./composerInlineTokens.ts";
 

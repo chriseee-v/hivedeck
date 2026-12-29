@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { visitMarkdownLines } from "./markdownLinks.ts";
 
 export function shouldPreserveAssistantLineBreaks(text: string): boolean {

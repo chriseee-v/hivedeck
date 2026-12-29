@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import {
   type BackgroundActivityProfile,
   type BackgroundActivitySettings,

@@ -7,9 +7,9 @@ import {
 } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import { threadKey } from "@/vendor/t3code-app/packages/client-runtime/src/state/entities";
 import type { EnvironmentThreadShell } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
-import { threadSearchRecency } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-search";
-import { threadWokeAt } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
-import { resolveThreadActivityTimestamp } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-sort";
+import { threadSearchRecency } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSearch";
+import { threadWokeAt } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
+import { resolveThreadActivityTimestamp } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSort";
 import { movedThreadCopyKeys } from "@/vendor/t3code-app/packages/client-runtime/src/state/threads";
 import type { EnvironmentMachineKind } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import { isMacPlatform } from "@/vendor/t3code-app/packages/shared/src/keybindings";

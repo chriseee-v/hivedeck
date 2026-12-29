@@ -57,7 +57,7 @@ import { SidebarThreadRow } from "../sidebar/SidebarThreadRow";
 import {
   previewThreads,
   seededPreviewRandom,
-} from "@/vendor/t3code-app/packages/client-runtime/src/thread-row-preview-threads";
+} from "@/vendor/t3code-app/packages/client-runtime/src/threadRowPreviewThreads";
 
 import { cn } from "@/vendor/t3code-app/apps/web/src/lib/utils";
 import { localSidebarRowLayoutSetAt } from "../../hooks/useDefaultTheme";

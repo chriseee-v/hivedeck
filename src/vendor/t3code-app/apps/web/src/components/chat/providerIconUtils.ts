@@ -1,6 +1,6 @@
 // @ts-nocheck
 import type { ProviderDriverKind } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
-import { resolveModelShortName } from "@/vendor/t3code-app/packages/client-runtime/src/provider-clients";
+import { resolveModelShortName } from "@/vendor/t3code-app/packages/client-runtime/src/providerClients";
 
 export type ModelEsque = {
   slug: string;

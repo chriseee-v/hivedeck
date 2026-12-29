@@ -9,7 +9,7 @@ import {
   type XlsxRangeTarget,
 } from "@betteroffice/xlsx";
 import type { CellRange } from "@betteroffice/xlsx/headless";
-import { isSignedNumberDisplay } from "@/vendor/t3code-app/packages/client-runtime/src/signed-number";
+import { isSignedNumberDisplay } from "@/vendor/t3code-app/packages/client-runtime/src/signedNumber";
 import { anchorRange, attempt, lastCell, parseRange, parseSpans } from "./sheet-cells";
 import type { WorkbookView } from "../officePreviewProtocol";
 import { chartFonts, drawFrame, paintFrame } from "./sheet-frame";

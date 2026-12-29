@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /**
  * One-use pairing codes minted on an environment with the user's own session there: a code
  * for linking, so a link card can be answered without fetching a code by hand, and a code

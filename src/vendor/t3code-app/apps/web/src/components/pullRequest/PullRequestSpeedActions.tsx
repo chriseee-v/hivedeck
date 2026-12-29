@@ -1,11 +1,11 @@
 // @ts-nocheck
 import { useAtomValue } from "@effect/atom-react";
-import { type EnvironmentPullRequestEntry } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-list-merge";
-import { allowedPullRequestMergeMethods } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-actions";
+import { type EnvironmentPullRequestEntry } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestListMerge";
+import { allowedPullRequestMergeMethods } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestActions";
 import type { PullRequestAction, PullRequestSummary } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
 import { msg, useGT, useMessages, select } from "gt-react";
 import { createContext, use, type ReactNode } from "react";
-import type { ChangeRequestTerminology } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import type { ChangeRequestTerminology } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 
 import { useShortcutModifierState } from "@/vendor/t3code-app/apps/web/src/shortcutModifierState";
 import { pullRequestEnvironment } from "@/vendor/t3code-app/apps/web/src/state/pullRequests";

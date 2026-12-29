@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { useState } from "react";
-import { type ArgumentRow, commandArgumentsEqual } from "@/vendor/t3code-app/packages/client-runtime/src/argument-rows";
+import { type ArgumentRow, commandArgumentsEqual } from "@/vendor/t3code-app/packages/client-runtime/src/argumentRows";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { isSecretReference } from "@/vendor/t3code-app/packages/contracts/src/settingsSecretValue";
 import {
@@ -15,7 +15,7 @@ import {
   seedRowsDraft,
   type SettingsFormDefinition,
   toCommandArgumentRows,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-settings-form";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerSettingsForm";
 import { T, useGT, useMessages } from "gt-react";
 import { ExternalLinkIcon, XIcon } from "lucide-react";
 

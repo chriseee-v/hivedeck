@@ -10,7 +10,7 @@ import { imageMimeType } from "@/vendor/t3code-app/packages/shared/src/image";
 import { videoMimeType } from "@/vendor/t3code-app/packages/shared/src/video";
 import { getMessages, msg } from "gt-react";
 
-import { resolveMediaSource } from "@/vendor/t3code-app/packages/client-runtime/src/media-source";
+import { resolveMediaSource } from "@/vendor/t3code-app/packages/client-runtime/src/mediaSource";
 import { resolveAssetUrl } from "@/vendor/t3code-app/packages/client-runtime/src/state/assets";
 import {
   squashAtomCommandFailure,

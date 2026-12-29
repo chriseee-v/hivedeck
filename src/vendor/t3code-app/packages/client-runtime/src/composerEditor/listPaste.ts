@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { JSONContent } from "@tiptap/core";
 import { Fragment, type Node as ProseMirrorNode, Slice } from "@tiptap/pm/model";
 import type { Transaction } from "@tiptap/pm/state";

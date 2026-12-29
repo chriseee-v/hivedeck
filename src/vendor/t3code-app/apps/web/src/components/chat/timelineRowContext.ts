@@ -1,7 +1,7 @@
 // @ts-nocheck
 import type { ProviderMentionSkill } from "@/vendor/t3code-app/packages/client-runtime/src/providerSkills";
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
-import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import type { ThreadRunSummary } from "@/vendor/t3code-app/packages/client-runtime/src/state/models";
 import {
   type RuntimeRequestId,
@@ -20,7 +20,7 @@ import type { ProviderApprovalDecision } from "@/vendor/t3code-app/packages/cont
 import type { WorktreeSetupSnapshot } from "@/vendor/t3code-app/packages/contracts/src/worktreeSetup";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
-import type { CommandOutputView } from "@/vendor/t3code-app/packages/client-runtime/src/state/command-output";
+import type { CommandOutputView } from "@/vendor/t3code-app/packages/client-runtime/src/state/commandOutput";
 import type { WorkflowOpening } from "@/vendor/t3code-app/packages/client-runtime/src/state/subagentRuntime";
 import type { AssistantCitationSourceAnchor } from "@/vendor/t3code-app/apps/web/src/lib/assistantTextSelection";
 import { createContext, type MouseEvent, type ReactNode } from "react";

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { rankComposerModelMentions } from "@/vendor/t3code-app/packages/client-runtime/src/composer-model-mentions";
+import { rankComposerModelMentions } from "@/vendor/t3code-app/packages/client-runtime/src/composerModelMentions";
 import type { ProviderInstanceId } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 
 import { isProviderInstancePickerReady, type ProviderInstanceEntry } from "../../providerInstances";

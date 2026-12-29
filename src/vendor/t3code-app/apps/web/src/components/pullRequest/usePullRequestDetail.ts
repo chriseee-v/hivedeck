@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { useAtomValue } from "@effect/atom-react";
-import { resolvePullRequestDetailChecks } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-checks";
-import { pullRequestPendingEditsFor } from "@/vendor/t3code-app/packages/client-runtime/src/state/pull-requests";
+import { resolvePullRequestDetailChecks } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestChecks";
+import { pullRequestPendingEditsFor } from "@/vendor/t3code-app/packages/client-runtime/src/state/pullRequests";
 import { AuthSourceControlWriteScope } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type {

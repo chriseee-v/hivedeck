@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { foldSearchText } from "@/vendor/t3code-app/packages/shared/src/path";
 import { scoreQueryMatch, scoreSubsequenceMatch } from "@/vendor/t3code-app/packages/shared/src/searchRanking";
 

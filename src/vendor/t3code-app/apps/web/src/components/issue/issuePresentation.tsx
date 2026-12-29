@@ -1,6 +1,6 @@
 // @ts-nocheck
 import type { IssueState, IssueTrackerKind } from "@/vendor/t3code-app/packages/contracts/src/issue";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { CircleCheckIcon, CircleDotIcon, CircleSlashIcon, TicketIcon } from "lucide-react";
 
 import { cn } from "@/vendor/t3code-app/apps/web/src/lib/utils";

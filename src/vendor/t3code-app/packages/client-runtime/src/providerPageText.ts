@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ServerProvider } from "@/vendor/t3code-app/packages/contracts/src/server";
 import { type M, mSource, msg } from "gt-i18n";
 

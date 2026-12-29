@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import {
   DEFAULT_STORED_SIDEBAR_ROW_LAYOUT,
   SIDEBAR_ROW_ITEM_FORMS,

@@ -2,7 +2,7 @@
 import {
   type ApprovalTextPart,
   approvalTextParts,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-requests";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRequests";
 import { T, useGT, plural, part as gtPart } from "gt-react";
 import { useState } from "react";
 import { useFormattingLocale } from "@/vendor/t3code-app/apps/web/src/i18n/I18nProvider";

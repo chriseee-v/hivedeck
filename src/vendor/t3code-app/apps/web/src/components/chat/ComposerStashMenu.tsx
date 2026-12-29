@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { useAtomValue } from "@effect/atom-react";
-import { composerModelMentionsToPlainText } from "@/vendor/t3code-app/packages/client-runtime/src/composer-model-mentions";
+import { composerModelMentionsToPlainText } from "@/vendor/t3code-app/packages/client-runtime/src/composerModelMentions";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { graphemePrefix } from "@/vendor/t3code-app/packages/shared/src/graphemes";
 import { mSource, msg, T, useGT, useMessages, Var, plural, part } from "gt-react";

@@ -14,7 +14,7 @@ import {
   type ThreadLink,
 } from "@/vendor/t3code-app/packages/shared/src/threadLinks";
 import { unknownThreadLinkLabel } from "@/vendor/t3code-app/packages/shared/src/threadLinksCopy";
-import { resolveLinkedThreadOpen } from "@/vendor/t3code-app/packages/client-runtime/src/linked-thread";
+import { resolveLinkedThreadOpen } from "@/vendor/t3code-app/packages/client-runtime/src/linkedThread";
 
 import { configuredHostedAppUrl } from "../../hostedPairing";
 import { useThreadRefs } from "../../state/entities";

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { speechLanguageLabel } from "@/vendor/t3code-app/packages/client-runtime/src/speech-model-search";
+import { speechLanguageLabel } from "@/vendor/t3code-app/packages/client-runtime/src/speechModelSearch";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { foldSearchText } from "@/vendor/t3code-app/packages/shared/src/path";
 import { ArrowDownUpIcon, LanguagesIcon, SearchIcon } from "lucide-react";

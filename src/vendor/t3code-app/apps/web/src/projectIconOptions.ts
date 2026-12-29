@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { searchIconNames } from "@/vendor/t3code-app/packages/client-runtime/src/icon-search";
+import { searchIconNames } from "@/vendor/t3code-app/packages/client-runtime/src/iconSearch";
 import { ProjectMonogramText } from "@/vendor/t3code-app/packages/contracts/src/project";
 import { countProjectMonogramGraphemes } from "@/vendor/t3code-app/packages/shared/src/projectMonogram";
 import * as Schema from "effect/Schema";

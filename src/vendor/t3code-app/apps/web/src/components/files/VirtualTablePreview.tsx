@@ -1,7 +1,7 @@
 // @ts-nocheck
 /* oxlint-disable react/no-array-index-key -- Positions identify source rows and columns. */
 import { toTsv } from "@betteroffice/xlsx/headless";
-import { isSignedNumberDisplay, isSignedNumberText } from "@/vendor/t3code-app/packages/client-runtime/src/signed-number";
+import { isSignedNumberDisplay, isSignedNumberText } from "@/vendor/t3code-app/packages/client-runtime/src/signedNumber";
 import { useContext, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { useClientSettings } from "@/vendor/t3code-app/apps/web/src/hooks/useSettings";
 import { observeResize } from "@/vendor/t3code-app/apps/web/src/lib/observeResize";

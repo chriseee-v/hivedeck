@@ -132,7 +132,9 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
+  // Vendored T3 app registers its own router context globally; the host
+  // queryClient is provided by this app's router (see createRootRouteWithContext below).
+  const { queryClient } = Route.useRouteContext() as { queryClient: QueryClient };
 
   return (
     <QueryClientProvider client={queryClient}>

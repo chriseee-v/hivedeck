@@ -43,7 +43,7 @@ import { wasBootstrapThreadDeleted, wasLaunchThreadIdTaken } from "@/vendor/t3co
 import {
   declinePendingApprovals,
   sendApprovalFeedback,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-requests";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRequests";
 import {
   parseCodexFeedbackCommand,
   submitCodexFeedback,
@@ -103,7 +103,7 @@ import {
   collectInlineContextIds,
   ensureInlineContextReferences,
   formatInlineContextReference,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import {
   asKnownContextRecord,
   buildMessageContext,
@@ -132,7 +132,7 @@ import {
   FORK_UNAVAILABLE,
   type ComposerDispatchMode,
   type ForkLatest,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/composer-dispatch";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/composerDispatch";
 import {
   getUploadedAttachments,
   refreshExpiredAttachmentUploads,

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { MarkedText, markedTextEnglish, translatableMessage } from "../errors/translatable.ts";
 import { msg, type Msg } from "gt-i18n";
 import type { EnvironmentScopeRequiredError } from "@/vendor/t3code-app/packages/contracts/src/environmentConnectHttp";

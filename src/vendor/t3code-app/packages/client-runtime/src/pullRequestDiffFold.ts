@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export type DiffFoldOverride = "expanded" | "folded" | null;
 
 /** The reader's own fold choice per file. It is absolute, so a Viewed mark loading later keeps it. */

@@ -83,20 +83,20 @@ import { preserveReadingPosition } from "@/vendor/t3code-app/apps/web/src/lib/pr
 import {
   caretLineDirection,
   ComposerTextDirectionExtension,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/text-direction";
-import { listToPaste, pasteList } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/list-paste";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/textDirection";
+import { listToPaste, pasteList } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/listPaste";
 import {
   collapseShownMarkdownSource,
   ComposerMarkdownSourceExtension,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/markdown-source";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/markdownSource";
 import {
   inlineMarkdownUnitMarks,
   MARKDOWN_SOURCE_MARK,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/rich-text";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/richText";
 import {
   collectComposerPromptInlineTokens,
   selectionTouchesMentionBoundary,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/mentions";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/mentions";
 import {
   buildDocJson,
   ComposerBlockExtensions,
@@ -125,7 +125,7 @@ import {
   type RichDocMap,
   type RichRun,
   type SkillMeta,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/rich-text-doc";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/richTextDoc";
 import {
   closedCodeBlockNode,
   convertCodeFenceOnEnter,
@@ -134,15 +134,15 @@ import {
   indentCodeBlock,
   indentedNewlineInCodeBlock,
   selectionInOneCodeBlock,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/code-block";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/codeBlock";
 import {
   COMPOSER_UNDO_GROUP_DELAY,
   type ComposerChangeKind,
   groupUndoByChangeKind,
   markAsClipboardEdit,
   markAsCompositionReplace,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/undo-grouping";
-import { collectInlineContextIds } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/undoGrouping";
+import { collectInlineContextIds } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import { resolveDiffThemeName } from "@/vendor/t3code-app/apps/web/src/lib/diffRendering";
 import { isElementOfAnyWindow } from "@/vendor/t3code-app/apps/web/src/lib/ownerWindow";
 import { isRichTextFormattingShortcut } from "@/vendor/t3code-app/apps/web/src/keybindings";
@@ -162,8 +162,8 @@ import { HiddenThreadContext } from "./chat/backgroundThread";
 import {
   restoreComposerDraftEditorState,
   saveComposerDraftEditorState,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/draft-history";
-import type { ComposerEditorMode } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/draft-history-cache";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/draftHistory";
+import type { ComposerEditorMode } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/draftHistoryCache";
 import { ModelMentionChip, modelMentionKey, modelMentionKeysAtom } from "./chat/ModelMentionChip";
 import {
   getTimelinePageScrollKey,
@@ -192,11 +192,11 @@ import {
   readPastedPlainText,
   readPastedComposerClipboard,
 } from "./composerInlineTokenPaste";
-import { didComposerSelectionChangeVisibly } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/selection";
+import { didComposerSelectionChangeVisibly } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/selection";
 import {
   captureComposerAttachmentInsertion,
   type ComposerAttachmentInsertion,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/attachment-insertion";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/attachmentInsertion";
 import type { ComposerDraftContextRecords } from "./composerContextPresentation";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 

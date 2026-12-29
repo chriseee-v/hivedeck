@@ -7,10 +7,10 @@ import {
   isTailscaleHttpsEndpoint,
   resolveCurrentOriginPairingUrl,
   selectPairingEndpoint,
-} from "@/vendor/t3code-app/packages/client-runtime/src/environment-access";
+} from "@/vendor/t3code-app/packages/client-runtime/src/environmentAccess";
 import { errorDisplayMessage, thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 
-import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { SessionPermissions } from "./SessionPermissions";
 import { Navigate, useLocation, useNavigate } from "@tanstack/react-router";
 import { ChevronRightIcon, EllipsisIcon, PencilIcon, PinIcon, PinOffIcon } from "lucide-react";

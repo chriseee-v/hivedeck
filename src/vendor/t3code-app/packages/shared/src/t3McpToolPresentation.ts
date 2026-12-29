@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export type T3McpToolLogo = "t3-code";
 
 export interface T3McpToolPresentation {

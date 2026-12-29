@@ -8,7 +8,7 @@ import {
   threadRepositorySections,
   type ThreadRepositorySection,
   type ThreadRepositorySections as RepositorySections,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-repositories";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRepositories";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

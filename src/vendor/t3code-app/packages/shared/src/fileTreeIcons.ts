@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { VIDEO_FILE_EXTENSIONS } from "./video.ts";
 
 // T3 Code's file-tree icons on top of Pierre's built-in set: its own sprite of document, test

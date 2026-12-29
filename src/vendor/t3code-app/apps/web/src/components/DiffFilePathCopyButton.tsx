@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { formatFilePathForClipboard } from "@/vendor/t3code-app/packages/client-runtime/src/media-actions";
+import { formatFilePathForClipboard } from "@/vendor/t3code-app/packages/client-runtime/src/mediaActions";
 import { useMessages, useGT } from "gt-react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useRef } from "react";

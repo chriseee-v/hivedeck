@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { AuthMcpClientAccess } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import {

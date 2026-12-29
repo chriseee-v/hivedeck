@@ -2,11 +2,11 @@
 import {
   composerRequiresModifier,
   composerShortcutEmpty,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-shortcut-context";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerShortcutContext";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 import type { EnvironmentThreadShell } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
 import { msg, useGT, useMessages, plural, part as gtPart } from "gt-react";
-import { resolveThreadOrigin } from "@/vendor/t3code-app/packages/client-runtime/src/thread-origin";
+import { resolveThreadOrigin } from "@/vendor/t3code-app/packages/client-runtime/src/threadOrigin";
 import { useThreadTitle } from "../state/threadTitles";
 import { ChildThreadApprovals } from "./chat/ChildThreadApprovals";
 import {
@@ -14,16 +14,16 @@ import {
   draftSupportedRuntimeModes,
 } from "./chat/runtimeModeConfig";
 import { workspaceAreaProps } from "../lib/workspaceFocus";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { resolveNewThreadModelSelection } from "@/vendor/t3code-app/packages/shared/src/usageLimits";
-import { queuedRunEditBlockedReason } from "@/vendor/t3code-app/packages/client-runtime/src/queued-run-edit";
+import { queuedRunEditBlockedReason } from "@/vendor/t3code-app/packages/client-runtime/src/queuedRunEdit";
 import { ScrollToEndButton, WorkspaceFileDropOverlay } from "./chat/TimelineOverlays";
 import { usePasteToFocusComposer } from "./chat/usePasteToFocusComposer";
 import { useFocusComposerOnThreadOpen } from "./chat/useFocusComposerOnThreadOpen";
 import {
   announcedRun,
   isDetailBehindShell,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-activity-announcement";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadActivityAnnouncement";
 import {
   deriveAvailableRevertTurnCounts,
   presentThreadShellFromProjection,
@@ -71,7 +71,7 @@ import {
   filterNonRolledBackSubagentShells,
   hasAnyThreadSubagents,
   partitionProjectionSubagents,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-subagents";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSubagents";
 import {
   deriveProactiveSubagentsKey,
   hasActiveFamilySubagents,
@@ -80,7 +80,7 @@ import { subagentRequest } from "@/vendor/t3code-app/packages/client-runtime/src
 import { usePendingThreadRequests } from "./chat/usePendingThreadRequests";
 import { createWorktreeWhileTyping } from "@/vendor/t3code-app/packages/client-runtime/src/state/vcs";
 import { isScratchProject } from "@/vendor/t3code-app/packages/client-runtime/src/state/projects";
-import { resolveWorktreeRepositorySelection } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-repositories";
+import { resolveWorktreeRepositorySelection } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRepositories";
 import { visibleThreadPullRequests } from "@/vendor/t3code-app/packages/shared/src/threadPullRequests";
 import type { AssistantCitation } from "@/vendor/t3code-app/packages/contracts/src/assistantCitations";
 import {
@@ -150,7 +150,7 @@ import {
   shellPendingBackgroundTasks,
   limitRecoveryOwnsSnooze,
   threadLimitNoticeResetAt,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-execution";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadExecution";
 import {
   resolveWorkflowOpening,
   workflowOpeningParentThreadId,
@@ -160,7 +160,7 @@ import {
   hasPendingMergeBack,
   threadCanSteer,
   threadSupportsProviderHandoff,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-workflows";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadWorkflows";
 import { canContinueConversation, resolvePendingHandoff } from "@/vendor/t3code-app/packages/client-runtime/src/handoff";
 import { HandoffRow, PendingMergeBackRow } from "./chat/V2LifecycleRow";
 import {
@@ -309,7 +309,7 @@ import { readNewThreadProjectRef } from "../lib/newThreadProject";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import {
   isSameFileDropTarget,
   useSidebarPendingFileDropStore,
@@ -324,7 +324,7 @@ import {
   DraftId,
 } from "../composerDraftStore";
 import { type TerminalContextDraft } from "../lib/terminalContext";
-import { collectInlineContextIds } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+import { collectInlineContextIds } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";
 import { useKnownTerminalSessions, useThreadRunningTerminalIds } from "../state/terminalSessions";
 import { useEnvironmentQuery, useEnvironmentQueryRefresh } from "../state/query";
@@ -337,7 +337,7 @@ import {
 } from "../state/server";
 import { holdBrowserTraceUploads } from "../state/browserTraceUpload";
 import { hostEnvironmentIdAtom } from "../state/primaryEnvironment";
-import { FORK_UNAVAILABLE } from "@/vendor/t3code-app/packages/client-runtime/src/state/composer-dispatch";
+import { FORK_UNAVAILABLE } from "@/vendor/t3code-app/packages/client-runtime/src/state/composerDispatch";
 import { environmentThreadDetails, threadEnvironment } from "../state/threads";
 import {
   resolveProviderMentionSkillsForCwd,
@@ -401,7 +401,7 @@ import { getTriggerDisplayModelName } from "./chat/providerIconUtils";
 import { resolveScrollToEndClearance } from "./composerFooterLayout";
 import { ChatHeader } from "./chat/ChatHeader";
 import { useSideChat } from "./chat/useSideChat";
-import { sideThreadComposer, sideThreadKindOf } from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+import { sideThreadComposer, sideThreadKindOf } from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import { useOpenSurfaceInMainView } from "../hooks/useOpenSurfaceInMainView";
 import { useRemoteOpenState } from "@/vendor/t3code-app/apps/web/src/remoteOpen";
 import { shouldShowOpenInPicker } from "./chat/OpenInPicker.logic";
@@ -447,7 +447,7 @@ import {
   keptProviderTurns,
   latestProviderTurnTokenUsage,
   resumeCompactionAvailableAtMs,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/context-window";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/contextWindow";
 import { MOBILE_DRAFT_HEADLINE_VIEW_TRANSITION_NAME } from "./chat/draftHeroTransition";
 import {
   buildLocalDraftThread,
@@ -482,12 +482,12 @@ import { ChatTerminalDrawers } from "./chat/ChatTerminalDrawers";
 import { RightPanelTerminalReconciler } from "./PersistentThreadTerminals";
 import { ChatRightPanel } from "./chat/ChatRightPanel";
 import type { RightPanelTabsHandle } from "./RightPanelTabs";
-import { pastedSecretReferenceFiles } from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+import { pastedSecretReferenceFiles } from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import { useDraftEnvironmentRouting } from "./chat/useDraftEnvironmentRouting";
 import { branchMismatchBannerItem, extensionStatusBannerItem } from "./chat/ThreadActivityBanners";
 import { ThreadNow, ThreadSyncStatus } from "./chat/ThreadNow";
 import { threadRuntimeIsActive, type ThreadStructure } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
-import { resolveUnstartedThreadModelSelection } from "@/vendor/t3code-app/packages/client-runtime/src/state/unstarted-thread-model";
+import { resolveUnstartedThreadModelSelection } from "@/vendor/t3code-app/packages/client-runtime/src/state/unstartedThreadModel";
 import { useDelayedStatus } from "../hooks/useDelayedStatus";
 import { useTimelineFollow } from "./chat/useTimelineFollow";
 import { useCodexCliNotice } from "./chat/useCodexCliNotice";
@@ -1317,6 +1317,7 @@ export default function ChatView(props: ChatViewProps) {
   if (anchorRunSettled) {
     setTimelineAnchor({ threadKey: activeThreadKey, messageId: null });
   }
+
   const storedRightPanelState = useRightPanelStore((state) =>
     selectThreadRightPanelState(state.byThreadKey, activeThreadRef),
   );

@@ -3,11 +3,11 @@ import { useAtomValue } from "@effect/atom-react";
 import { AuthOrchestrationOperateScope } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
-import type { ChildThreadApproval } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-requests";
+import type { ChildThreadApproval } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRequests";
 import {
   fullAccessOverrideExplanation,
   PUSH_HOOKS_APPROVAL_QUESTION,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-requests";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRequests";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

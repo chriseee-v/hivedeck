@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { T, useGT, useMessages } from "gt-react";
-import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import { useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
 import { useAtomValue } from "@effect/atom-react";
 import {

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /** A file path as content search shows it: the file name, then the folder it sits in. */
 function splitSearchPath(path: string): {
   readonly name: string;

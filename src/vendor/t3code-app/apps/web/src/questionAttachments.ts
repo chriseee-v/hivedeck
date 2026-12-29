@@ -4,13 +4,13 @@ import {
   setPendingUserInputCustomAnswer,
   type PendingUserInputDraftAnswer,
   type PendingUserInputQuestion,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/pending-user-input";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/pendingUserInput";
 import {
   onThreadRequestsResolved,
   pruneResolvedUserInputDrafts,
   resolvedQuestionDraftKeys,
   userInputDraftKey,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-requests";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRequests";
 import type { EnvironmentId, RuntimeRequestId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@/vendor/t3code-app/packages/contracts/src/chatAttachment";
 import type { ThreadContextRecord } from "@/vendor/t3code-app/packages/contracts/src/composerContext";

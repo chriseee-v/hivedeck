@@ -15,7 +15,7 @@ import {
   type KnownComposerContextRecord,
 } from "@/vendor/t3code-app/packages/contracts/src/composerContext";
 import { formatAttachmentSize } from "@/vendor/t3code-app/packages/client-runtime/src/state/attachments";
-import { fileQuotePreview } from "@/vendor/t3code-app/packages/client-runtime/src/user-message";
+import { fileQuotePreview } from "@/vendor/t3code-app/packages/client-runtime/src/userMessage";
 import { useRenderedAppearance } from "@/vendor/t3code-app/apps/web/src/hooks/useTheme";
 import { useFormattingLocale } from "@/vendor/t3code-app/apps/web/src/i18n/I18nProvider";
 import { lazy, Suspense, use, type ReactNode } from "react";

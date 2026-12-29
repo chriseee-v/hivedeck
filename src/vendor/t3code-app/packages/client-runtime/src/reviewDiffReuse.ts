@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export interface ReviewDiffCache<Diff> {
   /** The kept diff while its text and locale are unchanged, otherwise what `parse` returns. */
   readonly getOrParse: (input: {

@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import {
   continueComposerTrigger,
   resolveActiveComposerTrigger,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/trigger-continuation";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/triggerContinuation";
 import type { ComposerTrigger } from "../../composer-logic";
 
 const isSameTrigger = (a: ComposerTrigger | null, b: ComposerTrigger | null) =>

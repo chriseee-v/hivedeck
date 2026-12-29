@@ -8,7 +8,7 @@ import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src
 import type { ClientSettings } from "@/vendor/t3code-app/packages/contracts/src/settings";
 import { createBrowserHistory, createHashHistory } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
-import { scratchProjectDefaultLabel } from "@/vendor/t3code-app/packages/client-runtime/src/state/scratch-project-title";
+import { scratchProjectDefaultLabel } from "@/vendor/t3code-app/packages/client-runtime/src/state/scratchProjectTitle";
 import { getMessages, msg, onLocaleChange } from "gt-react";
 
 import { applyAppearanceContrast } from "./appearanceContrast";

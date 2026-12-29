@@ -10,8 +10,8 @@ import type { ServerProvider } from "@/vendor/t3code-app/packages/contracts/src/
 import {
   resolveSubagentMetadata,
   subagentCardPreview,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/subagent-display";
-import { formatSelectedEffort } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-execution";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/subagentDisplay";
+import { formatSelectedEffort } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadExecution";
 import { resolveSelectableModel } from "@/vendor/t3code-app/packages/shared/src/model";
 import { getTraitsSpeedDisplay, TraitsSpeedIcon } from "./TraitsSpeed";
 import { useGT, useMessages } from "gt-react";

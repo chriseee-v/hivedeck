@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /** One command argument in a form's list. Its ID stays while the text or the order changes. */
 export interface ArgumentRow {
   readonly id: string;

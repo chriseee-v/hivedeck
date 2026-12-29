@@ -8,7 +8,7 @@ import {
   createEnvironmentPresentationAtoms,
   createEnvironmentSummaryAtoms,
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/presentation";
-import { createMcpFailuresAtom } from "@/vendor/t3code-app/packages/client-runtime/src/tools-settings";
+import { createMcpFailuresAtom } from "@/vendor/t3code-app/packages/client-runtime/src/toolsSettings";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { HostPressure } from "@/vendor/t3code-app/packages/contracts/src/resourceTelemetry";
 import type { ServerConfig } from "@/vendor/t3code-app/packages/contracts/src/server";

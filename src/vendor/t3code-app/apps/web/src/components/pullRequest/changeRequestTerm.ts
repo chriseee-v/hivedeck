@@ -1,5 +1,5 @@
 // @ts-nocheck
-import type { ChangeRequestTerminology } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import type { ChangeRequestTerminology } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 
 /** Selects the noun in translated sentences, so each language writes the whole sentence per host term. */
 export type ChangeRequestTermKind = "mr" | "cr" | "pr";

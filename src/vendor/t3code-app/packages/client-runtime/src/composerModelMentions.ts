@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { excludeOverlappingRanges } from "@/vendor/t3code-app/packages/shared/src/composerInlineTokens";
 import { foldSearchText } from "@/vendor/t3code-app/packages/shared/src/path";
 import { composerCodeBlockRanges } from "@/vendor/t3code-app/packages/shared/src/composerCodeFence";

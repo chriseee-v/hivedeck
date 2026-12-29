@@ -1,6 +1,6 @@
 // @ts-nocheck
 import type { PullRequestContextMetadata } from "@/vendor/t3code-app/packages/contracts/src/composerContext";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { useGT, useMessages, select } from "gt-react";
 import { ArrowRightIcon } from "lucide-react";
 

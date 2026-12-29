@@ -16,8 +16,8 @@ import { useProjectContentSearch } from "@/vendor/t3code-app/apps/web/src/state/
 import {
   contentSearchFileCount,
   groupContentMatches,
-} from "@/vendor/t3code-app/packages/client-runtime/src/project-content-search";
-import { projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/project-entry-path";
+} from "@/vendor/t3code-app/packages/client-runtime/src/projectContentSearch";
+import { projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/projectEntryPath";
 import { readEnvironmentScope } from "@/vendor/t3code-app/apps/web/src/state/session";
 
 import { PierreEntryIcon } from "../chat/PierreEntryIcon";

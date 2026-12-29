@@ -25,7 +25,7 @@ import {
   pullRequestReactionTooltip,
   retainPendingPullRequestReactions,
   togglePullRequestReaction,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-reactions";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestReactions";
 
 const PILL_CLASS =
   "inline-flex h-6 shrink-0 items-center gap-1 rounded-full border px-2 text-xs outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";

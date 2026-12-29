@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { PullRequestState } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
 
 interface ObservedPullRequest {

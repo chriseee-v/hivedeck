@@ -15,7 +15,7 @@ import {
   type SettledThreadSearch,
   type ThreadSearchResultsState,
   type ThreadSearchScope,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-search";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSearch";
 import {
   trimAsciiWhitespace,
   type EnvironmentId,

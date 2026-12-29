@@ -3,7 +3,7 @@ import { create } from "zustand";
 import {
   readSearchQueryHistory,
   rememberSearchQuery,
-} from "@/vendor/t3code-app/packages/client-runtime/src/search-query-history";
+} from "@/vendor/t3code-app/packages/client-runtime/src/searchQueryHistory";
 
 import { subscribeLocalStorageKey } from "./hooks/useLocalStorage";
 

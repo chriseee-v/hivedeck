@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export function isWindowsDrivePath(value: string): boolean {
   return /^[a-zA-Z]:([/\\]|$)/.test(value);
 }

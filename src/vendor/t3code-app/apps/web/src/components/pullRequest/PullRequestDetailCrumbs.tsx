@@ -1,7 +1,7 @@
 // @ts-nocheck
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import { contextMenuSourceOf } from "../../contextMenuSource";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { type M, useMessages, T, useGT, select } from "gt-react";
 import { ArrowLeftIcon, ExternalLinkIcon } from "lucide-react";
 import type { MouseEvent as ReactMouseEvent } from "react";

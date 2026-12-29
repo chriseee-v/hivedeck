@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export type CommandWrapper = "env" | "sudo";
 
 export const SHELL_PROGRAMS: ReadonlySet<string> = new Set([

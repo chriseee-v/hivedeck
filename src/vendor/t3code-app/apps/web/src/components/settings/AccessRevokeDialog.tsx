@@ -8,8 +8,8 @@ import {
   otherClientsRevocationFailure,
   revokeDevice,
   revokeOnEnvironments,
-} from "@/vendor/t3code-app/packages/client-runtime/src/access-matrix";
-import { revokedOtherClientsMessage } from "@/vendor/t3code-app/packages/client-runtime/src/environment-access";
+} from "@/vendor/t3code-app/packages/client-runtime/src/accessMatrix";
+import { revokedOtherClientsMessage } from "@/vendor/t3code-app/packages/client-runtime/src/environmentAccess";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,

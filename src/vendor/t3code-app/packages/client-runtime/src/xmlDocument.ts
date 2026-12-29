@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { decodeHTMLStrict as decodeEntities } from "entities";
 
 // `text` and `attrs` hold decoded values: escaped text is decoded once, CDATA stays literal.

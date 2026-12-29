@@ -23,12 +23,12 @@ import {
   otherClientsTargets,
   sessionRevocationCopy,
   withUnansweredPlaces,
-} from "@/vendor/t3code-app/packages/client-runtime/src/access-matrix";
+} from "@/vendor/t3code-app/packages/client-runtime/src/accessMatrix";
 import { toServerClock } from "@/vendor/t3code-app/packages/client-runtime/src/clock";
 import {
   isConnectClientSession,
   revokesConnectDevices,
-} from "@/vendor/t3code-app/packages/client-runtime/src/environment-access";
+} from "@/vendor/t3code-app/packages/client-runtime/src/environmentAccess";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
@@ -36,7 +36,7 @@ import {
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import { AuthAccessWriteScope, type AuthEnvironmentScope } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { AdvertisedEndpoint } from "@/vendor/t3code-app/packages/contracts/src/remoteAccess";
-import { matrixState, matrixStateLabel } from "@/vendor/t3code-app/packages/client-runtime/src/environment-matrix";
+import { matrixState, matrixStateLabel } from "@/vendor/t3code-app/packages/client-runtime/src/environmentMatrix";
 import { errorDisplayMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { T, useGT, useMessages } from "gt-react";

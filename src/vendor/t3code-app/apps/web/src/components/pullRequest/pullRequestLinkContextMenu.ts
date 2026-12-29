@@ -3,7 +3,7 @@ import type { ContextMenuItem, ContextMenuSource } from "@/vendor/t3code-app/pac
 import {
   type SourceControlDefinition,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 
 import { type M, mSource, getMessages, msg } from "gt-react";
 

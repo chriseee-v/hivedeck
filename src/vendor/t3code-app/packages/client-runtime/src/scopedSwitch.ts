@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { type M, msg, type Msg } from "gt-i18n";
 
 type SwitchEnvironment = { readonly label: string };

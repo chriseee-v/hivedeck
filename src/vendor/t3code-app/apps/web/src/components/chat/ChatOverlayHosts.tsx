@@ -2,7 +2,7 @@
 import type { EnvironmentId, MessageId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { OrchestrationV2ThreadProjection } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
-import { rewindFileRestore } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-repositories";
+import { rewindFileRestore } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRepositories";
 import { useAtomValue } from "@effect/atom-react";
 import { T, Var } from "gt-react";
 import * as Atom from "effect/reactivity/Atom";
@@ -23,7 +23,7 @@ import {
 import { Button } from "../ui/button";
 import { Dialog } from "../ui/dialog";
 import { WizardPopup } from "../ui/wizard";
-import { findRevertCheckpoint } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-checkpoints";
+import { findRevertCheckpoint } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadCheckpoints";
 import { useDeviceState } from "../../state/device";
 import { filesystemEnvironment } from "../../state/filesystem";
 import { useEnvironmentQuery } from "../../state/query";

@@ -10,7 +10,7 @@
  */
 export type OpenCodeEvent = {
   runId: string;
-  type: "text" | "tool" | "step" | "done" | "error";
+  type: "text" | "thinking" | "tool" | "step" | "done" | "error";
   text?: string;
   tool?: string;
   sessionId?: string;

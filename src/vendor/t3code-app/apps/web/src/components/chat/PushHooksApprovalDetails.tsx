@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { pushHooksApprovalRows } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-requests";
+import { pushHooksApprovalRows } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRequests";
 import type { ProviderApprovalPushHooks } from "@/vendor/t3code-app/packages/contracts/src/providerPolicy";
 import { useMessages } from "gt-react";
 

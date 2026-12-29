@@ -3,7 +3,7 @@ import "../../browserPolyfills";
 import { previewUnlock } from "./previewUnlock";
 import type { Database } from "sql.js";
 
-import { boundedZip } from "@/vendor/t3code-app/packages/client-runtime/src/zip/bounded-zip";
+import { boundedZip } from "@/vendor/t3code-app/packages/client-runtime/src/zip/boundedZip";
 import {
   ARCHIVE_ENTRY_MAX_BYTES,
   ARCHIVE_MAX_ENTRIES,

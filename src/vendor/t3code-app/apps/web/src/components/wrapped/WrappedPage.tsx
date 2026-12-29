@@ -7,7 +7,7 @@ import {
 } from "@/vendor/t3code-app/packages/client-runtime/src/connection";
 import { type EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { RelayClientEnvironmentRecord } from "@/vendor/t3code-app/packages/contracts/src/relay";
-import { usageAccessPromptKey } from "@/vendor/t3code-app/packages/client-runtime/src/state/usage-access";
+import { usageAccessPromptKey } from "@/vendor/t3code-app/packages/client-runtime/src/state/usageAccess";
 import {
   connectableWrappedEnvironments,
   deduplicateWrappedEnvironments,

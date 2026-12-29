@@ -7,7 +7,7 @@ import type {
 import { isProviderAvailable, type ServerProvider } from "@/vendor/t3code-app/packages/contracts/src/server";
 import type { ServerSettings } from "@/vendor/t3code-app/packages/contracts/src/settings";
 
-import { readCodexSetupMode } from "@/vendor/t3code-app/packages/client-runtime/src/provider-instance-settings";
+import { readCodexSetupMode } from "@/vendor/t3code-app/packages/client-runtime/src/providerInstanceSettings";
 import { isBrokenVersion, welcomeAgentState } from "./welcomePage.logic";
 
 type ComputerSettings = Pick<ServerSettings, "providerInstances" | "projectSettingsOverrides">;

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { mediaMimeType } from "@/vendor/t3code-app/packages/shared/src/mediaPreview";
 import {

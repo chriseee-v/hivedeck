@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { CommandId, type EnvironmentId, type ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type {

@@ -6,8 +6,8 @@ import {
   handoffRequestDisplay,
   type HandoffRequestItem,
   handoffRequestTarget,
-} from "@/vendor/t3code-app/packages/client-runtime/src/handoff-request";
-import { linkRequestFailureMessage } from "@/vendor/t3code-app/packages/client-runtime/src/link-request";
+} from "@/vendor/t3code-app/packages/client-runtime/src/handoffRequest";
+import { linkRequestFailureMessage } from "@/vendor/t3code-app/packages/client-runtime/src/linkRequest";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

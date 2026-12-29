@@ -10,8 +10,8 @@ import {
   issueTrackerKey,
   createIssuePageRereader,
   type HeldIssuePage,
-} from "@/vendor/t3code-app/packages/client-runtime/src/issue-list";
-import { issueTrackerDetailText } from "@/vendor/t3code-app/packages/client-runtime/src/state/issue-trackers";
+} from "@/vendor/t3code-app/packages/client-runtime/src/issueList";
+import { issueTrackerDetailText } from "@/vendor/t3code-app/packages/client-runtime/src/state/issueTrackers";
 import { issueEntryKey } from "@/vendor/t3code-app/packages/client-runtime/src/state/issues";
 import { leftOutEnvironmentIds } from "@/vendor/t3code-app/packages/client-runtime/src/state/workspace";
 import type { EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";

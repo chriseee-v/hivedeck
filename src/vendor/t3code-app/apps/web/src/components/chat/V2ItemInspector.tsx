@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { T, Var, useGT, useMessages } from "gt-react";
-import { systemNoticeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { systemNoticeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { providerErrorPresentation } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/presentation";
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
@@ -19,7 +19,7 @@ import {
   turnItemNeedsDetailFetch,
   turnItemOutputImages,
   turnItemOutputText,
-} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/item-detail";
+} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/itemDetail";
 import { useFormattingLocale } from "@/vendor/t3code-app/apps/web/src/i18n/I18nProvider";
 import { ExternalLinkIcon } from "lucide-react";
 import { memo, type ReactNode, Suspense, use } from "react";

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /** Text typed into the fields of a settings page and not saved yet. */
 export interface SettingsTextDrafts<Key extends string> {
   /** What the text is saved to. The page saves it before another selection replaces it. */

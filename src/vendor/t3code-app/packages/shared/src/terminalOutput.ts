@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /** Command output as chat shows it: colours, and lines that redraw in place. Like other agent
  * clients, this is not a terminal: escapes that move between rows or address the screen are dropped. */
 

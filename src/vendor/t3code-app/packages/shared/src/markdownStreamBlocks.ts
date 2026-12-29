@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // GitHub keeps Ruby's \p{Word} (UTS #18 \w), spaces and hyphens.
 export function githubHeadingSlug(text: string): string {
   return text

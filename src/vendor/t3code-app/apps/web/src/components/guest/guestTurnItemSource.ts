@@ -2,7 +2,7 @@
 import {
   applyCommandOutputFrame,
   EMPTY_COMMAND_OUTPUT,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/command-output";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/commandOutput";
 import {
   GUEST_COMMAND_OUTPUT_ROUTE,
   GUEST_ITEM_ROUTE,

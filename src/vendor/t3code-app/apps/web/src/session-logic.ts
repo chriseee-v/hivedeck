@@ -18,13 +18,13 @@ import type {
   ToolActivityIcon,
   ToolActivitySource,
 } from "@/vendor/t3code-app/packages/contracts/src/providerRuntime";
-import { systemNoticeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
-import { extractToolActivityPresentation } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/tool-presentation";
+import { systemNoticeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
+import { extractToolActivityPresentation } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/toolPresentation";
 import { classifyToolActivity, collectToolFilePaths } from "@/vendor/t3code-app/packages/shared/src/toolActivity";
 import { formatReadToolLabel, formatSearchToolLabel } from "@/vendor/t3code-app/packages/shared/src/toolActivityCopy";
 import type { HtmlRenderReference } from "@/vendor/t3code-app/packages/shared/src/htmlRender";
-import { nodesKeepAttempts } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/attempt-nodes";
-import { turnItemDetailRevision } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/item-detail";
+import { nodesKeepAttempts } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/attemptNodes";
+import { turnItemDetailRevision } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/itemDetail";
 import type { McpAppReference } from "@/vendor/t3code-app/packages/shared/src/mcpApp";
 import {
   homeWidgetIdFromToolItem,
@@ -37,18 +37,18 @@ import {
   providerErrorPresentation,
   workEntryIndicatesToolFailure,
 } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/presentation";
-import type { ThreadCheckpointSummary } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-checkpoints";
+import type { ThreadCheckpointSummary } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadCheckpoints";
 import type { ThreadHistoryGapSeam } from "@/vendor/t3code-app/packages/client-runtime/src/state/threads";
 import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-requests";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRequests";
 import type { ThreadRunSummary, ThreadRuntimeSummary } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
-import { threadRuntimeHasInterruptibleRun } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-execution";
+import { threadRuntimeHasInterruptibleRun } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadExecution";
 import {
   turnItemIsWithdrawnReply,
   turnItemIsWorkspacePreparation,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/turn-item-presentation";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/turnItemPresentation";
 
 import {
   isImageAttachment,

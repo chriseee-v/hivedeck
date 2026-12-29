@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { PROVIDER_DISPLAY_NAMES } from "@/vendor/t3code-app/packages/contracts/src/model";
 import type { ServerProvider } from "@/vendor/t3code-app/packages/contracts/src/server";
 import { foldSearchText } from "@/vendor/t3code-app/packages/shared/src/path";

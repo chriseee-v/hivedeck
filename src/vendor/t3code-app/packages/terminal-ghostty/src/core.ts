@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { ghosttyConsumedMods, ghosttyKeyForEvent, ghosttyUnshiftedCodepoint } from "./keyCodes";
 import { getKeyboardLayoutMap } from "@/vendor/t3code-app/packages/shared/src/keyboardLayout";
 import { GhosttyRuntime } from "./runtime";

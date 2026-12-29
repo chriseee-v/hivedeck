@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { AssetImageDimensions, AssetResource } from "@/vendor/t3code-app/packages/contracts/src/assets";
 import type { ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import {
@@ -19,10 +20,10 @@ import {
   type T3McpToolDefinition,
   type T3McpToolSummaryAction,
 } from "@/vendor/t3code-app/packages/shared/src/t3McpToolPresentation";
-import { classifyMarkdownImageSource } from "@/vendor/t3code-app/packages/client-runtime/src/markdown-images";
-import { formatConjunctionList } from "@/vendor/t3code-app/packages/client-runtime/src/list-format";
-import { resolveMediaSource } from "@/vendor/t3code-app/packages/client-runtime/src/media-source";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { classifyMarkdownImageSource } from "@/vendor/t3code-app/packages/client-runtime/src/markdownImages";
+import { formatConjunctionList } from "@/vendor/t3code-app/packages/client-runtime/src/listFormat";
+import { resolveMediaSource } from "@/vendor/t3code-app/packages/client-runtime/src/mediaSource";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { viewedImageMarkdownSource } from "@/vendor/t3code-app/packages/shared/src/markdownLinks";
 import { viewedImagePreviewPath } from "@/vendor/t3code-app/packages/shared/src/mediaPreview";
 import { formatTokens } from "@/vendor/t3code-app/packages/shared/src/usageFormat";

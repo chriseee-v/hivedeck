@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export function createRenderScheduler(
   render: () => void,
   request: (callback: FrameRequestCallback) => number = requestAnimationFrame,

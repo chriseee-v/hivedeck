@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { resolveSidebarRowLayout, type SidebarRowLayout } from "../threadRowLayout.ts";
 import type { EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedProjectRef } from "@/vendor/t3code-app/packages/contracts/src/environment";

@@ -2,7 +2,7 @@
 import {
   backgroundCompactionDescription,
   managedCapabilityDenial,
-} from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+} from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { useAuth } from "@clerk/react";
 import { Link } from "@tanstack/react-router";
 import { TriangleAlertIcon, XIcon } from "lucide-react";

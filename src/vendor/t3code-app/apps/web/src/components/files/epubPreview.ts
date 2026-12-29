@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { resolveEpubLocation } from "@/vendor/t3code-app/packages/client-runtime/src/preview/epub-location";
+import { resolveEpubLocation } from "@/vendor/t3code-app/packages/client-runtime/src/preview/epubLocation";
 import { trimAsciiWhitespace } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { scriptNumber } from "@/vendor/t3code-app/packages/shared/src/scriptNumber";
 import { sha1 } from "@noble/hashes/legacy";

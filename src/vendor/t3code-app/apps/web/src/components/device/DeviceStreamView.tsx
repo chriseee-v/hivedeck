@@ -11,7 +11,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/vendor/t3code-app/apps/web/src/lib/utils";
 import { Button } from "@/vendor/t3code-app/apps/web/src/components/ui/button";
 import { renewDeviceHubAccess, useDeviceHubAccess } from "@/vendor/t3code-app/apps/web/src/state/device";
-import { resolveDeviceShape } from "@/vendor/t3code-app/packages/client-runtime/src/device/shape-profile";
+import { resolveDeviceShape } from "@/vendor/t3code-app/packages/client-runtime/src/device/shapeProfile";
 import { deviceKeyboard, deviceModel } from "./deviceModels";
 import { fitDeviceFrame } from "./deviceFrameLayout";
 import { DeviceDuoViewport } from "./DeviceDuoViewport";

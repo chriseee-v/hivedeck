@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { CommandId, MessageId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { canonicalJsonDigest } from "@/vendor/t3code-app/packages/contracts/src/canonicalDigest";
 import type { OrchestrationMessageContext } from "@/vendor/t3code-app/packages/contracts/src/composerContext";

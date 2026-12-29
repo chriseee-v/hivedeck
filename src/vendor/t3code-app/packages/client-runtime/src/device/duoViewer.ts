@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // oxlint-disable effecttsgo/global-timers -- Native display handoff has a bounded acknowledgement window.
 import {
   AmbientLight,

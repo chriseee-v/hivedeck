@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { RelayHostRequest } from "@/vendor/t3code-app/packages/contracts/src/relay";
 import { verifiedHostRequestCode } from "./managedRelayState.ts";
 

@@ -21,16 +21,16 @@ import {
   isProviderInstallActive,
   managedCodexStatus,
   managedCodexUpdateAvailable,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-install";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerInstall";
 import {
   CHATGPT_METHOD,
   chatGptSignInHint,
   chatGptSignOutWarning,
   OTHER_CHATGPT_ACCOUNT_METHOD,
   savedChatGptAccounts,
-} from "@/vendor/t3code-app/packages/client-runtime/src/chatgpt-accounts";
-import { isProviderSignInActive, providerNames } from "@/vendor/t3code-app/packages/client-runtime/src/provider-sign-in";
-import { providerVersionState } from "@/vendor/t3code-app/packages/client-runtime/src/provider-update";
+} from "@/vendor/t3code-app/packages/client-runtime/src/chatGptAccounts";
+import { isProviderSignInActive, providerNames } from "@/vendor/t3code-app/packages/client-runtime/src/providerSignIn";
+import { providerVersionState } from "@/vendor/t3code-app/packages/client-runtime/src/providerUpdate";
 import { codexAuthHandoffUrl } from "@/vendor/t3code-app/packages/shared/src/codexAuthHandoff";
 import { providerAuthReturnUrl } from "@/vendor/t3code-app/packages/shared/src/providerAuthReturnUrl";
 import { ChevronRightIcon, ExternalLinkIcon } from "lucide-react";

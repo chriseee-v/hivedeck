@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { Quaternion, Vector3 } from "three";
 const y = new Vector3(0, 1, 0);
 

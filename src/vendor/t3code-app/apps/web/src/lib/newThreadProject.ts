@@ -3,8 +3,8 @@ import { scopeProjectRef } from "@/vendor/t3code-app/packages/client-runtime/src
 import {
   projectHasReadyProvider,
   resolveNewThreadProject,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/new-thread-project";
-import { selectProjectGroupingSettings } from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/newThreadProject";
+import { selectProjectGroupingSettings } from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import type { EnvironmentProject } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
 import { AuthOrchestrationOperateScope } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { ScopedProjectRef } from "@/vendor/t3code-app/packages/contracts/src/environment";

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { M } from "gt-i18n";
 
 import { codexArtifactTemplatePresentationLabel } from "./codexArtifactTemplatesCopy.ts";

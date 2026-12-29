@@ -1,10 +1,10 @@
 // @ts-nocheck
-import { pastedSecretReferenceFiles } from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+import { pastedSecretReferenceFiles } from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import { scopeProjectRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import type { EnvironmentProject } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
 
 import { hasPendingKeys } from "../components/chat/pendingKeys";

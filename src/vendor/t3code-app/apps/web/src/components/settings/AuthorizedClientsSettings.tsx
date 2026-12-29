@@ -15,12 +15,12 @@ import {
   selectPairingEndpoint,
   selectPairingShareOption,
   togglePairingScopeSelection,
-} from "@/vendor/t3code-app/packages/client-runtime/src/environment-access";
+} from "@/vendor/t3code-app/packages/client-runtime/src/environmentAccess";
 import { toServerClock } from "@/vendor/t3code-app/packages/client-runtime/src/clock";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
-import { formatExpiresInLabel } from "@/vendor/t3code-app/packages/client-runtime/src/relative-time";
+import { formatExpiresInLabel } from "@/vendor/t3code-app/packages/client-runtime/src/relativeTime";
 
-import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { AUTH_SCOPE_OPTIONS as PAIRING_SCOPE_OPTIONS } from "@/vendor/t3code-app/packages/shared/src/authScopeOptions";
 import { CheckIcon, PlusIcon, QrCodeIcon } from "lucide-react";
 import { type ReactNode, memo, useId, useRef, useState } from "react";

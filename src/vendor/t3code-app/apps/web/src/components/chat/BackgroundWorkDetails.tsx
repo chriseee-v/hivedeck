@@ -1,9 +1,9 @@
 // @ts-nocheck
 import { scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import type { ThreadStructure } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
-import type { CommandOutputView } from "@/vendor/t3code-app/packages/client-runtime/src/state/command-output";
-import { commandDisplayText } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/command-label";
-import { formatSubagentDisplayTitle } from "@/vendor/t3code-app/packages/client-runtime/src/state/subagent-display";
+import type { CommandOutputView } from "@/vendor/t3code-app/packages/client-runtime/src/state/commandOutput";
+import { commandDisplayText } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/commandLabel";
+import { formatSubagentDisplayTitle } from "@/vendor/t3code-app/packages/client-runtime/src/state/subagentDisplay";
 import type { EnvironmentId, ThreadId, TurnItemId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { OrchestrationV2PendingBackgroundTask } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
 import {

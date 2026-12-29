@@ -13,7 +13,7 @@ import { usePeerLinkHosts } from "@/vendor/t3code-app/apps/web/src/state/peerLin
 import { useEnvironmentQuery } from "@/vendor/t3code-app/apps/web/src/state/query";
 import { useEnvironmentScope } from "@/vendor/t3code-app/apps/web/src/state/session";
 import { isWslSettingsRowVisible } from "./ConnectionsSettings.logic";
-import { isProviderSettingsEnvironmentAvailable } from "@/vendor/t3code-app/packages/client-runtime/src/provider-instance-settings";
+import { isProviderSettingsEnvironmentAvailable } from "@/vendor/t3code-app/packages/client-runtime/src/providerInstanceSettings";
 import {
   filterAvailableSettingsSearchItems,
   getThreadAutoSettlementSearchAvailability,

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import {
   COMPOSER_CONTEXT_REVIEW_DIFF_MAX_CHARS,
   COMPOSER_CONTEXT_REVIEW_TEXT_MAX_CHARS,

@@ -11,7 +11,7 @@ import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/b
 import {
   mergeUnseenConnectDevices,
   unseenConnectDevices,
-} from "@/vendor/t3code-app/packages/client-runtime/src/connect-device-notices";
+} from "@/vendor/t3code-app/packages/client-runtime/src/connectDeviceNotices";
 import { useAtomValue } from "@effect/atom-react";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";

@@ -22,7 +22,7 @@ import {
   updatingProvidersLabel,
   usageEnvironmentProgress,
   usageLoadingState,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/usage-progress";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/usageProgress";
 
 import {
   isCompatibleUsageContractVersion,
@@ -47,7 +47,7 @@ import { primaryServerKeybindingsAtom, serverEnvironment } from "../../state/ser
 import { isCommandPaletteOpen } from "../../commandPaletteBus";
 import { isModelPickerOpen } from "../../modelPickerVisibility";
 import { shortcutLabelForCommand } from "../../keybindings";
-import type { EnvironmentUsageStatus } from "@/vendor/t3code-app/packages/client-runtime/src/state/usage-selection";
+import type { EnvironmentUsageStatus } from "@/vendor/t3code-app/packages/client-runtime/src/state/usageSelection";
 import { useUsage } from "../../state/usage";
 import { useAtomCommand } from "../../state/use-atom-command";
 import {
@@ -90,7 +90,7 @@ import {
   WorkspaceBreadcrumbText,
 } from "../WorkspaceBreadcrumb";
 import { WorkspacePageContainer } from "../WorkspacePageContainer";
-import type { UsageAccessPrompt } from "@/vendor/t3code-app/packages/client-runtime/src/state/usage-access";
+import type { UsageAccessPrompt } from "@/vendor/t3code-app/packages/client-runtime/src/state/usageAccess";
 import { UsageAccessQuestion } from "./UsageAccessDialog";
 import { UsageLimitsSection } from "./UsageLimits";
 import { UsagePriceOverrides } from "./UsagePriceOverrides";

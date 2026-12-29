@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 const policy = [
   "default-src 'none'",
   "script-src 'unsafe-inline'",

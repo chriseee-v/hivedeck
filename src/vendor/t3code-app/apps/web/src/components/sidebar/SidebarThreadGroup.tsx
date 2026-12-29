@@ -6,17 +6,17 @@ import {
   threadGroupPullRequestCount,
   threadGroups,
   type ThreadGroupDestination,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-groups";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadGroups";
 import {
   canSnooze,
   hasQueuedTurnStart,
   QUEUED_TURN_START_GRACE_MS,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 import {
   hasUnseenCompletion,
   resolveThreadListRowStatus,
   type ThreadListStatus,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-status";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadStatus";
 import type { TimestampFormat } from "@/vendor/t3code-app/packages/contracts/src/settings";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";

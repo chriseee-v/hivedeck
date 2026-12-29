@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { DEFAULT_HOSTED_APP_URL } from "./connectAuth.ts";
 import { trimMessageText } from "./model.ts";
 import { parseUrl } from "./url.ts";

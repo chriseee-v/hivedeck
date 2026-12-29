@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // The server reads a leading `~/` (or `~\`) as the home directory, so a workspace entry inside a
 // folder literally named `~` is opened as `./~/...` and listed as `~/...`.
 export function projectPanelPath(path: string): string {

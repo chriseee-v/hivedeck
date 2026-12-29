@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import {
   Bot,
   ChevronDown,
@@ -23,6 +23,8 @@ import { HOST_ENVIRONMENT_ID } from "@/vendor/t3code/state/environments";
 import { I18nProvider } from "@/vendor/t3code/i18n/I18nProvider";
 import { AppAtomRegistryProvider } from "@/vendor/t3code/rpc/atomRegistry";
 import "@/vendor/t3code/t3-theme.css";
+
+const T3ModelPicker = lazy(() => import("./t3-model-picker"));
 
 const PROVIDER_ENTRIES = new Map([
   [
@@ -104,8 +106,18 @@ export function T3ThreadPane({
   }, []);
 
   const active = threads.find((t) => t.id === activeThreadId) ?? threads[0] ?? null;
-  const running = useMemo(() => threads.filter((t) => t.status === "running"), [threads]);
-  const previous = useMemo(() => threads.filter((t) => t.status !== "running"), [threads]);
+  const running = useMemo(
+    () => threads.filter((t) => !t.parentThreadId && t.status === "running"),
+    [threads],
+  );
+  const previous = useMemo(
+    () => threads.filter((t) => !t.parentThreadId && t.status !== "running"),
+    [threads],
+  );
+  const children = useMemo(
+    () => (active ? threads.filter((t) => t.parentThreadId === active.id) : []),
+    [threads, active],
+  );
 
   useEffect(() => {
     if (active) markRead(active.id);
@@ -329,7 +341,7 @@ export function T3ThreadPane({
           className="flex w-full items-center justify-between px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground"
           aria-expanded={listOpen}
         >
-          All threads ({threads.length})
+          All threads ({running.length + previous.length})
           <ChevronDown className={cn("size-3.5 transition-transform", !listOpen && "-rotate-90")} />
         </button>
         {listOpen && (
@@ -386,6 +398,14 @@ export function T3ThreadPane({
                 </span>
               )}
             </div>
+            {children.length > 0 && (
+              <div>
+                <p className="pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  Subagents ({children.length})
+                </p>
+                {children.map(threadRow)}
+              </div>
+            )}
             {active.messages.length === 0 && (
               <p className="text-xs text-muted-foreground">
                 Nothing here yet — describe the task below.
@@ -405,6 +425,13 @@ export function T3ThreadPane({
                 <p key={m.id} className="font-mono text-[11px] text-muted-foreground">
                   {m.text}
                 </p>
+              ) : m.role === "thinking" ? (
+                <div key={m.id} className="rounded-md px-2.5 py-2 text-muted-foreground">
+                  <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider">
+                    Thinking · {m.time}
+                  </p>
+                  <p className="whitespace-pre-wrap text-[12px] italic leading-5">{m.text}</p>
+                </div>
               ) : (
                 <article key={m.id} className={cn(m.role === "user" && "text-right")}>
                   <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -435,21 +462,15 @@ export function T3ThreadPane({
 
       <div className="shrink-0 border-t p-3">
         <div className="flex items-center gap-2 pb-2">
-          <label className="sr-only" htmlFor="thread-model">
-            Model (OpenCode)
-          </label>
-          <select
-            id="thread-model"
-            value={model}
-            onChange={(e) => setModel(e.target.value)}
-            className="h-8 min-w-0 flex-1 rounded-md border bg-background px-2 font-mono text-[11px] outline-none focus:ring-2 focus:ring-ring"
+          <Suspense
+            fallback={
+              <span className="min-w-0 flex-1 truncate px-1 font-mono text-[11px] text-muted-foreground">
+                {model || "model…"}
+              </span>
+            }
           >
-            {models.map((m) => (
-              <option key={m} value={m}>
-                {m}
-              </option>
-            ))}
-          </select>
+            <T3ModelPicker models={models} model={model} onChange={setModel} />
+          </Suspense>
           {active?.sessionId && (
             <button
               type="button"

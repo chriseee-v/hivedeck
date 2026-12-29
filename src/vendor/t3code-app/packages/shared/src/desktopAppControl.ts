@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { sha256 } from "@noble/hashes/sha2";
 
 export const MACOS_SOCKET_RECLAIM_INTERVAL_MS = 1_000;

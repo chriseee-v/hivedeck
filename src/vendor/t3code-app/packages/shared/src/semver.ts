@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 interface ParsedSemver {
   readonly major: number;
   readonly minor: number;

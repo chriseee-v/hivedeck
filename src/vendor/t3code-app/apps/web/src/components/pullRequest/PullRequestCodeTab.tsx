@@ -7,14 +7,14 @@ import {
   withPullRequestDiffFold,
   type FileDiffFoldChoices,
   type PullRequestDiffFolds,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-diff-fold";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestDiffFold";
 import {
   parsePullRequestAnchor,
   pullRequestDiffPathMatches,
   pullRequestLinkCommit,
   resolvePullRequestAnchorRange,
 } from "@/vendor/t3code-app/packages/shared/src/pullRequestAnchor";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { textDirection } from "@/vendor/t3code-app/apps/web/src/textDirection";
 import type {
   CodeViewItem,
@@ -84,11 +84,11 @@ import {
 import {
   canEditPullRequestComment,
   canResolvePullRequestThread,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-editing";
-import { fileDiffRows } from "@/vendor/t3code-app/packages/client-runtime/src/review-guide-tour";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestEditing";
+import { fileDiffRows } from "@/vendor/t3code-app/packages/client-runtime/src/reviewGuideTour";
 import { isTestChangedFile } from "@/vendor/t3code-app/packages/shared/src/changedFileKind";
-import { orderDiffFilesForReview } from "@/vendor/t3code-app/packages/client-runtime/src/diff-file-order";
-import { orderByTime } from "@/vendor/t3code-app/packages/client-runtime/src/time-order";
+import { orderDiffFilesForReview } from "@/vendor/t3code-app/packages/client-runtime/src/diffFileOrder";
+import { orderByTime } from "@/vendor/t3code-app/packages/client-runtime/src/timeOrder";
 import { isWorkspaceImagePreviewPath } from "@/vendor/t3code-app/packages/shared/src/mediaPreview";
 import {
   buildFileDiffContentVersion,

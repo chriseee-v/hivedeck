@@ -8,7 +8,7 @@ import type { ThreadPullRequestLink } from "@/vendor/t3code-app/packages/contrac
 import {
   sourceControlClients,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import {
   LINKED_PULL_REQUEST_SORTS,
   type LinkedPullRequestSort,
@@ -18,8 +18,8 @@ import {
   resolveThreadPullRequestChains,
   sortPullRequestListLines,
   visibleThreadPullRequests,
-} from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-requests";
-import { canStartThreadPullRequestWatch } from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-request-compatibility";
+} from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequests";
+import { canStartThreadPullRequestWatch } from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequestCompatibility";
 import * as Schema from "effect/Schema";
 import {
   ArrowDownUpIcon,

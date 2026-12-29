@@ -1,12 +1,12 @@
 // @ts-nocheck
 import { useAtom, useAtomSet, useAtomValue } from "@effect/atom-react";
 import { scopedThreadKey, scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
-import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import {
   connectLinkedEnvironment,
   type LinkedThreadOpen,
   resolveLinkedThreadOpen,
-} from "@/vendor/t3code-app/packages/client-runtime/src/linked-thread";
+} from "@/vendor/t3code-app/packages/client-runtime/src/linkedThread";
 import type { EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import { useNavigate, useRouter } from "@tanstack/react-router";

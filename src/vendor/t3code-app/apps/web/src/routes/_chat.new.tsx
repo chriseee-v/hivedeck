@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { parseNewThreadLink } from "@/vendor/t3code-app/packages/client-runtime/src/prompt-links";
+import { parseNewThreadLink } from "@/vendor/t3code-app/packages/client-runtime/src/promptLinks";
 import { createFileRoute } from "@tanstack/react-router";
 import { T, useMessages } from "gt-react";
 import { NewThreadLinkView } from "../components/promptLinks/NewThreadLinkView";

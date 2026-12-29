@@ -6,7 +6,7 @@ import { isModelCostUnknown, type ModelTotals } from "@/vendor/t3code-app/packag
 import {
   mergeAnsweredUsage,
   type EnvironmentUsageStatus,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/usage-selection";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/usageSelection";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { Button } from "../ui/button";
 import {

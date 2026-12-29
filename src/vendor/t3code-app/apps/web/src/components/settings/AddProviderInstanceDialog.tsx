@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { useAtomValue } from "@effect/atom-react";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
-import { acpRegistryAgentConfig } from "@/vendor/t3code-app/packages/client-runtime/src/acp-agents";
+import { acpRegistryAgentConfig } from "@/vendor/t3code-app/packages/client-runtime/src/acpAgents";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 import {
   acpManualProblems,
@@ -12,12 +12,12 @@ import {
   newProviderInstanceIdProblem,
   newProviderNameProblem,
   takenProviderInstanceIds,
-} from "@/vendor/t3code-app/packages/client-runtime/src/new-provider";
+} from "@/vendor/t3code-app/packages/client-runtime/src/newProvider";
 import {
   deriveProviderInstanceRows,
   managedInstanceLocks,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-instance-settings";
-import { deriveProviderSettingsFields } from "@/vendor/t3code-app/packages/client-runtime/src/provider-settings-form";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerInstanceSettings";
+import { deriveProviderSettingsFields } from "@/vendor/t3code-app/packages/client-runtime/src/providerSettingsForm";
 import { squashAtomCommandFailure } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import type { AcpRegistrySearchAgent } from "@/vendor/t3code-app/packages/contracts/src/acpRegistry";
 import { AuthProvidersManageScope } from "@/vendor/t3code-app/packages/contracts/src/auth";

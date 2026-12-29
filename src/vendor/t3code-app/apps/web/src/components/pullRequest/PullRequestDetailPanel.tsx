@@ -5,11 +5,11 @@ import {
   resolvePullRequestReviewAnchor,
   type PullRequestAnchor,
 } from "@/vendor/t3code-app/packages/shared/src/pullRequestAnchor";
-import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@/vendor/t3code-app/packages/client-runtime/src/state/pull-requests";
-import { normalizeThreadPullRequestKey } from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-requests";
+import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@/vendor/t3code-app/packages/client-runtime/src/state/pullRequests";
+import { normalizeThreadPullRequestKey } from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequests";
 import { useAtomValue } from "@effect/atom-react";
 import { usePullRequestStack } from "@/vendor/t3code-app/apps/web/src/state/usePullRequestStack";
-import { pullRequestReferenceHostTarget } from "@/vendor/t3code-app/packages/client-runtime/src/change-request-links";
+import { pullRequestReferenceHostTarget } from "@/vendor/t3code-app/packages/client-runtime/src/changeRequestLinks";
 import { scopeProjectRef, scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import {
   executeAtomQuery,
@@ -92,7 +92,7 @@ import { PullRequestChangeBreakdownStat } from "./PullRequestChangeBreakdownStat
 import {
   pullRequestAuthenticationSettingsProvider,
   sourceControlClients,
-} from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { PullRequestThreadLinks } from "./PullRequestThreadLinks";
 import { vcsEnvironment } from "@/vendor/t3code-app/apps/web/src/state/vcs";
 import { RelativeTime } from "@/vendor/t3code-app/apps/web/src/components/RelativeTime";
@@ -185,7 +185,7 @@ import {
 import {
   allowedPullRequestMergeMethods,
   canPerformPullRequestAction,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-actions";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestActions";
 import { resolvePickableEnvironments } from "./pullRequestProjectAssignment.logic";
 import { PullRequestChecksPopover } from "./PullRequestChecksPopover";
 import {

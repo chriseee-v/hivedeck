@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { useAtomValue } from "@effect/atom-react";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
-import { managedUpdatesDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { managedUpdatesDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import type { DesktopBridge, DesktopUpdateState } from "@/vendor/t3code-app/packages/contracts/src/ipc";
 import { desktopDownloadPage } from "@/vendor/t3code-app/packages/shared/src/cliRelease";
 import * as Schema from "effect/Schema";

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { createChildThreadApprovalsAtom } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-requests";
+import { createChildThreadApprovalsAtom } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRequests";
 import { useAtomValue } from "@effect/atom-react";
 import {
   type EnvironmentCatalogState,
@@ -17,7 +17,7 @@ import {
   createThreadEnvironmentAtoms,
   createThreadFamilyAtoms,
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/threads";
-import { isBranchPullRequestLinkedElsewhere } from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-requests";
+import { isBranchPullRequestLinkedElsewhere } from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequests";
 import { runAtomCommand } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import type { EnvironmentThreadShell } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
 import type { EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";

@@ -8,7 +8,7 @@ import {
   localSnoozeTime,
   resolveCustomSnooze,
   type CustomSnoozeInput,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 import { Button } from "./ui/button";
 import { CalendarIcon, Settings2Icon } from "lucide-react";
 import { Calendar } from "./ui/calendar";

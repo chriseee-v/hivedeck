@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { type AccessPairingLink } from "@/vendor/t3code-app/packages/client-runtime/src/environment-access";
+import { type AccessPairingLink } from "@/vendor/t3code-app/packages/client-runtime/src/environmentAccess";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import {

@@ -3,6 +3,9 @@
  */
 @import "tailwindcss" source(none);
 @source "../src";
+/* The vendored T3 web app brings its own Tailwind entry (its index.css);
+   excluding its ~8000 files from the host scan keeps CSS regeneration fast. */
+@source not "../src/vendor/t3code-app/**/*";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));

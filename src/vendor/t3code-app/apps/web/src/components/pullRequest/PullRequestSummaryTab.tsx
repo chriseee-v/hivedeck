@@ -3,7 +3,7 @@ import { pullRequestCommentPreview } from "./pullRequestMarkdown.logic";
 import { parsePullRequestAnchor } from "@/vendor/t3code-app/packages/shared/src/pullRequestAnchor";
 import { holdLinkedNodeInView, holdScrollTop } from "./holdLinkedNodeInView";
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { workflowRunsAboutPullRequest } from "@/vendor/t3code-app/packages/client-runtime/src/workflows";
 import { useAtomCommand } from "@/vendor/t3code-app/apps/web/src/state/use-atom-command";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
@@ -101,7 +101,7 @@ import {
   settleDescriptionSave,
   startDescriptionSave,
   type DescriptionDraft,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-editing";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestEditing";
 import { setMarkdownTaskChecked } from "@/vendor/t3code-app/packages/shared/src/markdownTaskEdits";
 import { PullRequestMarkdown } from "./PullRequestMarkdown";
 import { PullRequestCommentBody } from "./PullRequestCommentBody";
@@ -112,9 +112,9 @@ import {
   pullRequestCompletionScope,
 } from "./PullRequestMarkdownTextarea";
 import { PullRequestReactionBar } from "./PullRequestReactions";
-import { isGitLabApprovalWithdrawal } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-activity-filter";
-import { canReactPullRequestComment } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-reactions";
-import { reviewThreadDiffFocus } from "@/vendor/t3code-app/packages/client-runtime/src/review-guide-tour";
+import { isGitLabApprovalWithdrawal } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestActivityFilter";
+import { canReactPullRequestComment } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestReactions";
+import { reviewThreadDiffFocus } from "@/vendor/t3code-app/packages/client-runtime/src/reviewGuideTour";
 import { PullRequestResolveThreadButton } from "./PullRequestResolveThreadButton";
 import { PullRequestConversationGhost } from "./PullRequestGhosts";
 import { sectionCollapseAnchorScrollTop } from "./pullRequestSummaryScroll.logic";

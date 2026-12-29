@@ -18,9 +18,9 @@ import {
   resolvePendingUserInputAnswer,
   type PendingUserInputAnswer,
   type PendingUserInputDraftAnswer,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/pending-user-input";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/pendingUserInput";
 
-import { collectInlineContextIds } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+import { collectInlineContextIds } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import {
   previewAnnotationContextRecord,
   reviewCommentContextRecord,

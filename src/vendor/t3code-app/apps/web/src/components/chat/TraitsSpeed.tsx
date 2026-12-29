@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { serviceTierSpeed } from "@/vendor/t3code-app/packages/client-runtime/src/model-traits";
+import { serviceTierSpeed } from "@/vendor/t3code-app/packages/client-runtime/src/modelTraits";
 import type { ProviderOptionDescriptor } from "@/vendor/t3code-app/packages/contracts/src/model";
 import type { ProviderDriverKind } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import { getProviderOptionCurrentValue } from "@/vendor/t3code-app/packages/shared/src/model";

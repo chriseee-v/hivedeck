@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { isMacPlatform, US_SHIFTED_TO_UNSHIFTED_KEYS } from "@/vendor/t3code-app/packages/shared/src/keybindings";
 
 // This order mirrors GhosttyKey in ghostty/vt/key/event.h. The values are

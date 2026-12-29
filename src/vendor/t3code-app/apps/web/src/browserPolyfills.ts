@@ -1,4 +1,5 @@
 // @ts-nocheck
+export {};
 // Safari before 17.4 lacks these, and the build target only lowers syntax. Workers have their own
 // globals, so one that needs these imports this file too.
 Promise.withResolvers ??= function withResolvers<T>() {

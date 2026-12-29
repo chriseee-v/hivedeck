@@ -26,7 +26,7 @@ import { secretProviderUses } from "./SecretsSettings.logic";
 import {
   classifyProviderEnvironmentAccess,
   resolveRemoteOperateAccess,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-instance-settings";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerInstanceSettings";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { RedactedSensitiveText } from "./RedactedSensitiveText";
 import { useSearchableSetting } from "./settingsSearch";

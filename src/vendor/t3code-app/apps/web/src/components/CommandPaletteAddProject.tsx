@@ -3,7 +3,7 @@ import {
   type AddProjectRemoteSource,
   type NewProjectPublishTarget,
 } from "@/vendor/t3code-app/packages/client-runtime/src/operations/projects";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import type { SourceControlProviderKind } from "@/vendor/t3code-app/packages/contracts/src/sourceControl";
 import { FolderGit2Icon, LinkIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";

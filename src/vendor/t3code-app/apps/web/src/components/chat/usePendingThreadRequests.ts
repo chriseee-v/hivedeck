@@ -15,7 +15,7 @@ import {
   questionAnswerModel,
   seedUserInputDraftAnswers,
   userInputDraftKey,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-requests";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRequests";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
@@ -39,7 +39,7 @@ import {
   setPendingUserInputCustomAnswer,
   togglePendingUserInputOptionSelection,
   type PendingUserInputDraftAnswer,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/pending-user-input";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/pendingUserInput";
 import {
   carryDisplacedCustomAnswerIntoPrompt,
   withdrawDisplacedCustomAnswerFromPrompt,

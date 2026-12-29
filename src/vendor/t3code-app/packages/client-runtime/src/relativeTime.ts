@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // oxlint-disable effecttsgo/global-date -- relative labels default to the wall clock.
 import { mSource, msg, part, select, type M, type Msg } from "gt-i18n";
 

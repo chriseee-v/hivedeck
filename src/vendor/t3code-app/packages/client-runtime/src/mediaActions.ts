@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { isWindowsAbsolutePath } from "@/vendor/t3code-app/packages/shared/src/path";
 
 // The file host can use a different path style from the client.

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export type ThreadHistoryAutoLoadTarget =
   | { readonly kind: "top" }
   | { readonly kind: "gap"; readonly seamItemId: string };

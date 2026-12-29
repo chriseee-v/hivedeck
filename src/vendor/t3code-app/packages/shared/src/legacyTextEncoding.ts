@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export type LegacyTextEncoding = "gb18030" | "euc-kr";
 
 let commonHangul: ReadonlySet<string> | undefined;

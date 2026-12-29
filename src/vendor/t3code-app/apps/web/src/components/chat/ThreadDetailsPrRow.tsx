@@ -1,6 +1,6 @@
 // @ts-nocheck
-import { resolvePullRequestDetailChecks } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-checks";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { resolvePullRequestDetailChecks } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestChecks";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { changeRequestTermKind } from "../pullRequest/changeRequestTerm";
 import { T, useGT, useMessages, Var, select, plural, part as gtPart } from "gt-react";
 import { useFormattingLocale } from "@/vendor/t3code-app/apps/web/src/i18n/I18nProvider";
@@ -45,7 +45,7 @@ import {
   resolvePullRequestMergeMethod,
   resolveThreadPanelPullRequestAction,
 } from "../pullRequest/pullRequestDetail.logic";
-import { allowedPullRequestMergeMethods } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-actions";
+import { allowedPullRequestMergeMethods } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestActions";
 import { PullRequestChecksPopover } from "../pullRequest/PullRequestChecksPopover";
 import {
   pullRequestChecksState,

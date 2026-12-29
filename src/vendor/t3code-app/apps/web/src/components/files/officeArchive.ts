@@ -1,8 +1,8 @@
 // @ts-nocheck
 import { graphemePrefix } from "@/vendor/t3code-app/packages/shared/src/graphemes";
-import { boundedZip } from "@/vendor/t3code-app/packages/client-runtime/src/zip/bounded-zip";
+import { boundedZip } from "@/vendor/t3code-app/packages/client-runtime/src/zip/boundedZip";
 import JSZip from "jszip";
-import { checkZipDirectory } from "@/vendor/t3code-app/packages/client-runtime/src/zip/directory";
+import { checkZipDirectory } from "@/vendor/t3code-app/packages/client-runtime/src/zip/zipDirectory";
 import { SaxesParser } from "saxes";
 import { externalUrl } from "./office/links";
 import { columnDigitWidth } from "./office/sheet-sizing";

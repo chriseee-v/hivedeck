@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ContentMatch, NodeType, Schema } from "@tiptap/pm/model";
 import type { EditorState, Transaction } from "@tiptap/pm/state";
 import { Selection, TextSelection } from "@tiptap/pm/state";

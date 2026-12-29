@@ -8,7 +8,7 @@ import {
 } from "../hooks/useCopyToClipboard";
 import * as Schema from "effect/Schema";
 import * as Atom from "effect/reactivity/Atom";
-import { formatFilePathForClipboard } from "@/vendor/t3code-app/packages/client-runtime/src/media-actions";
+import { formatFilePathForClipboard } from "@/vendor/t3code-app/packages/client-runtime/src/mediaActions";
 import { readLocalApi } from "../localApi";
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { ComposerContextLabel } from "./ComposerContextLabel";

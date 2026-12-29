@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import * as Predicate from "effect/Predicate";
 
 export const MCP_APP_PROTOCOL_VERSION = "2026-01-26";

@@ -6,16 +6,16 @@ import {
   providerInstanceName,
   readProviderConfigText,
   withProviderEnabled,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-instance-settings";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerInstanceSettings";
 import {
   getProviderInstanceSummary,
   installedProviderVersion,
   providerStatusTone,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-status";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerStatus";
 import {
   hasProviderCompatibilityWarning,
   providerVersionState,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-update";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerUpdate";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ProviderInstanceConfig } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import type { ServerProvider } from "@/vendor/t3code-app/packages/contracts/src/server";

@@ -9,7 +9,7 @@ import {
   issueTrackerConnectFailure,
   issueTrackerScopeOptions,
   issueTrackerSummary,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/issue-trackers";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/issueTrackers";
 import { squashAtomCommandFailure } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import { T, useGT, useMessages } from "gt-react";
 import { ChevronDownIcon, ExternalLinkIcon, PlusIcon, XIcon } from "lucide-react";

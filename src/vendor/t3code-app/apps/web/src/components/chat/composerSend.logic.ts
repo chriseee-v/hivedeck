@@ -3,7 +3,7 @@ import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/b
 import type { ThreadContextRecord } from "@/vendor/t3code-app/packages/contracts/src/composerContext";
 import { mSource, msg } from "gt-react";
 import type { MessageResolver } from "../../i18n/messages";
-import { collectInlineContextIds } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+import { collectInlineContextIds } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import type { ComposerThreadDraftState } from "../../composerDraftStore";
 
 /** Compare user content, including edited image bytes, without treating upload metadata as an edit. */

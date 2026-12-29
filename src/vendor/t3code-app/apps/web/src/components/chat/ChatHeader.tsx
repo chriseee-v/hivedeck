@@ -8,14 +8,14 @@ import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/
 import {
   resolveProjectDisplayTitle,
   selectProjectGroupingSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import type { EnvironmentProject } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import { T, useGT, useMessages, Var } from "gt-react";
-import { scratchProjectDefaultLabel } from "@/vendor/t3code-app/packages/client-runtime/src/state/scratch-project-title";
+import { scratchProjectDefaultLabel } from "@/vendor/t3code-app/packages/client-runtime/src/state/scratchProjectTitle";
 import { ChevronDownIcon } from "lucide-react";
 import {
   memo,

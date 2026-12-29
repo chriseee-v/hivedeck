@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export type ComposerSelectionRange = {
   start: number;
   end: number;

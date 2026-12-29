@@ -34,7 +34,7 @@ import type {
   OrchestrationV2RemoteTaskChild,
   OrchestrationV2ThreadShell,
 } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
-import type { ThreadCheckpointSummary } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-checkpoints";
+import type { ThreadCheckpointSummary } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadCheckpoints";
 import * as Atom from "effect/reactivity/Atom";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentProjects } from "./projects";
@@ -51,7 +51,7 @@ import { translatableError } from "@/vendor/t3code-app/packages/client-runtime/s
 import {
   hasAnyThreadSubagents,
   hasSettledDelegatedChild,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-subagents";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSubagents";
 import { quietThreadShellList, threadFamilyRead } from "@/vendor/t3code-app/packages/client-runtime/src/state/threads";
 
 const EMPTY_THREAD_REFS: ReadonlyArray<ScopedThreadRef> = Object.freeze([]);

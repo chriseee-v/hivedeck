@@ -8,7 +8,7 @@ import {
   createSystemSpeech,
   isAppleWebKit,
   type SpeechPlayback,
-} from "@/vendor/t3code-app/packages/client-runtime/src/read-aloud";
+} from "@/vendor/t3code-app/packages/client-runtime/src/readAloud";
 import { readPreparedConnection } from "../state/session";
 import { canCapturePlayback, playbackLevels } from "./playbackLevels";
 import { runEnvironmentSpeech } from "./runEnvironmentSpeech";

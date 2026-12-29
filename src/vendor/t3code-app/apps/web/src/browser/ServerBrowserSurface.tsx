@@ -16,7 +16,7 @@ import {
   type PreviewStreamSelectMenu,
   type PreviewStreamViewport,
   previewStreamHostSetupMessage,
-} from "@/vendor/t3code-app/packages/client-runtime/src/preview/server-browser-stream";
+} from "@/vendor/t3code-app/packages/client-runtime/src/preview/serverBrowserStream";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { PreviewStreamHostSetup, PreviewViewportSetting } from "@/vendor/t3code-app/packages/contracts/src/preview";
 import {

@@ -2,8 +2,8 @@
 import {
   pullRequestAuthorPriority,
   pullRequestMergeReadinessTier,
-} from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-requests";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequests";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { msg } from "gt-react";
 
 import type { EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
@@ -25,14 +25,14 @@ import {
 } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
 import type { ThreadPullRequestSnapshot } from "@/vendor/t3code-app/packages/contracts/src/threadPullRequest";
 
-import { isStalePullRequestReply } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-reply";
+import { isStalePullRequestReply } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestReply";
 import {
   compareUpdateTimestamps,
   sortPullRequestsByRecency,
   type EnvironmentPullRequestEntry,
   type MergedPullRequestList,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-list-merge";
-import { toSortableTimestamp } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-sort";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestListMerge";
+import { toSortableTimestamp } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSort";
 import { resolveEventKeys, type ShortcutEventLike } from "@/vendor/t3code-app/packages/shared/src/keybindingMatching";
 import { foldPullRequestCompletionSearch } from "@/vendor/t3code-app/packages/shared/src/pullRequestComposerTrigger";
 import type { PullRequestListSort } from "./pullRequestListPreferences";

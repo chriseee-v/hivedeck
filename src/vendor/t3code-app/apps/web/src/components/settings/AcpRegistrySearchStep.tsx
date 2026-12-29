@@ -19,7 +19,7 @@ import {
   acpRegistrySearchInput,
   isConfiguredAcpRegistryAgent,
   isFirstClassAcpAgent,
-} from "@/vendor/t3code-app/packages/client-runtime/src/acp-agents";
+} from "@/vendor/t3code-app/packages/client-runtime/src/acpAgents";
 import { ChevronDownIcon, ExternalLinkIcon, SearchIcon } from "lucide-react";
 import { type M, msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { type FormEvent, type Ref, useState } from "react";

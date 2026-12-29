@@ -9,7 +9,7 @@ import {
   memberIconFallbacks,
   sameProjects,
   type ProjectGroupingSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import { WS_METHODS } from "@/vendor/t3code-app/packages/contracts/src/rpc";
 
 import { environmentCatalog } from "../connection/catalog";

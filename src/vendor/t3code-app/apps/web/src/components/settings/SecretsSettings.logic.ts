@@ -10,8 +10,8 @@ import {
   secretReferencesInSettings,
 } from "@/vendor/t3code-app/packages/contracts/src/settingsSecretValue";
 import { CLOUD_SPEECH_LABELS, CloudSpeechProvider } from "@/vendor/t3code-app/packages/contracts/src/speech";
-import { getProviderClient } from "@/vendor/t3code-app/packages/client-runtime/src/provider-clients";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { getProviderClient } from "@/vendor/t3code-app/packages/client-runtime/src/providerClients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";
@@ -19,7 +19,7 @@ import type { MessageResolver } from "../../i18n/messages";
 import {
   deriveProviderSettingsFields,
   type SettingsFormDefinition,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-settings-form";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerSettingsForm";
 
 type SecretUseSettings = Pick<
   ServerSettings,

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /* oxlint-disable eslint/no-useless-escape -- vendored Project Nayuki code, kept as upstream wrote it. */
 /*
  * QR Code generator library (TypeScript)

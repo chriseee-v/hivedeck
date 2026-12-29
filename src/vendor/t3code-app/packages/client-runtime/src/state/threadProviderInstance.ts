@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { resolveOfficialAcpRegistryIconUrl } from "@/vendor/t3code-app/packages/contracts/src/acpRegistry";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ProviderDriverKind } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";

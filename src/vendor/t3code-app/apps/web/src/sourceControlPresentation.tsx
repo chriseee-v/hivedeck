@@ -1,15 +1,15 @@
 // @ts-nocheck
 import type { ElementType } from "react";
 import type { SourceControlProviderInfo } from "@/vendor/t3code-app/packages/contracts/src/sourceControl";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import type {
   ChangeRequestTerminology,
   SourceControlDefinition,
-} from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { PullRequestGlyph } from "@/vendor/t3code-app/apps/web/src/components/pullRequest/pullRequestIcons";
 import { SourceControlIconArtwork } from "./components/SourceControlIconArtwork";
 
-export type { ChangeRequestTerminology } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+export type { ChangeRequestTerminology } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 
 type SourceControlIcon = ElementType<{ className?: string }>;
 

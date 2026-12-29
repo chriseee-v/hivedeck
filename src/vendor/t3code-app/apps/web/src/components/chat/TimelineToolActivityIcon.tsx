@@ -1,5 +1,5 @@
 // @ts-nocheck
-import type { WorkEntryIconName } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/entry-icon";
+import type { WorkEntryIconName } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/entryIcon";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
 import type { ToolActivityIcon } from "@/vendor/t3code-app/packages/contracts/src/providerRuntime";
 import { toolActivityFaviconUrl } from "@/vendor/t3code-app/packages/shared/src/favicon";

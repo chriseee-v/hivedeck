@@ -1,5 +1,5 @@
 // @ts-nocheck
-import type { SourceControlIcon } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import type { SourceControlIcon } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { useId, type SVGProps } from "react";
 
 /** Draws a host's mark from its definition's artwork. */

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { runAtomCommand, squashAtomCommandFailure } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";

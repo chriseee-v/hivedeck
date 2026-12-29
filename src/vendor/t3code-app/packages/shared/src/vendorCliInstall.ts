@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /**
  * The vendors' own install scripts for the CLIs T3 Code can set up on first run. The server runs
  * these and the clients show them, so both read this one table. None needs Node or sudo.

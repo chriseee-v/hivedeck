@@ -4,7 +4,7 @@ import {
   type SubagentWorkflowGroup,
   type RuntimeSubagent,
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/subagentRuntime";
-import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import { useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ProviderDriverKind, ProviderInstanceId } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";

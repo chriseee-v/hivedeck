@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { formatConjunctionList } from "@/vendor/t3code-app/packages/client-runtime/src/list-format";
+import { formatConjunctionList } from "@/vendor/t3code-app/packages/client-runtime/src/listFormat";
 import { mSource, msg, part, plural } from "gt-react";
 
 import type { MessageResolver } from "@/vendor/t3code-app/apps/web/src/i18n/messages";

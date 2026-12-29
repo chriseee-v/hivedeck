@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { THEME_COLOR_ROLES } from "./themePalettes.ts";
 
 const FETCHES_BY_STRING = /image-set\(|\bsrc\(/i;

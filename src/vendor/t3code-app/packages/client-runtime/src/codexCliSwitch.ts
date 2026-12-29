@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { isManagedSettingPath, type ManagedPolicySummary } from "@/vendor/t3code-app/packages/contracts/src/managedPolicy";
 import type {

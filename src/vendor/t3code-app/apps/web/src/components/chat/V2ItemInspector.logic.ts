@@ -3,7 +3,7 @@ import type {
   OrchestrationV2FileChangeDetail,
   OrchestrationV2TurnItem,
 } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
-import { turnItemHasDetail } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/item-detail";
+import { turnItemHasDetail } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/itemDetail";
 import { isHostPath, resolveWorkspaceFilePath } from "@/vendor/t3code-app/packages/shared/src/path";
 import { collectToolFilePaths } from "@/vendor/t3code-app/packages/shared/src/toolActivity";
 

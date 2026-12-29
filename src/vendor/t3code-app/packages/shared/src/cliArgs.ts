@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export interface ParsedCliArgs {
   readonly flags: Record<string, string | null>;
   readonly positionals: string[];

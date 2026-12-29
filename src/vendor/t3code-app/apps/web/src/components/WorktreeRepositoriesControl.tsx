@@ -3,7 +3,7 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import {
   resolveWorktreeRepositorySelection,
   type WorktreeRepositoryChoice,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-repositories";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRepositories";
 import type { EnvironmentProject } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
 import { trimAsciiWhitespace } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { foldSearchText } from "@/vendor/t3code-app/packages/shared/src/path";

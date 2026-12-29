@@ -32,7 +32,7 @@ import { reuseProvidersIgnoringCheckedAt } from "./serverProviders.logic";
 import {
   type ProviderUpdateCandidate,
   uncheckedProviderNames,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-update-all";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerUpdateAll";
 import { reuseProviderUpdateCandidates } from "../components/ProviderUpdateLaunchNotification.logic";
 
 export const serverEnvironment = createServerEnvironmentAtoms(connectionAtomRuntime, {

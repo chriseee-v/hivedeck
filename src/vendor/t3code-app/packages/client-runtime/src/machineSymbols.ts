@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { EnvironmentMachineKind } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import { resolveEnvironmentMachineKind } from "@/vendor/t3code-app/packages/contracts/src/server";

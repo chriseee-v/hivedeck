@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { Spinner } from "@/vendor/t3code-app/apps/web/src/components/ui/spinner";
-import { selectProjectGroupingSettings } from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+import { selectProjectGroupingSettings } from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import type { EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type {
   PullRequestActor,

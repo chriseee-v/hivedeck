@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { isWindowsAbsolutePath } from "@/vendor/t3code-app/packages/shared/src/path";
 
 import { safeDecodeURIComponent } from "@/vendor/t3code-app/packages/shared/src/markdownLinks";

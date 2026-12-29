@@ -1,5 +1,5 @@
 // @ts-nocheck
-import type { RunFolds } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/run-folds";
+import type { RunFolds } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/runFolds";
 import type { MessageId, RunId, RunAttemptId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 
 export interface TimelineRunObservation {

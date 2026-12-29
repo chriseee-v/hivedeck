@@ -2,7 +2,7 @@
 import {
   worktreeRepositoryChoices,
   type WorktreeRepositoryChoice,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-repositories";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRepositories";
 import type { EnvironmentProject } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
 import { useEffect, useEffectEvent } from "react";
 

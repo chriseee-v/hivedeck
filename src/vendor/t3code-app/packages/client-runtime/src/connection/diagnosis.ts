@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import {
   t3ConnectTroubleshootingUrl,
   type T3ConnectTroubleshootingSection,

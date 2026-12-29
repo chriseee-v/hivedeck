@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { type CliReleaseChannel, cliReleaseChannelOf } from "./cliRelease.ts";
 
 export type ReleaseChannel = "dev" | CliReleaseChannel;

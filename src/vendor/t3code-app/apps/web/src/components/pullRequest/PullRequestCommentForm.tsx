@@ -1,6 +1,6 @@
 // @ts-nocheck
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
-import { canPerformPullRequestAction } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-actions";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
+import { canPerformPullRequestAction } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestActions";
 import { useAtomCommand } from "@/vendor/t3code-app/apps/web/src/state/use-atom-command";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { PullRequestDetailView, PullRequestRef } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";

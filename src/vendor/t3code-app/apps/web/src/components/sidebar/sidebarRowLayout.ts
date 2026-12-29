@@ -1,7 +1,7 @@
 // @ts-nocheck
-import type { SidebarRowToken } from "@/vendor/t3code-app/packages/client-runtime/src/thread-row-layout";
+import type { SidebarRowToken } from "@/vendor/t3code-app/packages/client-runtime/src/threadRowLayout";
 
-export * from "@/vendor/t3code-app/packages/client-runtime/src/thread-row-layout";
+export * from "@/vendor/t3code-app/packages/client-runtime/src/threadRowLayout";
 
 const SHARED_TEXT_CLASS_NAME = "min-w-0 max-w-max basis-0 grow-[100]";
 

@@ -2,7 +2,7 @@
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { IssueTrackerConnectionList } from "@/vendor/t3code-app/packages/contracts/src/issue";
-import { resolveIssueLinkTarget } from "@/vendor/t3code-app/packages/client-runtime/src/issue-links";
+import { resolveIssueLinkTarget } from "@/vendor/t3code-app/packages/client-runtime/src/issueLinks";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
 

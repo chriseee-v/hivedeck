@@ -2,7 +2,7 @@
 import {
   type LinkedThreadOpen,
   resolveLinkedThreadOpen,
-} from "@/vendor/t3code-app/packages/client-runtime/src/linked-thread";
+} from "@/vendor/t3code-app/packages/client-runtime/src/linkedThread";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 
 import { useConnectedEnvironmentIds, useEnvironmentLabel } from "../../state/environments";

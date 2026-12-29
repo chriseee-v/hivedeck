@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { getFiletypeFromFileName } from "@pierre/diffs";
 import type { ProjectContentMatch } from "@/vendor/t3code-app/packages/contracts/src/project";
-import { splitMatchedLine } from "@/vendor/t3code-app/packages/client-runtime/src/project-content-search";
+import { splitMatchedLine } from "@/vendor/t3code-app/packages/client-runtime/src/projectContentSearch";
 import { memo, Suspense, use, type CSSProperties } from "react";
 
 import { useDiffThemeName, type DiffThemeName } from "@/vendor/t3code-app/apps/web/src/lib/diffRendering";

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { unsetInheritedGitRepositoryEnv } from "./gitRepositoryEnv.ts";
 
 // A test run started from `git bisect run`, `git rebase --exec` or a hook inherits GIT_DIR. Every git

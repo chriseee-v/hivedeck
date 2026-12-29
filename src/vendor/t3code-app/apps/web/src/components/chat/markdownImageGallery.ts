@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { mediaKindFromPath } from "@/vendor/t3code-app/packages/shared/src/mediaPreview";
-import { mediaUrlReference } from "@/vendor/t3code-app/packages/client-runtime/src/media-reference";
+import { mediaUrlReference } from "@/vendor/t3code-app/packages/client-runtime/src/mediaReference";
 import type { ExpandedImageItem, ExpandedImagePreview } from "./ExpandedImagePreview";
 import { resolveExternalWebLinkHost } from "./externalLinkContextMenu";
 import { resolveProtocolRelativeMediaUrl } from "../media/mediaContent";

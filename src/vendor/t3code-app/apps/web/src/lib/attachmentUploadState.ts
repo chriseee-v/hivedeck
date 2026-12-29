@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { wholeUploadPercent } from "@/vendor/t3code-app/packages/client-runtime/src/upload-progress";
+import { wholeUploadPercent } from "@/vendor/t3code-app/packages/client-runtime/src/uploadProgress";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { mSource, msg, type Msg } from "gt-react";
 

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { chooseSeparateModel } from "@/vendor/t3code-app/packages/client-runtime/src/provider-instance-settings";
+import { chooseSeparateModel } from "@/vendor/t3code-app/packages/client-runtime/src/providerInstanceSettings";
 import type { ModelSelection } from "@/vendor/t3code-app/packages/contracts/src/modelSelection";
 import type { ProviderDriverKind, ProviderInstanceId } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import {

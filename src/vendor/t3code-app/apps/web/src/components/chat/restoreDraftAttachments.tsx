@@ -4,7 +4,7 @@ import {
   type ComposerContextReference,
   formatInlineContextReference,
   removeInlineContextReference,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import { isSameAttachmentFile } from "@/vendor/t3code-app/packages/client-runtime/src/state/attachments";
 import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@/vendor/t3code-app/packages/contracts/src/chatAttachment";
 import { replaceComposerContextReferences } from "@/vendor/t3code-app/packages/shared/src/composerContextReferences";

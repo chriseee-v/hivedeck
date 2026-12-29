@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { pastedSecretReferenceFiles } from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+import { pastedSecretReferenceFiles } from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 import { useParams } from "@tanstack/react-router";
 import { scopeProjectRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";

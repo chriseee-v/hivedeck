@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
-import { newChatGptAccount, newChatGptAccountId } from "@/vendor/t3code-app/packages/client-runtime/src/new-provider";
+import { newChatGptAccount, newChatGptAccountId } from "@/vendor/t3code-app/packages/client-runtime/src/newProvider";
 import { squashAtomCommandFailure } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import { AuthProvidersManageScope } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";

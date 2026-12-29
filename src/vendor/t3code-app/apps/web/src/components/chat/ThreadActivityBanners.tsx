@@ -10,16 +10,16 @@ import type { EnvironmentThreadShell, ThreadStructure } from "@/vendor/t3code-ap
 import {
   sideThreadOpenIntentOf,
   type SideThreadOpenIntent,
-} from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import {
   compactBackgroundWorkLabels,
   presentPendingBackgroundWork,
   presentProviderGoal,
   providerGoalControls,
   type RunStopPresentation,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-execution";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadExecution";
 import { childThreadInputsTitle } from "@/vendor/t3code-app/packages/client-runtime/src/state/threads";
-import { commandDisplayText } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/command-label";
+import { commandDisplayText } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/commandLabel";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg, T, Var } from "gt-react";
 import {

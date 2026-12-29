@@ -17,7 +17,7 @@ import { flushSync } from "react-dom";
 import { BackgroundThreadContext } from "./backgroundThread";
 import { useStableCallback } from "@/vendor/t3code-app/apps/web/src/hooks/useStableCallback";
 import { type PendingUserInput } from "../../session-logic";
-import type { PendingUserInputDraftAnswer } from "@/vendor/t3code-app/packages/client-runtime/src/state/pending-user-input";
+import type { PendingUserInputDraftAnswer } from "@/vendor/t3code-app/packages/client-runtime/src/state/pendingUserInput";
 import { derivePendingUserInputProgress } from "../../pendingUserInput";
 import { CheckboxMark } from "../ui/checkbox";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";

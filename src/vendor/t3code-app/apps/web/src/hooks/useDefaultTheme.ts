@@ -2,7 +2,7 @@
 import {
   newestAgentSidebarRowLayout,
   sidebarRowLayoutEditedAt,
-} from "@/vendor/t3code-app/packages/client-runtime/src/thread-row-layout";
+} from "@/vendor/t3code-app/packages/client-runtime/src/threadRowLayout";
 
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { localEnvironmentIdAtom } from "../state/primaryEnvironment";

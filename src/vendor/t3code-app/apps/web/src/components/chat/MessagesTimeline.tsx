@@ -5,7 +5,7 @@ import { setReadAloudRevealer } from "../../speech/readAloudHighlight";
 import { readAloudSourceAt } from "../../speech/readAloudHighlight";
 import { toastReadAloudError } from "./ReadAloudButton";
 import { T, useGT, useMessages, Var } from "gt-react";
-import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import type { ThreadRunSummary } from "@/vendor/t3code-app/packages/client-runtime/src/state/models";
 import {
   historyGapSeamsByRow,
@@ -47,8 +47,8 @@ import {
   INITIAL_RUN_FOLDS,
   runFoldsAfterLatestRunChange,
   toggleRunFold,
-} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/run-folds";
-import { resolveWorkGroupScrollAnchor } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/scroll-anchor";
+} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/runFolds";
+import { resolveWorkGroupScrollAnchor } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/scrollAnchor";
 import type { WorkflowOpening } from "@/vendor/t3code-app/packages/client-runtime/src/state/subagentRuntime";
 import { flushSync } from "react-dom";
 import { observeResize } from "@/vendor/t3code-app/apps/web/src/lib/observeResize";
@@ -111,7 +111,7 @@ import type { AssistantCitationSourceAnchor } from "@/vendor/t3code-app/apps/web
 import type { ShortcutMatchContext } from "@/vendor/t3code-app/apps/web/src/keybindings";
 import { type AssistantCitationRequest } from "./AssistantCitationSource";
 import { useAssistantCitationTarget } from "./useAssistantCitationTarget";
-import { worktreeSetupAgentStarted } from "@/vendor/t3code-app/packages/client-runtime/src/worktree-setup";
+import { worktreeSetupAgentStarted } from "@/vendor/t3code-app/packages/client-runtime/src/worktreeSetup";
 import { resolveCitationPhase, type CitedHistory } from "./citationProcedure";
 import {
   resolveTimelineIsAtEnd,

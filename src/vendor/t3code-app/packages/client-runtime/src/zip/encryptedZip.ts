@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import {
   ERR_ENCRYPTED,
   ERR_INVALID_PASSWORD,

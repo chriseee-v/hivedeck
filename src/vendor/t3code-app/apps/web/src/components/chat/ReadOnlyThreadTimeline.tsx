@@ -4,8 +4,8 @@ import {
   deriveRunlessWorkStartedAt,
   deriveThreadActivityRun,
   deriveThreadStructureRuntime,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-execution";
-import { createQuestionHistoryProjector } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-requests";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadExecution";
+import { createQuestionHistoryProjector } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRequests";
 import { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type {
   OrchestrationV2ProjectedTurnItem,

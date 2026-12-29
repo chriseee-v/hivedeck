@@ -25,7 +25,7 @@ import {
   resolveWorktreeSetupProgress,
   type HeldWorktreeSetup,
 } from "../ChatView.logic";
-import { worktreeSetupAgentStarted } from "@/vendor/t3code-app/packages/client-runtime/src/worktree-setup";
+import { worktreeSetupAgentStarted } from "@/vendor/t3code-app/packages/client-runtime/src/worktreeSetup";
 
 // Share in-flight preparation retries across ChatView instances.
 const retryingWorkspacePreparationRunIds = new Set<RunId>();

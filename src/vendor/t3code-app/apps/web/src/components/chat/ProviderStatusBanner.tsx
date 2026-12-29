@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { isProviderCheckPending } from "@/vendor/t3code-app/packages/client-runtime/src/state/provider-instance-display";
+import { isProviderCheckPending } from "@/vendor/t3code-app/packages/client-runtime/src/state/providerInstanceDisplay";
 import { AuthProvidersManageScope } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { isManagedDriverAllowed } from "@/vendor/t3code-app/packages/contracts/src/managedPolicy";

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { managedCapabilityDenial } from "@/vendor/t3code-app/packages/contracts/src/managedPolicy";
 import type { ServerConfig } from "@/vendor/t3code-app/packages/contracts/src/server";
 

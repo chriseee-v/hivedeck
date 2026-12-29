@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { AgentFeedbackMode } from "@/vendor/t3code-app/packages/contracts/src/settings";
 
 import type { ProviderAdapterRuntimePolicy } from "./ProviderAdapter.ts";

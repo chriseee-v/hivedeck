@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 const FEEDBACK_TEXT_MAX_CHARS = 300;
 
 const REDACTED = "[redacted]";

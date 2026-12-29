@@ -2,7 +2,7 @@
 import type { AssetResource } from "@/vendor/t3code-app/packages/contracts/src/assets";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { ProjectReadFileError } from "@/vendor/t3code-app/packages/contracts/src/project";
-import { mediaFileReference } from "@/vendor/t3code-app/packages/client-runtime/src/media-reference";
+import { mediaFileReference } from "@/vendor/t3code-app/packages/client-runtime/src/mediaReference";
 import { isHostPath, workspaceRelativeFilePath } from "@/vendor/t3code-app/packages/shared/src/path";
 import { mSource, msg } from "gt-react";
 

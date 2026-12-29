@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ShortcutKeyboardLayoutMap } from "./keybindings.ts";
 
 interface KeyboardLayoutSource extends Partial<

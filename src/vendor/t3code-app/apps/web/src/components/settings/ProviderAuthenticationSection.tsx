@@ -6,7 +6,7 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
-import { signInChoices } from "@/vendor/t3code-app/packages/client-runtime/src/chatgpt-accounts";
+import { signInChoices } from "@/vendor/t3code-app/packages/client-runtime/src/chatGptAccounts";
 import {
   isDiscoveringSignInMethods,
   isProviderSignedIn,
@@ -19,8 +19,8 @@ import {
   providerSignOutNote,
   providerUsesCredentials,
   signsInOutsideApp,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-sign-in";
-import { isProviderSnapshotHealthy } from "@/vendor/t3code-app/packages/client-runtime/src/state/provider-instance-display";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerSignIn";
+import { isProviderSnapshotHealthy } from "@/vendor/t3code-app/packages/client-runtime/src/state/providerInstanceDisplay";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ProviderInstanceId } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import type {

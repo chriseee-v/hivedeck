@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { errorDisplayMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
-import { resolveThreadActivityTimestamp } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-sort";
+import { resolveThreadActivityTimestamp } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSort";
 import {
   foldSearchQuery,
   isMessagePhraseMatch,
@@ -19,7 +19,7 @@ import {
   filterSearchableThreads,
   insertLead,
   threadSearchSubject,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-search";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSearch";
 import type { CommandPaletteLinkedThreads } from "../commandPaletteBus";
 import type { DraftId } from "../composerDraftStore";
 import type { ShortcutMatchContext } from "../keybindings";
@@ -45,7 +45,7 @@ import { filterFilesystemBrowseEntries } from "@/vendor/t3code-app/packages/clie
 import { type ReactNode } from "react";
 import { mSource, msg } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
-import { formatRelativeTimeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/relative-time";
+import { formatRelativeTimeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/relativeTime";
 import type { Project, SidebarThreadSummary, Thread } from "../types";
 
 export const RECENT_THREAD_LIMIT = 12;

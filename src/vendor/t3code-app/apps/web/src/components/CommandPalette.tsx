@@ -2,7 +2,7 @@
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { type MessageResolver } from "../i18n/messages";
-import { threadPullRequestLinkMode } from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-request-compatibility";
+import { threadPullRequestLinkMode } from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequestCompatibility";
 import { visibleThreadPullRequests } from "@/vendor/t3code-app/packages/shared/src/threadPullRequests";
 
 import {
@@ -33,7 +33,7 @@ import {
   type AddProjectRemoteSource,
   type AddProjectRemoteSourceReadiness,
 } from "@/vendor/t3code-app/packages/client-runtime/src/operations/projects";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { connectionStatusText } from "@/vendor/t3code-app/packages/client-runtime/src/connection";
 import {
   canPreloadBrowsePath,
@@ -144,7 +144,7 @@ import { useAtomQueryRunner } from "../state/use-atom-query-runner";
 import { useScratchProject } from "../hooks/useScratchProject";
 import { useWorkflowEnvironmentIds } from "./workflows/useWorkflowEnvironmentIds";
 import { useStartTriage } from "../hooks/useStartTriage";
-import { pickTriageEnvironment } from "@/vendor/t3code-app/packages/client-runtime/src/state/triage-target";
+import { pickTriageEnvironment } from "@/vendor/t3code-app/packages/client-runtime/src/state/triageTarget";
 import { useNewProject } from "../hooks/useNewProject";
 import { useSetEnvironmentPinned } from "../hooks/useEnvironmentPin";
 import { useOrderWhileOpen } from "../hooks/useOrderWhileOpen";
@@ -166,7 +166,7 @@ import {
   waitForProject,
 } from "../state/entities";
 import { visibleLinkedThreads } from "@/vendor/t3code-app/packages/client-runtime/src/state/threads";
-import { filterSearchableThreads } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-search";
+import { filterSearchableThreads } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSearch";
 import {
   resolveThreadActionProjectRef,
   startNewThreadFromContext,
@@ -198,8 +198,8 @@ import {
   selectActiveRightPanel,
   useRightPanelStore,
 } from "../rightPanelStore";
-import { getLatestThreadForProject, sortThreads } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-sort";
-import { effectiveSnoozed } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+import { getLatestThreadForProject, sortThreads } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSort";
+import { effectiveSnoozed } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 import {
   cn,
   getLocalFileManagerName,
@@ -301,8 +301,8 @@ import { Button } from "./ui/button";
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { suggestAppAccessForRemote } from "./sourceControlAppAccessToast";
 import { useComposerHandleContext } from "../composerHandleContext";
-import { pickableProjectGroups } from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
-import { projectHasReadyProvider } from "@/vendor/t3code-app/packages/client-runtime/src/state/new-thread-project";
+import { pickableProjectGroups } from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
+import { projectHasReadyProvider } from "@/vendor/t3code-app/packages/client-runtime/src/state/newThreadProject";
 import { buildSidebarProjectPickerEntries } from "../sidebarProjectGrouping";
 import { PullRequestGlyph } from "@/vendor/t3code-app/apps/web/src/components/pullRequest/pullRequestIcons";
 import { readPullRequestListPreferences } from "@/vendor/t3code-app/apps/web/src/components/pullRequest/pullRequestListPreferences";

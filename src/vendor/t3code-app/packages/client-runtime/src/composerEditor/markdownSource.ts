@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { type Command, Extension, Mark as TiptapMark } from "@tiptap/core";
 import {
   closeHistory,

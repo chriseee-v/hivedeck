@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { GENERIC_MIME_TYPES } from "./image.ts";
 
 const VIDEO_MIME_TYPE_BY_EXTENSION = new Map([

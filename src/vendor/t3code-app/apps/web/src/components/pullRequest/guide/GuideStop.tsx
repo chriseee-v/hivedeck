@@ -32,7 +32,7 @@ import { GuideExcerpt, type ExcerptCommenting } from "./GuideExcerpt";
 import { GuideFileDiff } from "./GuideFileDiff";
 import { GuideNotes } from "./GuideNotes";
 import { GuideProse } from "./GuideProse";
-import { letterStopNotes } from "@/vendor/t3code-app/packages/client-runtime/src/review-guide-tour";
+import { letterStopNotes } from "@/vendor/t3code-app/packages/client-runtime/src/reviewGuideTour";
 
 const ATTENTION_LABELS = {
   tradeoff: msg("A tradeoff to weigh"),

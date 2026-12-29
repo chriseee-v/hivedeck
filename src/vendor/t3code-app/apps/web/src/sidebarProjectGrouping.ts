@@ -10,8 +10,8 @@ import {
   resolveScratchProjectScopeKey,
   selectGroupDefaultProject,
   type ProjectGroupingSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
-import { selectProjectWithProvider } from "@/vendor/t3code-app/packages/client-runtime/src/state/new-thread-project";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
+import { selectProjectWithProvider } from "@/vendor/t3code-app/packages/client-runtime/src/state/newThreadProject";
 import { msg, mSource, type Msg } from "gt-react";
 
 import type { MessageResolver } from "./i18n/messages";

@@ -1,6 +1,6 @@
 // @ts-nocheck
-import { projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/project-entry-path";
-import { mediaFileReference, mediaUrlReference } from "@/vendor/t3code-app/packages/client-runtime/src/media-reference";
+import { projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/projectEntryPath";
+import { mediaFileReference, mediaUrlReference } from "@/vendor/t3code-app/packages/client-runtime/src/mediaReference";
 import type {
   AssetImageDimensions,
   AssetResource,

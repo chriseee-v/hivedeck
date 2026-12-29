@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { normalizeSearchText } from "@/vendor/t3code-app/packages/shared/src/searchRanking";
 import { normalizeThreadSearchQuery } from "@/vendor/t3code-app/packages/shared/src/String";

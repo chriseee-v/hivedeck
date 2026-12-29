@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { useAtomValue } from "@effect/atom-react";
-import { createHasWrappedYearAtom } from "@/vendor/t3code-app/packages/client-runtime/src/state/wrapped-notice";
+import { createHasWrappedYearAtom } from "@/vendor/t3code-app/packages/client-runtime/src/state/wrappedNotice";
 import * as Schema from "effect/Schema";
 
 import { environmentCatalog } from "../connection/catalog";

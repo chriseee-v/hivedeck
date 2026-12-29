@@ -13,7 +13,7 @@ import type { SidebarThreadSummary } from "../types";
 import {
   runOutcomeText,
   THREAD_STATUS_TEXT,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-activity-announcement";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadActivityAnnouncement";
 
 export interface BackgroundThreadSnapshot {
   readonly key: string;

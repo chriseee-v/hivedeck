@@ -8,7 +8,7 @@ import {
   parseMcpApprovalCode,
 } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import { isRuntimeModeAbove } from "@/vendor/t3code-app/packages/contracts/src/providerPolicy";
-import { managedRuntimeModeCeilingMessage } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { managedRuntimeModeCeilingMessage } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { isLoopbackHost } from "@/vendor/t3code-app/packages/shared/src/preview";
 import { EyeIcon, type LucideIcon } from "lucide-react";

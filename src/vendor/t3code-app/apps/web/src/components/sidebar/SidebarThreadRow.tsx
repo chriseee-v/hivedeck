@@ -2,7 +2,7 @@
 import { formatModelSlugName } from "@/vendor/t3code-app/packages/shared/src/model";
 import { useSharedThreadPullRequestBadge } from "@/vendor/t3code-app/apps/web/src/state/pullRequests";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { asLaunchingThread } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-inbox";
+import { asLaunchingThread } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadInbox";
 import { ThreadHoverCard, ThreadHoverCardTrigger } from "../ThreadHoverCard";
 import { ThreadTerminalStatusButton } from "../ThreadStatusIndicators";
 import { discardComposerDraft } from "../../lib/discardComposerDraft";
@@ -12,7 +12,7 @@ import { contextMenuSourceOf } from "../../contextMenuSource";
 import { requestCustomSnooze } from "../customSnoozeDialogStore";
 import { useSupportsMultiplePullRequests } from "@/vendor/t3code-app/apps/web/src/hooks/useSupportsMultiplePullRequests";
 import { useDeadlinePassed } from "@/vendor/t3code-app/apps/web/src/hooks/useDeadline";
-import { resolveThreadCurrentPullRequestLink } from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-requests";
+import { resolveThreadCurrentPullRequestLink } from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequests";
 import { useDraggable } from "@dnd-kit/core";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -20,12 +20,12 @@ import {
   canSnooze,
   hasQueuedTurnStart,
   QUEUED_TURN_START_GRACE_MS,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 import {
   resolveSettledThreadTimestamp,
   resolveThreadActivityTimestamp,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-sort";
-import { type EnvironmentThreadSearchMatch } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-search";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSort";
+import { type EnvironmentThreadSearchMatch } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSearch";
 import {
   formatWorkingDurationLabel,
   resolveThreadProviderStack,
@@ -90,7 +90,7 @@ import {
   useEnvironmentScope,
   useEnvironmentScopeDenied,
 } from "../../state/session";
-import { formatCompactRelativeTime } from "@/vendor/t3code-app/packages/client-runtime/src/relative-time";
+import { formatCompactRelativeTime } from "@/vendor/t3code-app/packages/client-runtime/src/relativeTime";
 import { parseTimestampDate } from "../../timestampFormat";
 import type { SidebarThreadSummary } from "../../types";
 import type { EnvironmentProject } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
@@ -111,7 +111,7 @@ import {
   resolveThreadListRowStatus,
   shouldRecedeThreadListRow,
   type ThreadListStatus,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-status";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadStatus";
 import {
   animateSidebarLayoutChanges,
   resolveSidebarRowAccessibility,

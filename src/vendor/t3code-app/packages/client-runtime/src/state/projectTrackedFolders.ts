@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@/vendor/t3code-app/packages/contracts/src/project";
 import type { WorkspaceScannedFolder } from "@/vendor/t3code-app/packages/contracts/src/workspaceFolders";
 import { normalizeFileMetadataPath } from "@/vendor/t3code-app/packages/shared/src/path";

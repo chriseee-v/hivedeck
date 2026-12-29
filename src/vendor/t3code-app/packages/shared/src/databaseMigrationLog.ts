@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // The server logs these around pending migrations; the desktop reads them from its output tail,
 // which keeps only the last few thousand characters, so each progress line also marks a running upgrade.
 import type { DatabaseMigrationProgress } from "@/vendor/t3code-app/packages/contracts/src/server";

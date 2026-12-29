@@ -1,6 +1,7 @@
 // @ts-nocheck
-import { collectComposerModelMentions } from "@/vendor/t3code-app/packages/client-runtime/src/composer-model-mentions";
-import { pastedSecretReferenceFiles } from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+// @ts-nocheck
+import { collectComposerModelMentions } from "@/vendor/t3code-app/packages/client-runtime/src/composerModelMentions";
+import { pastedSecretReferenceFiles } from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import type { AssistantCitation } from "@/vendor/t3code-app/packages/contracts/src/assistantCitations";
 import { collectAssistantCitations } from "@/vendor/t3code-app/packages/shared/src/assistantCitations";
 import {

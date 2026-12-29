@@ -11,9 +11,9 @@ import { find, html as htmlSchema, svg as svgSchema } from "property-information
 import { resolveCodexArtifactTemplate } from "@/vendor/t3code-app/packages/shared/src/codexArtifactTemplates";
 import { resolveCodexFileCitationLink } from "@/vendor/t3code-app/packages/shared/src/codexFileCitations";
 import { blankCodexQuestionFences } from "@/vendor/t3code-app/packages/shared/src/codexQuestionBlocks";
-import type { ReferenceAutolink } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
-import { expandGithubEmojiAliases } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-markdown";
-import { resolveChangeRequestMediaUrl } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-references";
+import type { ReferenceAutolink } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
+import { expandGithubEmojiAliases } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestMarkdown";
+import { resolveChangeRequestMediaUrl } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestReferences";
 import { markdownWithWholeDisplayMath, mayContainMath } from "@/vendor/t3code-app/packages/shared/src/markdownDisplayMath";
 import { expandIndentedCodeTabs } from "@/vendor/t3code-app/packages/shared/src/markdownListIndentation";
 import { ascendingRangeLookup, type MarkdownRange } from "@/vendor/t3code-app/packages/shared/src/markdownRanges";

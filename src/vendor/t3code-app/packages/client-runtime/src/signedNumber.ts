@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /**
  * Whether a numeric cell's signed text can skip TSV formula escaping: one number with an optional
  * currency, exponent and unit. The file chooses the text, so "+1+1" or "-A1" stays escaped.

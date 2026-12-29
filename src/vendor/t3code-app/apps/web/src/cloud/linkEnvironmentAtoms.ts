@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { createCloudLinkCommands } from "@/vendor/t3code-app/packages/client-runtime/src/cloud-link";
+import { createCloudLinkCommands } from "@/vendor/t3code-app/packages/client-runtime/src/cloudLink";
 import * as Effect from "effect/Effect";
 import { getMessages } from "gt-react";
 

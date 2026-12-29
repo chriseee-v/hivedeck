@@ -5,8 +5,8 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   managedCapabilityDenial,
   managedRuntimeModeDenial,
-} from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
-import { offersLinkedEnvironments } from "@/vendor/t3code-app/packages/client-runtime/src/link-request";
+} from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
+import { offersLinkedEnvironments } from "@/vendor/t3code-app/packages/client-runtime/src/linkRequest";
 import {
   AuthAccessWriteScope,
   AuthMcpClientAccess,
@@ -24,7 +24,7 @@ import { type M, msg, T, useGT, useMessages, Var } from "gt-react";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
 
 import { checkReachability, readLinkState } from "@/vendor/t3code-app/apps/web/src/cloud/linkEnvironmentAtoms";
-import { isManagedTunnelActive } from "@/vendor/t3code-app/packages/client-runtime/src/t3-connect-state";
+import { isManagedTunnelActive } from "@/vendor/t3code-app/packages/client-runtime/src/t3ConnectState";
 import { hasCloudPublicConfig } from "@/vendor/t3code-app/apps/web/src/cloud/publicConfig";
 import { readCachedCloudLinkState } from "@/vendor/t3code-app/apps/web/src/cloud/cloudLinkState";
 import { useCloudLinkController } from "@/vendor/t3code-app/apps/web/src/cloud/useCloudLinkController";

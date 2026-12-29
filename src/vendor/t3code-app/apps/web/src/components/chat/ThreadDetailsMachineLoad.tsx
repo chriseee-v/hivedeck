@@ -4,7 +4,7 @@ import {
   type HostStorageSummary,
   percentOf,
   summarizeHostStorage,
-} from "@/vendor/t3code-app/packages/client-runtime/src/host-storage";
+} from "@/vendor/t3code-app/packages/client-runtime/src/hostStorage";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type {
   HostPressureLevel,

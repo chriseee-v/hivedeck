@@ -35,13 +35,13 @@ import {
   canSnooze,
   effectiveSnoozed,
   threadWokeAt,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 import {
   asLaunchingThread,
   createInboxReturnTracker,
   inboxActiveOrder,
   isThreadWorking,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-inbox";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadInbox";
 import {
   createMemoizedSettledThreadSorter,
   deriveThreadListShelves,
@@ -52,13 +52,13 @@ import {
   searchThreadList,
   THREAD_LIST_SETTLED_INITIAL_COUNT,
   THREAD_LIST_SETTLED_PAGE_COUNT,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-list";
-import { activeSortKeys, sortSettledThreads } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-sort";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadList";
+import { activeSortKeys, sortSettledThreads } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSort";
 import {
   pinnedThreadsByGroup,
   threadGroupDestinations,
   threadGroupPinTargets,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-groups";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadGroups";
 import {
   filterSearchableThreads,
   groupProjectIdsByEnvironment,
@@ -67,7 +67,7 @@ import {
   threadSearchMatchKey,
   threadSearchSubject,
   type ShownOrder,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-search";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSearch";
 import { foldSearchQuery, rankMessageMatches } from "@/vendor/t3code-app/packages/shared/src/paletteSearch";
 import { findForMessageMatch, openThreadFindOnQuery } from "./chat/threadFindStore";
 import {
@@ -124,7 +124,7 @@ import {
   pickableProjectGroups,
   projectDisplayNamesByKey,
   selectProjectGroupingSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import {
   buildSidebarProjectPickerEntries,
   projectGroupsSpanEnvironments,
@@ -256,7 +256,7 @@ import {
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { titleRegenerationToast } from "./threadTitleRegenerationToast";
 import { copyThreadReference } from "../lib/copyThreadReference";
-import { threadChipCopyTarget } from "@/vendor/t3code-app/packages/client-runtime/src/thread-reference";
+import { threadChipCopyTarget } from "@/vendor/t3code-app/packages/client-runtime/src/threadReference";
 import { blockConfirmationShortcut, isInsideKeybindingCapture } from "../shortcuts/dispatcher";
 import { Button } from "./ui/button";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";

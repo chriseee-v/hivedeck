@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { isProviderCheckPending } from "@/vendor/t3code-app/packages/client-runtime/src/state/provider-instance-display";
+import { isProviderCheckPending } from "@/vendor/t3code-app/packages/client-runtime/src/state/providerInstanceDisplay";
 import type { ExecutionEnvironmentPlatformOs } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { ServerProvider } from "@/vendor/t3code-app/packages/contracts/src/server";
 import { ClaudeSettings, CodexSettings, type ServerSettings } from "@/vendor/t3code-app/packages/contracts/src/settings";

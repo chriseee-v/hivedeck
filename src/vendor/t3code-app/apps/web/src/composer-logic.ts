@@ -4,7 +4,7 @@ import type { ClientSettings } from "@/vendor/t3code-app/packages/contracts/src/
 import type { AssistantCitation } from "@/vendor/t3code-app/packages/contracts/src/assistantCitations";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ResolvedKeybindingsConfig } from "@/vendor/t3code-app/packages/contracts/src/keybindings";
-import { composerRequiresModifier } from "@/vendor/t3code-app/packages/client-runtime/src/composer-shortcut-context";
+import { composerRequiresModifier } from "@/vendor/t3code-app/packages/client-runtime/src/composerShortcutContext";
 import type { ComposerPathSearchTarget } from "@/vendor/t3code-app/packages/client-runtime/src/state/threads";
 import {
   serializeAssistantCitation,
@@ -15,7 +15,7 @@ import { detectComposerTrigger, type ComposerTrigger } from "@/vendor/t3code-app
 import {
   splitPromptIntoComposerSegments,
   type ComposerPromptSegment,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/mentions";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/mentions";
 
 import {
   resolveShortcutCommand,

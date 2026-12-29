@@ -2,7 +2,7 @@
 import type { ContextMenuItem } from "@/vendor/t3code-app/packages/contracts/src/ipc";
 import type { KeybindingCommand } from "@/vendor/t3code-app/packages/contracts/src/keybindings";
 import type { ThreadGroup } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
-import type { SnoozePreset } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-settled";
+import type { SnoozePreset } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSettled";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../i18n/messages";

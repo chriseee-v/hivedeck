@@ -4,7 +4,7 @@ import {
   type AccountRuleLabels,
   type HostCredentialSettings,
   hostAccountsFor,
-} from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 
 export type DiscoveredAccount = NonNullable<SourceControlProviderAuth["accounts"]>[number];
 

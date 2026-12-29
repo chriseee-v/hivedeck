@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /**
  * The hosted app's side of an agent sign-in on a T3 Connect environment: it reads the request
  * and sends the decision with the owner's own Connect session there, so no code is needed.

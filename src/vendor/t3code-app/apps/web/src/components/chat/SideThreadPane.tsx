@@ -2,13 +2,13 @@
 import { useAtomValue } from "@effect/atom-react";
 import { scopedThreadKey, scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
-import { sideThreadKindOf } from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
-import { formatSubagentDisplayTitle } from "@/vendor/t3code-app/packages/client-runtime/src/state/subagent-display";
-import { selectLatestSubagentsByChildThread } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-relationships";
+import { sideThreadKindOf } from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
+import { formatSubagentDisplayTitle } from "@/vendor/t3code-app/packages/client-runtime/src/state/subagentDisplay";
+import { selectLatestSubagentsByChildThread } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRelationships";
 import {
   normalizeSubagentStatus,
   reconcileProjectedSubagentWithShell,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-subagents";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSubagents";
 import {
   isAtomCommandInterrupted,
   settlePromise,

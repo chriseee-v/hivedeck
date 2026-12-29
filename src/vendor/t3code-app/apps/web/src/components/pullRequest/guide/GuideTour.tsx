@@ -28,7 +28,7 @@ import {
   useGuideRunStore,
   type GuideProgress,
 } from "./guideRunStore";
-import { stepTourPosition, stopFilePaths } from "@/vendor/t3code-app/packages/client-runtime/src/review-guide-tour";
+import { stepTourPosition, stopFilePaths } from "@/vendor/t3code-app/packages/client-runtime/src/reviewGuideTour";
 import { useGuideDiffFiles } from "./useGuideDiffFiles";
 
 export function GuideTour({

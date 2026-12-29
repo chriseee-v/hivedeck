@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { AuthClientPresentationMetadata } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type {

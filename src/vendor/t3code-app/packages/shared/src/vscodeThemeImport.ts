@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { graphemeBounds } from "./graphemes.ts";
 import { parse, type ParseError } from "jsonc-parser";
 import { mSource, msg } from "gt-i18n";

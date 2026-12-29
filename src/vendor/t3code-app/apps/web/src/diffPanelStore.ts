@@ -1,6 +1,6 @@
 // @ts-nocheck
 import type { ThreadStructureVisibleTurnItem } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
-import { turnItemDetailRevision } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/item-detail";
+import { turnItemDetailRevision } from "@/vendor/t3code-app/packages/client-runtime/src/work-log/itemDetail";
 import { scopedThreadKey } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import {
   trimAsciiWhitespace,

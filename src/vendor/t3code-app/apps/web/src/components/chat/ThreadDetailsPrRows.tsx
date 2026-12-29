@@ -9,15 +9,15 @@ import {
   pullRequestListLines,
   resolveThreadPullRequestChains,
   threadPullRequestKeyOf,
-} from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-requests";
+} from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequests";
 import { useMessages } from "gt-react";
 import type { ComponentProps, MouseEvent as ReactMouseEvent } from "react";
 
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import {
   findProjectForChangeRequest,
   findProjectOnChangeRequestHost,
-} from "@/vendor/t3code-app/packages/client-runtime/src/change-request-links";
+} from "@/vendor/t3code-app/packages/client-runtime/src/changeRequestLinks";
 
 import type { ComposerThreadTarget } from "@/vendor/t3code-app/apps/web/src/composerDraftStore";
 import { useProjects, useQuietThreadShell } from "@/vendor/t3code-app/apps/web/src/state/entities";

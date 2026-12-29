@@ -1,18 +1,18 @@
 // @ts-nocheck
 import { useGT } from "gt-react";
 import { useEffect, useRef } from "react";
-import type { PhoneViewer } from "@/vendor/t3code-app/packages/client-runtime/src/device/phone-viewer";
+import type { PhoneViewer } from "@/vendor/t3code-app/packages/client-runtime/src/device/phoneViewer";
 import type {
   DeviceAccessorySource,
   DeviceModelSource,
 } from "@/vendor/t3code-app/packages/client-runtime/src/device/model";
-import type { DeviceShapeProfile } from "@/vendor/t3code-app/packages/client-runtime/src/device/shape-profile";
-import type { createPhoneInteraction } from "@/vendor/t3code-app/packages/client-runtime/src/device/phone-interaction";
+import type { DeviceShapeProfile } from "@/vendor/t3code-app/packages/client-runtime/src/device/shapeProfile";
+import type { createPhoneInteraction } from "@/vendor/t3code-app/packages/client-runtime/src/device/phoneInteraction";
 import type { DeviceScreenSize, DeviceStreamClient } from "@/vendor/t3code-app/packages/client-runtime/src/device/stream";
 import { mountDeviceViewer } from "./mountDeviceViewer";
 import { isPressMove } from "@/vendor/t3code-app/apps/web/src/lib/pressPointer";
 
-const loadPhoneViewer = () => import("@/vendor/t3code-app/packages/client-runtime/src/device/phone-viewer");
+const loadPhoneViewer = () => import("@/vendor/t3code-app/packages/client-runtime/src/device/phoneViewer");
 
 export function DevicePhoneViewport(props: {
   readonly profile: DeviceShapeProfile;

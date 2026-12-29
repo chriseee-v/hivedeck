@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import { HtmlPreviewColor } from "@/vendor/t3code-app/packages/contracts/src/preview";
 import { WS_METHODS } from "@/vendor/t3code-app/packages/contracts/src/rpc";

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { managedRuntimeModeDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { managedRuntimeModeDenial } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import type { WorktreeSubmodules } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { ModelSelection } from "@/vendor/t3code-app/packages/contracts/src/modelSelection";
 import { DEFAULT_SERVER_SETTINGS } from "@/vendor/t3code-app/packages/contracts/src/settings";

@@ -2,9 +2,9 @@
 import { T, useGT, Var } from "gt-react";
 import { ExternalLinkIcon, PaperclipIcon } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
-import { markdownImageSourceFragment } from "@/vendor/t3code-app/packages/client-runtime/src/markdown-images";
-import { makePullRequestMediaKindAtom } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-markdown";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { markdownImageSourceFragment } from "@/vendor/t3code-app/packages/client-runtime/src/markdownImages";
+import { makePullRequestMediaKindAtom } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestMarkdown";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { SOURCE_CONTROL_MEDIA_ASSET, type AssetResource } from "@/vendor/t3code-app/packages/contracts/src/assets";
 import type { EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { nextCodeFence } from "@/vendor/t3code-app/packages/shared/src/composerCodeFence";
 import { splitPromptIntoComposerSegments } from "./mentions.ts";
 

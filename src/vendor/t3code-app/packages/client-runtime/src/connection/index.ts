@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export { setBackgroundUse } from "./backgroundUse.ts";
 export * from "./catalog.ts";
 export * from "./diagnosis.ts";

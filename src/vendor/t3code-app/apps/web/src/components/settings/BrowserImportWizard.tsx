@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { PermissionChecklist, PermissionContinueButton } from "../permissions/PermissionChecklist";
 import { usePermissionStatus } from "../permissions/usePermissionStatus";
-import { browserImportFailureMessage } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { browserImportFailureMessage } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import type {
   BROWSER_IMPORT_FAILURE_COPY,
   BrowserImportSource,

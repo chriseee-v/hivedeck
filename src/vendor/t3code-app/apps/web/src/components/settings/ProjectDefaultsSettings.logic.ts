@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { modelProviderNote } from "@/vendor/t3code-app/packages/client-runtime/src/settings-models";
+import { modelProviderNote } from "@/vendor/t3code-app/packages/client-runtime/src/settingsModels";
 import type { ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ModelSelection } from "@/vendor/t3code-app/packages/contracts/src/modelSelection";
 import type { ServerProvider } from "@/vendor/t3code-app/packages/contracts/src/server";

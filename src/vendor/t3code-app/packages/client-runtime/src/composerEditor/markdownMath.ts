@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 type MathRanges = (text: string) => Array<{ start: number; end: number }>;
 
 // Formulas come from the app's Markdown renderer (Words), which each app initializes itself.

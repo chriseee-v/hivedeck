@@ -3,7 +3,7 @@ import type { FileDiffContentsLoader, FileDiffMetadata } from "@pierre/diffs";
 import {
   excerptExpansionOldContents,
   type DiffRow,
-} from "@/vendor/t3code-app/packages/client-runtime/src/review-guide-tour";
+} from "@/vendor/t3code-app/packages/client-runtime/src/reviewGuideTour";
 import type { PullRequestReviewGuideExcerpt } from "@/vendor/t3code-app/packages/contracts/src/pullRequestReviewGuide";
 
 // Other hunks shift old-side context; expand against an excerpt-matching old side.

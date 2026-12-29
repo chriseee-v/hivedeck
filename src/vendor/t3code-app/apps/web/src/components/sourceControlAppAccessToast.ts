@@ -1,6 +1,6 @@
 // @ts-nocheck
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
-import { appSignInTargetForRemote } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { appSignInTargetForRemote } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { runAtomCommand } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import { getMessages, msg } from "gt-react";
 

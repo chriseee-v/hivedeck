@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { useGT } from "gt-react";
 import { useAtomValue } from "@effect/atom-react";
-import { modelMentionSlugCandidates } from "@/vendor/t3code-app/packages/client-runtime/src/composer-model-mentions";
+import { modelMentionSlugCandidates } from "@/vendor/t3code-app/packages/client-runtime/src/composerModelMentions";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ProviderDriverKind } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import * as Option from "effect/Option";

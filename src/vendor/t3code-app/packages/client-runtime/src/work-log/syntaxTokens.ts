@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // Token helpers that need no shell parser, so a view can lay out tokens without loading one.
 
 export interface SyntaxToken {

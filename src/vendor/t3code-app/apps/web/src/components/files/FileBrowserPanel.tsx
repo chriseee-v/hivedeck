@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
-import { projectEntryPath, projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/project-entry-path";
+import { projectEntryPath, projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/projectEntryPath";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 
 import { RefreshIcon } from "@/vendor/t3code-app/apps/web/src/components/ui/refresh-icon";

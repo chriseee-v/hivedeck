@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { DevicePlatform } from "@/vendor/t3code-app/packages/contracts/src/device";
 
 export type DeviceModelId = "iphone-18-pro" | "iphone-18-pro-max" | "ipad-pro-13-m5" | "iphone-duo";

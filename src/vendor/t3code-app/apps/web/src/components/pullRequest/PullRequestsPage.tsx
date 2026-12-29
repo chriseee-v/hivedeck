@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { heldPullRequestListEntriesAtom } from "@/vendor/t3code-app/packages/client-runtime/src/state/pull-requests";
+import { heldPullRequestListEntriesAtom } from "@/vendor/t3code-app/packages/client-runtime/src/state/pullRequests";
 import {
   type EnvironmentPullRequestEntry,
   type MergedPullRequestList,
@@ -7,25 +7,25 @@ import {
   rememberPullRequestHosts,
   resetPullRequestHosts,
   type PullRequestHostRead,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-list-merge";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestListMerge";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import {
   pullRequestAuthenticationSettingsProvider,
   sourceControlClients,
-} from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import {
   applyPullRequestFilterChange,
   pullRequestMenuFilters,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-query";
-import { parsePullRequestReference } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-link-input";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestQuery";
+import { parsePullRequestReference } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestLinkInput";
 import { parsePullRequestAnchor } from "@/vendor/t3code-app/packages/shared/src/pullRequestAnchor";
 import { Spinner } from "@/vendor/t3code-app/apps/web/src/components/ui/spinner";
 import type { PullRequestSpeedActionResult } from "@/vendor/t3code-app/apps/web/src/components/pullRequest/PullRequestSpeedActions";
 import { usePullRequestCloseBatch } from "@/vendor/t3code-app/apps/web/src/components/pullRequest/usePullRequestActions";
 import { SidebarPointerSensor } from "@/vendor/t3code-app/apps/web/src/components/Sidebar.pointer";
 import { resolveSidebarSweepKeys } from "@/vendor/t3code-app/apps/web/src/components/Sidebar.logic";
-import { sortProjectsByGroupOrder } from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+import { sortProjectsByGroupOrder } from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import type { EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type {
   PullRequestAction,

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { speechLanguageLabel } from "@/vendor/t3code-app/packages/client-runtime/src/speech-model-search";
+import { speechLanguageLabel } from "@/vendor/t3code-app/packages/client-runtime/src/speechModelSearch";
 import { useMessages, T, Var, msg, useGT, useLocale } from "gt-react";
 
 import { useStableCallback } from "@/vendor/t3code-app/apps/web/src/hooks/useStableCallback";

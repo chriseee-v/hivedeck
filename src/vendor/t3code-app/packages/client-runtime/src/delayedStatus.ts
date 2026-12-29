@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 const STATUS_SHOW_DELAY_MS = 400;
 const STATUS_MIN_VISIBLE_MS = 400;
 

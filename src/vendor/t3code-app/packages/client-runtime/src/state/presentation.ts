@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { MarkedText } from "../errors/translatable.ts";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { EnvironmentMachineKind } from "@/vendor/t3code-app/packages/contracts/src/environment";

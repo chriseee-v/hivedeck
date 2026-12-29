@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { currentThreadGroup } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-groups";
+import { currentThreadGroup } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadGroups";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ThreadGroup } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
 

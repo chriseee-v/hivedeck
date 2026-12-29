@@ -10,7 +10,7 @@ import {
 import { ServerProvider } from "@/vendor/t3code-app/packages/contracts/src/server";
 import { UsageProviderKind } from "@/vendor/t3code-app/packages/contracts/src/usage";
 import { useAtomValue } from "@effect/atom-react";
-import { normalizeProviderAccentColor } from "@/vendor/t3code-app/packages/client-runtime/src/state/provider-instance-display";
+import { normalizeProviderAccentColor } from "@/vendor/t3code-app/packages/client-runtime/src/state/providerInstanceDisplay";
 import { resetCreditFailureText } from "@/vendor/t3code-app/packages/client-runtime/src/state/usage";
 import {
   type LimitPace,

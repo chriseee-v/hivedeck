@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { speechLanguageLabel } from "@/vendor/t3code-app/packages/client-runtime/src/speech-model-search";
+import { speechLanguageLabel } from "@/vendor/t3code-app/packages/client-runtime/src/speechModelSearch";
 import { ReadAloudSettingsSection } from "./ReadAloudSettingsSection";
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 

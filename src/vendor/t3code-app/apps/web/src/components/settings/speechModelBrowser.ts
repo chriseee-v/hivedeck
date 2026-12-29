@@ -1,6 +1,6 @@
 // @ts-nocheck
 import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@/vendor/t3code-app/packages/contracts/src/speech";
-import { speechModelMatchesSearch } from "@/vendor/t3code-app/packages/client-runtime/src/speech-model-search";
+import { speechModelMatchesSearch } from "@/vendor/t3code-app/packages/client-runtime/src/speechModelSearch";
 import { recommendSpeechModels } from "@/vendor/t3code-app/packages/shared/src/speech";
 
 export type SpeechModelSort = "recommended" | "size" | "accuracy" | "speed";

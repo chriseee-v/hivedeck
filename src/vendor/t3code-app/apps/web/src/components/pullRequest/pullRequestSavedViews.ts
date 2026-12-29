@@ -1,7 +1,7 @@
 // @ts-nocheck
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
-import { SavedViewIdentity } from "@/vendor/t3code-app/packages/client-runtime/src/saved-views";
+import { SavedViewIdentity } from "@/vendor/t3code-app/packages/client-runtime/src/savedViews";
 
 import type { SavedView, SavedViewsKind } from "../SavedViewsMenu";
 import {

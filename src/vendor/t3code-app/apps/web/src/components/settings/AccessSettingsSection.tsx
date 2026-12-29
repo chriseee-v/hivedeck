@@ -4,7 +4,7 @@ import {
   type AccessEnvironment,
   permissionRows,
   permissionsSummary,
-} from "@/vendor/t3code-app/packages/client-runtime/src/access-matrix";
+} from "@/vendor/t3code-app/packages/client-runtime/src/accessMatrix";
 import {
   ACCESS_SETTINGS,
   type AccessSettingId,
@@ -16,15 +16,15 @@ import {
   isAccessSettingSaving,
   tunnelOffQuestion,
   tunnelProblems,
-} from "@/vendor/t3code-app/packages/client-runtime/src/access-settings";
+} from "@/vendor/t3code-app/packages/client-runtime/src/accessSettings";
 import {
   environmentWriteFailure,
   matrixState,
   matrixStateLabel,
-} from "@/vendor/t3code-app/packages/client-runtime/src/environment-matrix";
+} from "@/vendor/t3code-app/packages/client-runtime/src/environmentMatrix";
 import { errorDisplayMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 import { managedRelaySessionAtom } from "@/vendor/t3code-app/packages/client-runtime/src/relay";
-import { scopedSwitch } from "@/vendor/t3code-app/packages/client-runtime/src/scoped-switch";
+import { scopedSwitch } from "@/vendor/t3code-app/packages/client-runtime/src/scopedSwitch";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";

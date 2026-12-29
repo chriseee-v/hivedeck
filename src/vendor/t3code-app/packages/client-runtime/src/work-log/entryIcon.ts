@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { isJavaScriptReplTool } from "@/vendor/t3code-app/packages/shared/src/toolActivity";
 
 import {

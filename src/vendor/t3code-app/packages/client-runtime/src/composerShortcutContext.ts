@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ClientSettings } from "@/vendor/t3code-app/packages/contracts/src/settings";
 
 /**

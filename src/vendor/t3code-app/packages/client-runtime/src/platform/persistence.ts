@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { VcsListRefsResult } from "@/vendor/t3code-app/packages/contracts/src/git";
 import type {

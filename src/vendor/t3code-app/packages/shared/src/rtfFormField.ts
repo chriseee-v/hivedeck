@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { type RtfCharacterStyle, rtfStyleFlag } from "./rtf.ts";
 
 // Control words match as the RTF readers match them, so offsets from here line up with theirs.

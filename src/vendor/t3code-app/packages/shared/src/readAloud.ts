@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { FootnoteDefinition, Node, RootContent, Root } from "mdast";
 import { unified } from "unified";
 import remarkParse from "remark-parse";

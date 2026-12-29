@@ -1,13 +1,13 @@
 // @ts-nocheck
 import { thrownErrorMessage } from "@/vendor/t3code-app/packages/client-runtime/src/errors";
 import { scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
-import { formatFilePathForClipboard } from "@/vendor/t3code-app/packages/client-runtime/src/media-actions";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { formatFilePathForClipboard } from "@/vendor/t3code-app/packages/client-runtime/src/mediaActions";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import {
   resolveThreadReferenceCopyTarget,
   threadChipCopyTarget,
   type ThreadReferenceCopyTarget,
-} from "@/vendor/t3code-app/packages/client-runtime/src/thread-reference";
+} from "@/vendor/t3code-app/packages/client-runtime/src/threadReference";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ComposerContextClipboardFragment } from "@/vendor/t3code-app/packages/contracts/src/composerContextClipboard";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";

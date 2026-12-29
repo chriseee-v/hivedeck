@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /** The question fields answer handling reads. Web and mobile question types both fit it. */
 export interface PendingUserInputQuestion {
   readonly id: string;

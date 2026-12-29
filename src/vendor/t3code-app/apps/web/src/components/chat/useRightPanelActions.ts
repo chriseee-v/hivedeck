@@ -4,7 +4,7 @@ import { errorDisplayMessage, thrownErrorMessage } from "@/vendor/t3code-app/pac
 
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
 import type { EnvironmentProject } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
-import { formatFilePathForClipboard } from "@/vendor/t3code-app/packages/client-runtime/src/media-actions";
+import { formatFilePathForClipboard } from "@/vendor/t3code-app/packages/client-runtime/src/mediaActions";
 import { resolveWorkspaceFilePath } from "@/vendor/t3code-app/packages/shared/src/path";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { writeTextToClipboard } from "../../hooks/useCopyToClipboard";
@@ -13,7 +13,7 @@ import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src
 import type { PreviewSessionSnapshot } from "@/vendor/t3code-app/packages/contracts/src/preview";
 import type { ServerSettings } from "@/vendor/t3code-app/packages/contracts/src/settings";
 import { scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
-import { sideThreadComposer, sideThreadKindOf } from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+import { sideThreadComposer, sideThreadKindOf } from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import { readThreadShell } from "../../state/entities";
 import { scopedThreadKey } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import { useEffect } from "react";

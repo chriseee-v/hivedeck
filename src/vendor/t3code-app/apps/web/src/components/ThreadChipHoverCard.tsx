@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { useAtomValue } from "@effect/atom-react";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
-import { resolveProviderInstanceDisplayName } from "@/vendor/t3code-app/packages/client-runtime/src/state/provider-instance-display";
+import { resolveProviderInstanceDisplayName } from "@/vendor/t3code-app/packages/client-runtime/src/state/providerInstanceDisplay";
 import * as Atom from "effect/reactivity/Atom";
 import { CircleAlertIcon, GitBranchIcon } from "lucide-react";
 import { useGT } from "gt-react";

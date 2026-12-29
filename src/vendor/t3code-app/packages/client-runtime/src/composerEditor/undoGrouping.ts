@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { closeHistory, isHistoryTransaction } from "@tiptap/pm/history";
 import type { Transaction } from "@tiptap/pm/state";
 import { ReplaceStep } from "@tiptap/pm/transform";

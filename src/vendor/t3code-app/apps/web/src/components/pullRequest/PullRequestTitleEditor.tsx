@@ -5,7 +5,7 @@ import type { PullRequestDetail, PullRequestRef } from "@/vendor/t3code-app/pack
 import { useMessages, msg, T, useGT, select } from "gt-react";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 
 import { textDirection } from "@/vendor/t3code-app/apps/web/src/textDirection";
 import { pullRequestEnvironment } from "@/vendor/t3code-app/apps/web/src/state/pullRequests";
@@ -17,7 +17,7 @@ import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { PullRequestDetailTitleRow } from "./PullRequestDetailLayout";
 import { PullRequestEditButton } from "./PullRequestEditButton";
 import { readableFailure } from "./pullRequestDetail.logic";
-import { canEditPullRequestChangeRequest } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-editing";
+import { canEditPullRequestChangeRequest } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestEditing";
 
 import { changeRequestTermKind } from "./changeRequestTerm";
 

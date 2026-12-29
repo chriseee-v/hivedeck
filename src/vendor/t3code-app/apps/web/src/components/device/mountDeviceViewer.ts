@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { createPhoneInteraction } from "@/vendor/t3code-app/packages/client-runtime/src/device/phone-interaction";
+import { createPhoneInteraction } from "@/vendor/t3code-app/packages/client-runtime/src/device/phoneInteraction";
 import { observeResize } from "../../lib/observeResize";
 import { bindPhoneTrackpad } from "./phoneTrackpad";
 

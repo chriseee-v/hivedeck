@@ -6,7 +6,7 @@ import { CheckIcon } from "lucide-react";
 import { cn } from "@/vendor/t3code-app/apps/web/src/lib/utils";
 
 import { Badge } from "../../ui/badge";
-import { stopSubline } from "@/vendor/t3code-app/packages/client-runtime/src/review-guide-tour";
+import { stopSubline } from "@/vendor/t3code-app/packages/client-runtime/src/reviewGuideTour";
 
 export function GuideRail({
   stops,

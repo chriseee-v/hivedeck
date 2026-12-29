@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ProviderInstanceConfig } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 
 import { type ArgumentRow, commandArgumentsEqual } from "./argumentRows.ts";

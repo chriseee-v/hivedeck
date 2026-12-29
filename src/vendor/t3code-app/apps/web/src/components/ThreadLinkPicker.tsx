@@ -2,16 +2,16 @@
 import { useAtomValue } from "@effect/atom-react";
 import { scopedProjectKey, scopeProjectRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import type { EnvironmentThreadShell } from "@/vendor/t3code-app/packages/client-runtime/src/state/shell";
-import { filterSearchableThreads } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-search";
+import { filterSearchableThreads } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSearch";
 import {
   threadLinkCandidates,
   threadLinkMatcher,
   threadLinkPickerNotice,
-} from "@/vendor/t3code-app/packages/client-runtime/src/thread-link-picker";
+} from "@/vendor/t3code-app/packages/client-runtime/src/threadLinkPicker";
 import {
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-requests";
+} from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequests";
 import type { EnvironmentId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import { type ThreadIssueLink, threadIssueKeysEqual } from "@/vendor/t3code-app/packages/contracts/src/issue";
 import type { ThreadPullRequestLink } from "@/vendor/t3code-app/packages/contracts/src/threadPullRequest";

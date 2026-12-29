@@ -6,7 +6,7 @@ import { hasFeatureFlag } from "@/vendor/t3code-app/packages/client-runtime/src/
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+} from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import {
   getCloudSpeechKeys,
   getCloudSpeechModels,

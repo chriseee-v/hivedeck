@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { pullRequestAuthorPriority } from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-requests";
+import { pullRequestAuthorPriority } from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequests";
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";

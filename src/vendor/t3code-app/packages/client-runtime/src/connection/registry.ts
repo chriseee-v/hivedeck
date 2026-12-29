@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { routineSpan } from "@/vendor/t3code-app/packages/shared/src/routineSpan";
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";

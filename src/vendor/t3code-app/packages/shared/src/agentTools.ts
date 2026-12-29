@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ThreadToolOverrides } from "@/vendor/t3code-app/packages/contracts/src/agentTools";
 import type { ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ServerSettings } from "@/vendor/t3code-app/packages/contracts/src/settings";

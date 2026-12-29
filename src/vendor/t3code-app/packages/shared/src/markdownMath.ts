@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 /// <reference types="mdast-util-to-hast" />
 import type { Root } from "mdast";
 import remarkMath from "remark-math";

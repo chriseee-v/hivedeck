@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // oxlint-disable effecttsgo/node-builtin-import -- probes `env -C` support once with execFile, memoized in a plain Promise
 import * as NodeChildProcess from "node:child_process";
 

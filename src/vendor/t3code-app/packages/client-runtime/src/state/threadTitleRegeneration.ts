@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { CommandId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { OrchestrationV2ShellSnapshot } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
 import type { ThreadTitleRegenerationOutcome } from "@/vendor/t3code-app/packages/contracts/src/threadTitle";

@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 const ICON_SEARCH_LIMIT = 60;
 
 export function searchIconNames(

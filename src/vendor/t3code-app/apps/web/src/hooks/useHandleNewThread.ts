@@ -28,7 +28,7 @@ import {
   resolveGroupDefaultProject,
   selectProjectGroupingSettings,
   type ProjectGroupingSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import { resolveNewThreadEnvMode, resolveProjectSettings } from "@/vendor/t3code-app/packages/shared/src/projectSettings";
 import {
   readProjects,

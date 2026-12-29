@@ -19,12 +19,12 @@ import {
 } from "@/vendor/t3code-app/apps/web/src/state/sourceControlActions";
 import { cn } from "@/vendor/t3code-app/apps/web/src/lib/utils";
 import { textDirection } from "@/vendor/t3code-app/apps/web/src/textDirection";
-import { parsePullRequestReference } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-link-input";
+import { parsePullRequestReference } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestLinkInput";
 import {
   getSourceControlPresentation,
   getSourceControlPresentationForKind,
 } from "@/vendor/t3code-app/apps/web/src/sourceControlPresentation";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import { useEnvironmentQuery } from "@/vendor/t3code-app/apps/web/src/state/query";
 import { readEnvironmentScope, useEnvironmentScope } from "@/vendor/t3code-app/apps/web/src/state/session";
 import { vcsEnvironment } from "@/vendor/t3code-app/apps/web/src/state/vcs";

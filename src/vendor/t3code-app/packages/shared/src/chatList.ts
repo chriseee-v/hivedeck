@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export const CHAT_LIST_ANCHOR_OFFSET = 16;
 
 export interface ChatListAnchoredEndSpace {

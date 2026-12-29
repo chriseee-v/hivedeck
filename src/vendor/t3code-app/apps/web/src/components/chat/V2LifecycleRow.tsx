@@ -1,13 +1,13 @@
 // @ts-nocheck
 import { T, Var, msg, useGT, useMessages, type Msg } from "gt-react";
 import { textDirection } from "@/vendor/t3code-app/apps/web/src/textDirection";
-import { runStopReasonLabel } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { runStopReasonLabel } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { ThreadHoverCardPopup } from "../ThreadHoverCard";
 import { AgentElapsed } from "./AgentElapsed";
 import { projectedSubagentsToRuntime } from "@/vendor/t3code-app/packages/client-runtime/src/state/subagentRuntime";
 import { use, type ReactNode } from "react";
 import { useThreadShell, useProject } from "../../state/entities";
-import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/side-thread";
+import type { SideThreadOpenIntent } from "@/vendor/t3code-app/packages/client-runtime/src/sideThread";
 import { SideThreadsOpenContext, useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
 import { useLinkedThreadOpener } from "../../state/linkedThreadView";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
@@ -37,7 +37,7 @@ import {
 import {
   formatSubagentDisplayTitle,
   subagentCardDetail,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/subagent-display";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/subagentDisplay";
 import type { ThreadId, EnvironmentId, NodeId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type {

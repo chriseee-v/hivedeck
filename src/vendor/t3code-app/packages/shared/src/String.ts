@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { THREAD_SEARCH_QUERY_MAX_LENGTH } from "@/vendor/t3code-app/packages/contracts/src/threadSearch";
 
 // Thai/Lao AM vowels (U+0E33, U+0EB3) are Lo letters with SpacingMark grapheme-break class.

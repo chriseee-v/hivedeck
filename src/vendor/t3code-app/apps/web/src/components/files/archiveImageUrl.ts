@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { decodeUndeclaredUtf8Html } from "@/vendor/t3code-app/packages/client-runtime/src/file-preview";
+import { decodeUndeclaredUtf8Html } from "@/vendor/t3code-app/packages/client-runtime/src/filePreview";
 import { filePreviewKind, hostPreviewMimeTypeFromExtension } from "@/vendor/t3code-app/packages/shared/src/filePreview";
 import { isSvgAttachment } from "@/vendor/t3code-app/packages/shared/src/image";
 import * as Base64 from "effect/encoding/Base64";

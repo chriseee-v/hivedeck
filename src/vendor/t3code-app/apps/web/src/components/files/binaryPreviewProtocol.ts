@@ -1,13 +1,13 @@
 // @ts-nocheck
 import type { PreviewPassword, PreviewUnlock } from "./previewUnlock";
 import type { PreviewFailure } from "./previewFailure";
-import { ARCHIVE_MAX_BYTES } from "@/vendor/t3code-app/packages/client-runtime/src/zip/bounded-zip";
+import { ARCHIVE_MAX_BYTES } from "@/vendor/t3code-app/packages/client-runtime/src/zip/boundedZip";
 
 export {
   ARCHIVE_ENTRY_MAX_BYTES,
   ARCHIVE_MAX_ENTRIES,
   ARCHIVE_MAX_RATIO,
-} from "@/vendor/t3code-app/packages/client-runtime/src/zip/bounded-zip";
+} from "@/vendor/t3code-app/packages/client-runtime/src/zip/boundedZip";
 export const BINARY_PREVIEW_MAX_BYTES = ARCHIVE_MAX_BYTES;
 export const SQLITE_PAGE_SIZE = 50;
 

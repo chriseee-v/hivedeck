@@ -9,8 +9,8 @@ import {
   searchableThreadGroups,
   threadGroupName,
   threadGroupSearch,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-groups";
-import { filterVisibleThreadListThreads } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-list";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadGroups";
+import { filterVisibleThreadListThreads } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadList";
 import type { ThreadGroup } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";

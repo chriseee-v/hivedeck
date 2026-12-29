@@ -1,10 +1,10 @@
 // @ts-nocheck
-import { projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/project-entry-path";
+import { projectPanelPath } from "@/vendor/t3code-app/packages/client-runtime/src/projectEntryPath";
 import { msg, useGT, useMessages } from "gt-react";
 import {
   legacyThreadPullRequestKey,
   threadPullRequestKeyOf,
-} from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-requests";
+} from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequests";
 import {
   matchComposerEnvironmentItems,
   matchComposerProjectItems,
@@ -13,7 +13,7 @@ import {
 import {
   composerSearchQuery,
   settleComposerSearch,
-} from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/trigger-continuation";
+} from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/triggerContinuation";
 import { useAtomValue } from "@effect/atom-react";
 import { useState } from "react";
 import type { EnvironmentId, ProjectId, ThreadId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";

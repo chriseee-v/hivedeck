@@ -7,7 +7,7 @@ import type {
 import {
   sortPullRequestsByRecency,
   type EnvironmentPullRequestEntry,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-list-merge";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestListMerge";
 import { matchesPullRequestQuery } from "@/vendor/t3code-app/packages/shared/src/pullRequestComposerTrigger";
 
 import type { PullRequestTabStatusSeed } from "@/vendor/t3code-app/apps/web/src/components/RightPanelTabs";

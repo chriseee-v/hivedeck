@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { resolveEventKeys } from "@/vendor/t3code-app/packages/shared/src/keybindingMatching";
 import { isMacPlatform } from "@/vendor/t3code-app/packages/shared/src/keybindings";
 import {

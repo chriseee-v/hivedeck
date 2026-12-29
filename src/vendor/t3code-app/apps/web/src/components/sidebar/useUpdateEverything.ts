@@ -18,7 +18,7 @@ import { useAtomCommand } from "@/vendor/t3code-app/apps/web/src/state/use-atom-
 import {
   getProviderUpdateRunOutcome,
   type ProviderUpdateRunOutcome,
-} from "@/vendor/t3code-app/packages/client-runtime/src/provider-update-all";
+} from "@/vendor/t3code-app/packages/client-runtime/src/providerUpdateAll";
 import { useProviderUpdates, useUncheckedProvidersNote } from "../ProviderUpdatesAction";
 import { canUpdateServer, type ServerUpdateOutcome, useServerUpdate } from "../ServerUpdateAction";
 import {

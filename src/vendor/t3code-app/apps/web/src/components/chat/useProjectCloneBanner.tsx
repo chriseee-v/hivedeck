@@ -15,7 +15,7 @@ import { sourceControlEnvironment } from "../../state/sourceControl";
 import { useProjectClone } from "../../state/projectClones";
 import type { ScopedProjectRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import { projectCloneDisplayName } from "@/vendor/t3code-app/packages/contracts/src/projectClone";
-import { projectCloneProgressSummary } from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+import { projectCloneProgressSummary } from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import { dismissProjectFileCopy, useProjectFileCopy } from "../../lib/addProjectToMachine";
 import { type ComposerBannerStackItem } from "./ComposerBannerStack";
 import { useAtomCommand } from "../../state/use-atom-command";

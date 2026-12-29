@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 export interface ImageDimensions {
   readonly width: number;
   readonly height: number;

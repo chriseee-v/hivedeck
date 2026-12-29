@@ -24,23 +24,23 @@ import {
   webhookFilterDraftsChanged,
   type WebhookDedupeDraft,
   type WebhookFilterDraft,
-} from "@/vendor/t3code-app/packages/client-runtime/src/scheduled-task-webhook";
+} from "@/vendor/t3code-app/packages/client-runtime/src/scheduledTaskWebhook";
 import {
   rebaseScheduledTaskFields,
   rebaseScheduledTaskSchedule,
   type RebasedDraft,
-} from "@/vendor/t3code-app/packages/client-runtime/src/scheduled-task-draft-rebase";
+} from "@/vendor/t3code-app/packages/client-runtime/src/scheduledTaskDraftRebase";
 import {
   scheduledRunAtDraft,
   scheduleTimeZoneLabel,
   toDateTimeLocalValue,
-} from "@/vendor/t3code-app/packages/client-runtime/src/scheduled-task-time-zone";
-import { weekdayShortLabel as sharedWeekdayShortLabel } from "@/vendor/t3code-app/packages/client-runtime/src/weekday-label";
+} from "@/vendor/t3code-app/packages/client-runtime/src/scheduledTaskTimeZone";
+import { weekdayShortLabel as sharedWeekdayShortLabel } from "@/vendor/t3code-app/packages/client-runtime/src/weekdayLabel";
 import type { TimestampFormat } from "@/vendor/t3code-app/packages/contracts/src/settings";
 import { type M, mSource, getLocale, msg, type Msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";
-import { formatRelativeTimeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/relative-time";
+import { formatRelativeTimeLabel } from "@/vendor/t3code-app/packages/client-runtime/src/relativeTime";
 import { formatDateTimeTimestamp, formatTimeOfDay } from "../../timestampFormat";
 
 import type { ResolvedSettingsScope } from "./settingsScope";

@@ -2,7 +2,7 @@
 import {
   managedRuntimeModeDenial,
   providerRuntimeModeLimitMessage,
-} from "@/vendor/t3code-app/packages/client-runtime/src/contract-labels";
+} from "@/vendor/t3code-app/packages/client-runtime/src/contractLabels";
 import type { ManagedPolicySummary } from "@/vendor/t3code-app/packages/contracts/src/managedPolicy";
 import type { RuntimeMode } from "@/vendor/t3code-app/packages/contracts/src/providerPolicy";
 import type { ProviderRuntimeModeLimit } from "@/vendor/t3code-app/packages/contracts/src/server";

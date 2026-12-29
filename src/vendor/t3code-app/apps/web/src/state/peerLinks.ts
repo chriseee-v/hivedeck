@@ -5,8 +5,8 @@ import {
   linkedEnvironmentName,
   linkedEnvironmentNames,
   offersLinkedEnvironments,
-} from "@/vendor/t3code-app/packages/client-runtime/src/link-request";
-import { linkBackOffer, type LinkBackOffer } from "@/vendor/t3code-app/packages/client-runtime/src/link-batch";
+} from "@/vendor/t3code-app/packages/client-runtime/src/linkRequest";
+import { linkBackOffer, type LinkBackOffer } from "@/vendor/t3code-app/packages/client-runtime/src/linkBatch";
 import {
   createPeerLinkEnvironmentAtoms,
   linkThroughRoutes,

@@ -9,7 +9,7 @@ import {
   type McpAppDisplayMode,
   type McpAppHost,
   type McpAppHostContext,
-} from "@/vendor/t3code-app/packages/client-runtime/src/mcp-apps";
+} from "@/vendor/t3code-app/packages/client-runtime/src/mcpApps/host";
 import { scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/environment";
 import { squashAtomCommandFailure } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import {

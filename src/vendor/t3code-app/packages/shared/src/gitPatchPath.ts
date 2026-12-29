@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 const ESCAPE_BY_CHARACTER = new Map([
   ['"', '\\"'],
   ["\\", "\\\\"],

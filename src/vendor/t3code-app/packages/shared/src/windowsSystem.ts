@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 // Effect-free so the standalone service launcher can use it.
 
 /** Windows system tools are run by absolute path, independent of PATH and the working directory. */

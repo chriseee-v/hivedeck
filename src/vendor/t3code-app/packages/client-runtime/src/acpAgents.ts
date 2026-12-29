@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import {
   ACP_REGISTRY_MAX_AGENTS,
   ACP_REGISTRY_SEARCH_QUERY_MAX_LENGTH,

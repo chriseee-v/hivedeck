@@ -2,7 +2,7 @@
 import {
   pastedSecretNameProblem,
   secretRequestPrivacyNote,
-} from "@/vendor/t3code-app/packages/client-runtime/src/secret-request";
+} from "@/vendor/t3code-app/packages/client-runtime/src/secretRequest";
 import type { SecretReference } from "@/vendor/t3code-app/packages/contracts/src/secretReference";
 import { T, useGT, useMessages } from "gt-react";
 import {

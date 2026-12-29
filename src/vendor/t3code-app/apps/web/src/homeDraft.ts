@@ -3,7 +3,7 @@ import { scopeThreadRef } from "@/vendor/t3code-app/packages/client-runtime/src/
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,

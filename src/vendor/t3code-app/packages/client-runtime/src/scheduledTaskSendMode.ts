@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { ScheduledTaskSendMode } from "@/vendor/t3code-app/packages/contracts/src/scheduledTask";
 import { msg, type Msg } from "gt-i18n";
 

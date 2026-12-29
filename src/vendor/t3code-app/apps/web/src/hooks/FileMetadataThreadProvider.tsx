@@ -2,7 +2,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { ScopedThreadRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { OrchestrationV2ThreadProjection } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
-import { isRepositoryCheckpointScope } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-repositories";
+import { isRepositoryCheckpointScope } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadRepositories";
 import { resolveWorkspaceFilePath } from "@/vendor/t3code-app/packages/shared/src/path";
 import * as Atom from "effect/reactivity/Atom";
 import { createContext, useEffect, useRef, type ReactNode } from "react";

@@ -3,12 +3,12 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   getProjectOrderKey,
   selectProjectGroupingSettings,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
-import { filterVisibleThreadListThreads } from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-list";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
+import { filterVisibleThreadListThreads } from "@/vendor/t3code-app/packages/client-runtime/src/state/threadList";
 import {
   getThreadSortTimestamp,
   toSortableTimestamp,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-sort";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadSort";
 import type { EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ScopedProjectRef } from "@/vendor/t3code-app/packages/contracts/src/environment";
 import type { SidebarProjectSortOrder } from "@/vendor/t3code-app/packages/contracts/src/settings";

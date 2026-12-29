@@ -10,7 +10,7 @@ import {
   type FeedbackRequestItem,
   feedbackTraceLines,
   feedbackTraceSummary,
-} from "@/vendor/t3code-app/packages/client-runtime/src/feedback-request";
+} from "@/vendor/t3code-app/packages/client-runtime/src/feedbackRequest";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

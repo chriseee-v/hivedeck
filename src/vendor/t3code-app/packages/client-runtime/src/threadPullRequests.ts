@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { PullRequestSummary } from "@/vendor/t3code-app/packages/contracts/src/pullRequest";
 import type { ThreadPullRequestLink } from "@/vendor/t3code-app/packages/contracts/src/threadPullRequest";
 import { graphemeCutIndex } from "@/vendor/t3code-app/packages/shared/src/String";

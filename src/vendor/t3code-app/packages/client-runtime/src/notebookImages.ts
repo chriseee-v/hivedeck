@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 const IMAGE_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"];
 const IMAGE_MAX_LENGTH = 4 * 1024 * 1024;
 

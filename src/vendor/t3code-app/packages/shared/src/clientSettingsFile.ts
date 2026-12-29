@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { ClientSettingsSchema, DEFAULT_CLIENT_SETTINGS } from "@/vendor/t3code-app/packages/contracts/src/settings";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

@@ -5,22 +5,22 @@ import {
   pullRequestLinkCommit,
   resolvePullRequestReviewAnchor,
 } from "@/vendor/t3code-app/packages/shared/src/pullRequestAnchor";
-import { stripInlineContextReferences } from "@/vendor/t3code-app/packages/client-runtime/src/composer-editor/inline-context-references";
+import { stripInlineContextReferences } from "@/vendor/t3code-app/packages/client-runtime/src/composerEditor/inlineContextReferences";
 import type { PullRequestDetailTab } from "@/vendor/t3code-app/apps/web/src/rightPanelStore";
 import type { Nodes } from "hast";
 import { GITHUB_ALERT_MARKER } from "@/vendor/t3code-app/packages/shared/src/markdownGithubAlerts";
 import { scriptNumber } from "@/vendor/t3code-app/packages/shared/src/scriptNumber";
 import { graphemeCutIndex, trimCutPrefix } from "@/vendor/t3code-app/packages/shared/src/String";
-import { expandGithubEmojiAliases } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-markdown";
-import { pullRequestReviewerEntries } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-reviewers";
-import { matchesPullRequestCommentFilter } from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-activity-filter";
-import type { GuideDiffFocus } from "@/vendor/t3code-app/packages/client-runtime/src/review-guide-tour";
-import { orderByTime } from "@/vendor/t3code-app/packages/client-runtime/src/time-order";
+import { expandGithubEmojiAliases } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestMarkdown";
+import { pullRequestReviewerEntries } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestReviewers";
+import { matchesPullRequestCommentFilter } from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestActivityFilter";
+import type { GuideDiffFocus } from "@/vendor/t3code-app/packages/client-runtime/src/reviewGuideTour";
+import { orderByTime } from "@/vendor/t3code-app/packages/client-runtime/src/timeOrder";
 import {
   allowedPullRequestUpdateMethods,
   canPerformPullRequestAction,
   type PullRequestActionSubject,
-} from "@/vendor/t3code-app/packages/client-runtime/src/pull-request-actions";
+} from "@/vendor/t3code-app/packages/client-runtime/src/pullRequestActions";
 
 import {
   isEscapedAlertQuote,
@@ -33,7 +33,7 @@ import { markdownProseDirection, type TextDirection } from "@/vendor/t3code-app/
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+} from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import * as Schema from "effect/Schema";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import {
@@ -71,7 +71,7 @@ import {
   resolveThreadCurrentPullRequestLink,
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-requests";
+} from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequests";
 
 import { type M, mSource, msg, select } from "gt-react";
 

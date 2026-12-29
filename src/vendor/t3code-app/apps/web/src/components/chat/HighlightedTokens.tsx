@@ -7,7 +7,7 @@ import {
   wordsOf,
   type EmbeddedScript,
   type SyntaxToken,
-} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/embedded-scripts";
+} from "@/vendor/t3code-app/packages/client-runtime/src/work-log/embeddedScripts";
 
 import { useDiffThemeName } from "../../lib/diffRendering";
 import { getSyntaxHighlighterPromise } from "../../lib/syntaxHighlighting";

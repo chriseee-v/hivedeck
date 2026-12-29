@@ -2,7 +2,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import type { IssueCandidatesTarget } from "@/vendor/t3code-app/packages/client-runtime/src/state/issues";
-import { selectProjectGroupingSettings } from "@/vendor/t3code-app/packages/client-runtime/src/state/project-grouping";
+import { selectProjectGroupingSettings } from "@/vendor/t3code-app/packages/client-runtime/src/state/projectGrouping";
 import type { EnvironmentId, ProjectId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import {
   ISSUE_CANDIDATES_QUERY_MAX_LENGTH,

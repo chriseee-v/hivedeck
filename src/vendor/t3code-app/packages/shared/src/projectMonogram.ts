@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { countGraphemes } from "unicode-segmenter/grapheme";
 
 // One ideograph or syllable block already reads as a compact mark; two look bulky.

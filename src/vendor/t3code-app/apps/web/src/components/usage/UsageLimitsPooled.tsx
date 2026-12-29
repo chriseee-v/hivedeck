@@ -16,7 +16,7 @@ import {
 } from "@/vendor/t3code-app/packages/shared/src/usageLimits";
 import { T, Var, useGT, useMessages, plural, part } from "gt-react";
 import type { Popover as PopoverPrimitive } from "@base-ui/react/popover";
-import { normalizeProviderAccentColor } from "@/vendor/t3code-app/packages/client-runtime/src/state/provider-instance-display";
+import { normalizeProviderAccentColor } from "@/vendor/t3code-app/packages/client-runtime/src/state/providerInstanceDisplay";
 import { AlertTriangleIcon, ExternalLinkIcon, InfoIcon, TicketIcon } from "lucide-react";
 import {
   createContext,

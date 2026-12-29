@@ -1,5 +1,5 @@
 // @ts-nocheck
-import * as ClientState from "@/vendor/t3code-app/packages/client-runtime/src/state/client-state";
+import * as ClientState from "@/vendor/t3code-app/packages/client-runtime/src/state/clientState";
 import { Connection, type ConnectionTarget } from "@/vendor/t3code-app/packages/client-runtime/src/connection";
 import { ClientCapabilities } from "@/vendor/t3code-app/packages/client-runtime/src/platform";
 import type { ServerConfigSubscriptionOptions } from "@/vendor/t3code-app/packages/client-runtime/src/state/server";
@@ -8,7 +8,7 @@ import {
   BoundedThreadSnapshotLoader,
   ThreadHistoryController,
 } from "@/vendor/t3code-app/packages/client-runtime/src/state/threads";
-import { PullRequestDiffLoader } from "@/vendor/t3code-app/packages/client-runtime/src/state/pull-requests";
+import { PullRequestDiffLoader } from "@/vendor/t3code-app/packages/client-runtime/src/state/pullRequests";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Atom from "effect/reactivity/Atom";

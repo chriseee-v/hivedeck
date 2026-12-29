@@ -34,8 +34,8 @@ import {
   notebookImage,
   notebookJsonText,
   notebookRecord as record,
-} from "@/vendor/t3code-app/packages/client-runtime/src/notebook-images";
-import { isSignedNumberDisplay } from "@/vendor/t3code-app/packages/client-runtime/src/signed-number";
+} from "@/vendor/t3code-app/packages/client-runtime/src/notebookImages";
+import { isSignedNumberDisplay } from "@/vendor/t3code-app/packages/client-runtime/src/signedNumber";
 import {
   archivePath,
   escape,

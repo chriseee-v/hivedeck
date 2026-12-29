@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import type { ModelCapabilities } from "@/vendor/t3code-app/packages/contracts/src/model";
 import type { ProviderDriverKind } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";
 import type { ServerProviderModel } from "@/vendor/t3code-app/packages/contracts/src/server";

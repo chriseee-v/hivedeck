@@ -3,7 +3,7 @@ import {
   CodexCliNoticeDismissals,
   hideCodexCliNotice,
   showsCodexCliNotice,
-} from "@/vendor/t3code-app/packages/client-runtime/src/codex-cli-switch";
+} from "@/vendor/t3code-app/packages/client-runtime/src/codexCliSwitch";
 import { AuthProvidersManageScope } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";
 import type { ProviderInstanceId } from "@/vendor/t3code-app/packages/contracts/src/providerInstance";

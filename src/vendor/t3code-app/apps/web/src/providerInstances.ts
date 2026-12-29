@@ -21,7 +21,7 @@ import {
   resolveProviderInstanceDisplayName,
   resolveProviderInstanceInitials,
   shouldShowInstanceBadge,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/provider-instance-display";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/providerInstanceDisplay";
 
 export { normalizeProviderAccentColor, resolveProviderInstanceInitials, shouldShowInstanceBadge };
 

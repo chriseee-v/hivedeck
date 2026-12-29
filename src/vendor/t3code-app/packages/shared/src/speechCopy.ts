@@ -1,4 +1,5 @@
 // @ts-nocheck
+// @ts-nocheck
 import { CLOUD_SPEECH_PROVIDER_NAMES, type CloudSpeechProvider } from "@/vendor/t3code-app/packages/contracts/src/speech";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";

@@ -7,12 +7,12 @@ import {
 import {
   deriveThreadQueueWorkflowState,
   queuedRunMoves,
-} from "@/vendor/t3code-app/packages/client-runtime/src/state/thread-workflows";
+} from "@/vendor/t3code-app/packages/client-runtime/src/state/threadWorkflows";
 import {
   assistantCitationsToPlainText,
   collectAssistantCitations,
 } from "@/vendor/t3code-app/packages/shared/src/assistantCitations";
-import { collectModelMentionsOutsideCodeBlocks } from "@/vendor/t3code-app/packages/client-runtime/src/composer-model-mentions";
+import { collectModelMentionsOutsideCodeBlocks } from "@/vendor/t3code-app/packages/client-runtime/src/composerModelMentions";
 import { isSlashCommand } from "@/vendor/t3code-app/packages/shared/src/composerTrigger";
 import {
   isAttachmentOnlyBootstrapPrompt,
@@ -23,7 +23,7 @@ import type { EnvironmentId, MessageId, RunId, ThreadId } from "@/vendor/t3code-
 import type { ChatAttachment as ContractChatAttachment } from "@/vendor/t3code-app/packages/contracts/src/chatAttachment";
 import type { KeybindingShortcut } from "@/vendor/t3code-app/packages/contracts/src/keybindings";
 import { parseGoalCommand } from "@/vendor/t3code-app/packages/contracts/src/orchestrationV2";
-import { resolveUserMessagePresentation } from "@/vendor/t3code-app/packages/client-runtime/src/user-message";
+import { resolveUserMessagePresentation } from "@/vendor/t3code-app/packages/client-runtime/src/userMessage";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpIcon,
@@ -44,7 +44,7 @@ import { useAssetUrls } from "../../assets/assetUrls";
 import { threadEnvironment } from "../../state/threads";
 import { useQuietThreadProjection } from "../../state/entities";
 import { useThreadTitle } from "../../state/threadTitles";
-import { messageSenderReference, threadReferenceRef } from "@/vendor/t3code-app/packages/client-runtime/src/thread-origin";
+import { messageSenderReference, threadReferenceRef } from "@/vendor/t3code-app/packages/client-runtime/src/threadOrigin";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { isImageAttachment, type ChatImageAttachment, type ChatMessage } from "../../types";
 import { cn } from "@/vendor/t3code-app/apps/web/src/lib/utils";

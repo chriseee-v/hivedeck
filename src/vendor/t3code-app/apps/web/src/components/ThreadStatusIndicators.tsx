@@ -9,7 +9,7 @@ import { useSupportsMultiplePullRequests } from "@/vendor/t3code-app/apps/web/sr
 import { useStableCallback } from "@/vendor/t3code-app/apps/web/src/hooks/useStableCallback";
 import { readRightPanelSheetLayout } from "@/vendor/t3code-app/apps/web/src/hooks/useRightPanelSheetLayout";
 
-import { pullRequestDetailToVcsStatus } from "@/vendor/t3code-app/packages/client-runtime/src/state/pull-requests";
+import { pullRequestDetailToVcsStatus } from "@/vendor/t3code-app/packages/client-runtime/src/state/pullRequests";
 import {
   findNamedThreadPullRequest,
   foldSearchQuery,
@@ -45,7 +45,7 @@ import {
   type PullRequestListLine,
   resolveThreadCurrentPullRequestLink,
   type ThreadPullRequestBadge,
-} from "@/vendor/t3code-app/packages/client-runtime/src/thread-pull-requests";
+} from "@/vendor/t3code-app/packages/client-runtime/src/threadPullRequests";
 import { useRender } from "@base-ui/react/use-render";
 import {
   type ComponentType,
@@ -76,7 +76,7 @@ import { useThreadRunningTerminalIds } from "../state/terminalSessions";
 import { useBranchPullRequestLinkedElsewhere } from "../state/threads";
 import { vcsEnvironment } from "../state/vcs";
 import { useUiStateStore } from "../uiStateStore";
-import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/source-control-clients";
+import { sourceControlClients } from "@/vendor/t3code-app/packages/client-runtime/src/sourceControlClients";
 import {
   pullRequestMatchesSearchQuery,
   resolveThreadLastVisitedAt,

@@ -7,7 +7,7 @@ import {
   linkBatchSummary,
   linkListState,
   runLinkBatch,
-} from "@/vendor/t3code-app/packages/client-runtime/src/link-batch";
+} from "@/vendor/t3code-app/packages/client-runtime/src/linkBatch";
 import { squashAtomCommandFailure } from "@/vendor/t3code-app/packages/client-runtime/src/state/runtime";
 import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@/vendor/t3code-app/packages/contracts/src/auth";
 import type { EnvironmentId } from "@/vendor/t3code-app/packages/contracts/src/baseSchemas";

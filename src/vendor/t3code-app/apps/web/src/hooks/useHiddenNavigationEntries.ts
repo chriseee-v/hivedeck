@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { OPTIONAL_NAVIGATION_ENTRIES } from "@/vendor/t3code-app/packages/client-runtime/src/navigation-entries";
+import { OPTIONAL_NAVIGATION_ENTRIES } from "@/vendor/t3code-app/packages/client-runtime/src/navigationEntries";
 import * as Schema from "effect/Schema";
 import { useLocalStorage } from "./useLocalStorage";
 
