@@ -201,6 +201,8 @@ function GlobalNav({
     const root = document.documentElement;
     root.classList.toggle("light", next);
     root.classList.toggle("dark", !next);
+    // Nerve's applyTheme may have set an inline color-scheme; host wins.
+    root.style.colorScheme = next ? "light" : "dark";
     try {
       localStorage.setItem("hd.theme", next ? "light" : "dark");
     } catch {}

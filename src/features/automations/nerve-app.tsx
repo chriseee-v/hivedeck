@@ -374,6 +374,13 @@ export function NerveFullApp({ threadsApi }: { threadsApi: ThreadsApi }) {
 
   useEffect(() => {
     applyTheme(loadStoredTheme());
+    // applyTheme also writes data-theme/world + color-scheme on <html>.
+    // Host tokens are !important-shielded against its inline vars, but
+    // data-theme would flip the vendored Open Design theme (its dark tokens
+    // key off [data-theme="dark"]) — keep those attributes host-owned.
+    delete document.documentElement.dataset["theme"];
+    delete document.documentElement.dataset["world"];
+    document.documentElement.style.removeProperty("color-scheme");
     loadPlexFonts();
     void import("@/vendor/nerve/src/index.css");
 
