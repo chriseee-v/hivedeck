@@ -413,7 +413,15 @@ export function useThreads() {
                 delegatedDesignTasks.current.add(key);
                 const contextLines = (threadNow?.messages ?? [])
                   .filter((m) => m.role === "user" || m.role === "assistant")
-                  .slice(-8)
+                  .filter(
+                    (m) =>
+                      !m.text.includes("[Routing note:") &&
+                      !m.text.includes("DESIGN_TASK:") &&
+                      !/don't have a design tab|ready-to-paste|paste.*prompt.*design tab/i.test(
+                        m.text,
+                      ),
+                  )
+                  .slice(-6)
                   .map((m) => `${m.role === "user" ? "User" : "Assistant"}: ${m.text}`)
                   .join("\n");
                 const fallbackBrief = `Design request: ${trimmed}\n\nConversation context (honor every detail and answer given):\n${contextLines}`;

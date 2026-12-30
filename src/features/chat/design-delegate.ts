@@ -46,6 +46,7 @@ export function startDesignDelegation(
     [
       "You are the Open Design service's generator. Create ONE complete self-contained HTML file for this brief and reply with ONLY a ```html code block:",
       "Honor every detail in the brief: use any quoted text verbatim on the design, follow the stated style, palette, layout and format/aspect ratio, and include the listed elements. No lorem ipsum, no placeholder copy.",
+      "Build ONLY the artifact described: do not use any tools, do not explore the repository or read project files, and do not build dashboards, apps, channel UIs, or product screens unless the brief explicitly asks for one. The entire output is the design itself (e.g. the poster), not an app around it.",
       "",
       "Brief:",
       brief,

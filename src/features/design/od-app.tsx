@@ -649,7 +649,7 @@ async function handleApi(url: string, init?: RequestInit): Promise<Response | nu
         .join("\n\n")
         .slice(0, 12000);
       const genPrompt = [
-        "You are Open Design's generator. Create ONE complete self-contained HTML file for this brief and reply with ONLY a ```html code block:",
+        "You are Open Design's generator. Create ONE complete self-contained HTML file for this brief and reply with ONLY a ```html code block. Build ONLY the artifact described in the brief: do not use any tools, do not explore the repository or read project files, and do not build dashboards, apps, or product UIs unless the brief explicitly asks for one. The entire output is the design itself.",
         ...(systemBody ? ["", "Follow this design system (DESIGN.md):", systemBody.slice(0, 12000)] : []),
         ...(skillContext ? ["", "Follow this skill:", skillContext] : []),
         "",
