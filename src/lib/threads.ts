@@ -273,7 +273,7 @@ export function useThreads() {
       // to the Open Design agent instead of being improvised here.
       const modelPrompt =
         trimmed +
-        "\n\n[Routing note: if this request is for a design deliverable (poster, logo, landing page, deck, banner, flyer, mockup, illustration), do not generate it yourself and do not just forward the user's sentence. First use your question tool to ask about any missing details that matter (subject/business name, exact text or headline to show, style/tone, colors, audience, size/aspect ratio, must-include elements). Then reply with exactly one line `DESIGN_TASK: <detailed brief>` and nothing else, where the brief spells out everything Open Design needs: subject, exact on-design text (quoted verbatim), style and palette, layout/format, and constraints, incorporating the user's answers and this conversation's context.]";
+        "\n\n[Routing note: if this request is for a design deliverable (poster, logo, landing page, deck, banner, flyer, mockup, illustration), do not generate it yourself (no image tools) and do not just forward the user's sentence. There IS a Design tab in this app, and the one-line marker below is exactly how you send work there: the host routes it to the Open Design service automatically. Never tell the user to paste a prompt into the Design tab themselves, and never claim you cannot reach it. First use your question tool to ask about any missing details that matter (subject/business name, exact text or headline to show, style/tone, colors, audience, size/aspect ratio, must-include elements). Then reply with exactly one line `DESIGN_TASK: <detailed brief>` and nothing else, where the brief spells out everything Open Design needs: subject, exact on-design text (quoted verbatim), style and palette, layout/format, and constraints, incorporating the user's answers and this conversation's context.]";
       const handle = runPrompt(
         modelPrompt,
         {
@@ -389,6 +389,36 @@ export function useThreads() {
                 delegatedDesignTasks.current.add(key);
                 appendMessage(threadId, "tool", "Open Design");
                 startDesignDelegation(brief, ({ projectName, html }) => {
+                  appendMessage(
+                    threadId,
+                    "system",
+                    html
+                      ? `Open Design created "${projectName}" - open the Design tab to view it.`
+                      : `Open Design failed for "${projectName}".`,
+                  );
+                });
+              }
+            } else if (
+              /\b(poster|flyer|banner|logo|landing page|mockup|thumbnail|invitation|pitch deck|slide deck|cover art)\b/i.test(
+                trimmed,
+              )
+            ) {
+              // Fallback: the agent improvised/refused instead of emitting
+              // DESIGN_TASK:. Delegate anyway with a context-rich brief
+              // assembled host-side from this conversation (request +
+              // questions/answers and prior turns), so the work still
+              // reaches Open Design with proper context.
+              const key = `${threadId}:fallback:${trimmed}`;
+              if (!delegatedDesignTasks.current.has(key)) {
+                delegatedDesignTasks.current.add(key);
+                const contextLines = (threadNow?.messages ?? [])
+                  .filter((m) => m.role === "user" || m.role === "assistant")
+                  .slice(-8)
+                  .map((m) => `${m.role === "user" ? "User" : "Assistant"}: ${m.text}`)
+                  .join("\n");
+                const fallbackBrief = `Design request: ${trimmed}\n\nConversation context (honor every detail and answer given):\n${contextLines}`;
+                appendMessage(threadId, "tool", "Open Design");
+                startDesignDelegation(fallbackBrief, ({ projectName, html }) => {
                   appendMessage(
                     threadId,
                     "system",

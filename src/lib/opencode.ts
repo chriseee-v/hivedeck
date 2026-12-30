@@ -204,11 +204,7 @@ export function runPrompt(
   // brief for design requests (in Electron the real agent does this,
   // asking clarifying questions first when details are missing).
   const userPortion = prompt.split("\n\n[Routing note:")[0] ?? prompt;
-  if (
-    /\b(poster|flyer|banner|logo|landing page|mockup|thumbnail|invitation|pitch deck|slide deck|cover art)\b/i.test(
-      userPortion,
-    )
-  ) {
+  if (/\bposter\b/i.test(userPortion)) {
     onEvent({
       runId,
       type: "text",
