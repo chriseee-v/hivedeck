@@ -459,7 +459,57 @@ export function NerveFullApp({ threadsApi }: { threadsApi: ThreadsApi }) {
         window as unknown as { __hdActiveView?: string }
       ).__hdActiveView;
       const nerveActive = activeView === "automations" || activeView === "activity";
+      const designActive = activeView === "design";
       const isApi = apiPath.startsWith("/api/");
+      // Clearly Open Design paths (Nerve's frontend never HTTP-fetches
+      // these — it uses gateway RPC): always pass through to the Vite
+      // proxy / OD daemon, whatever tab is active. Without this, hidden
+      // OD polls while Agents is active hit the Nerve server and poison
+      // OD's cached lists with Nerve-shaped records (undefined titles ->
+      // OD home crashed in inlineMentionToken on return to Design).
+      const OD_ONLY_PREFIXES = [
+        "/api/projects",
+        "/api/runs",
+        "/api/plugins",
+        "/api/design-systems",
+        "/api/design-templates",
+        "/api/templates",
+        "/api/library",
+        "/api/brands",
+        "/api/marketplaces",
+        "/api/live-artifacts",
+        "/api/connectors",
+        "/api/mcp",
+        "/api/media",
+        "/api/routines",
+        "/api/integrations",
+        "/api/app-config",
+        "/api/agents",
+        "/api/memory",
+        "/api/touchpoints",
+      ];
+      if (isApi && OD_ONLY_PREFIXES.some((p) => apiPath.startsWith(p))) {
+        return originalFetch(input as never, init);
+      }
+      if (designActive && isApi) {
+        // Design active: the OD daemon owns /api (shared paths like
+        // /api/workspace and /api/skills included). Only Nerve-only
+        // background polls — which OD never calls — get local stubs.
+        const NERVE_BACKGROUND_ONLY = [
+          "/api/calls",
+          "/api/auth/",
+          "/api/connect-defaults",
+          "/api/transcribe/",
+          "/api/upload-config",
+          "/api/push/",
+          "/api/attention/",
+          "/api/voice",
+          "/api/tokens",
+        ];
+        if (!NERVE_BACKGROUND_ONLY.some((p) => apiPath.startsWith(p))) {
+          return originalFetch(input as never, init);
+        }
+      }
       // While Agents is the active tab, Nerve's HTTP backend is the real
       // upstream server (spawned by Electron main on 39217). OD keeps the
       // Vite proxy to its own daemon; catalog endpoints stay local because

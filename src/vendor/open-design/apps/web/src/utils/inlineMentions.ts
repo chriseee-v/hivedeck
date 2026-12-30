@@ -29,7 +29,10 @@ export type InlineMentionPart =
     };
 
 export function inlineMentionToken(label: string): string {
-  return label.startsWith('@') ? label : `@${label}`;
+  // Host patch: a malformed record from any backend shape mismatch must
+  // not crash OD's home render (this threw and blanked the Design tab).
+  const safe = typeof label === 'string' ? label : '';
+  return safe.startsWith('@') ? safe : `@${safe}`;
 }
 
 export function buildInlineMentionParts(

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   Activity,
   AtSign,
@@ -78,19 +78,94 @@ import { T3ThreadPane } from "@/features/chat/t3-thread-pane";
 // every cold reload transform ~2000 extra modules (multi-second loads).
 import { T3Sidebar } from "@/features/chat/t3-sidebar";
 
-const CorbelLanding = lazy(() => import("@/features/landing/corbel-landing"));
-const T3ChatView = lazy(() =>
+// Lazy views with timeout+retry: under concurrent editing, HMR can
+// invalidate an in-flight dynamic import and orphan React.lazy's promise
+// forever (blank tab, no error). Race each attempt against a timeout and
+// retry. IMPORTANT: imports must stay STATIC string literals — Vite only
+// rewrites/resolves literal dynamic-import specifiers; a variable or
+// template specifier (e.g. `@/x?retry=2`) reaches the browser unresolved
+// and fails every attempt, erroring the whole shell.
+function lazyWithRetry<T extends object>(
+  factory: () => Promise<{ default: T }>,
+) {
+  return lazy(async () => {
+    let lastError: unknown;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        return await Promise.race([
+          factory(),
+          new Promise<never>((_, reject) =>
+            setTimeout(() => reject(new Error("lazy chunk timeout")), 25000),
+          ),
+        ]);
+      } catch (e) {
+        lastError = e;
+        await new Promise((r) => setTimeout(r, 700));
+      }
+    }
+    throw lastError;
+  });
+}
+const CorbelLanding = lazyWithRetry(() => import("@/features/landing/corbel-landing"));
+const T3ChatView = lazyWithRetry(() =>
   import("@/features/chat/t3-chat").then((m) => ({ default: m.T3ChatView })),
 );
-const NerveFullApp = lazy(() =>
+const NerveFullApp = lazyWithRetry(() =>
   import("@/features/automations/nerve-app").then((m) => ({ default: m.NerveFullApp })),
 );
-const ODFullApp = lazy(() =>
+const ODFullApp = lazyWithRetry(() =>
   import("@/features/design/od-app").then((m) => ({ default: m.ODFullApp })),
 );
-const ElectronBrowser = lazy(() =>
-  import("@/features/browser/electron-browser").then((m) => ({ default: m.ElectronBrowser })),
+const ElectronBrowser = lazyWithRetry(() =>
+  import("@/features/browser/electron-browser").then((m) => ({
+    default: m.ElectronBrowser,
+  })),
 );
+// Per-view boundary: a lazy chunk that still fails after retries must
+// degrade THIS tab (with a reload affordance), not blow away the whole
+// shell/nav via the router's root error boundary.
+class ViewErrorBoundary extends Component<
+  { children: ReactNode; resetKey?: string },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidUpdate(prevProps: { resetKey?: string }) {
+    // Retry a failed mount when the view is re-entered (resetKey changes).
+    if (this.state.failed && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ failed: false });
+    }
+  }
+  componentDidCatch(error: unknown) {
+    console.error("[hivedeck] view failed to load", error);
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
+        <p className="text-sm text-muted-foreground">This view failed to load.</p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="h-9 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+          Reload app
+        </button>
+      </div>
+    );
+  }
+}
+
+function ViewLoadingFallback() {
+  return (
+    <div className="flex flex-1 items-center justify-center p-8" role="status" aria-label="Loading view">
+      <span className="size-6 animate-spin rounded-full border-2 border-muted-foreground/30 border-t-primary" />
+    </div>
+  );
+}
+
 import { getBridge } from "@/lib/opencode";
 import { useThreads } from "@/lib/threads";
 import type { HiveView } from "@/features/views";
@@ -996,16 +1071,31 @@ export function AgentDashboard() {
       return next;
     });
   }, [view]);
-  // Warm the heavy lazy chunks shortly after first paint so the first
-  // click on Design/Agents/Chat is instant too.
+  // Warm the heavy lazy chunks after first paint so the first click on
+  // Design/Agents/Chat is instant too. Sequential (not parallel): firing
+  // all three graphs at Vite at once thrashes transform/CPU and made the
+  // first clicked tab the slowest. One at a time on idle.
   useEffect(() => {
-    const warm = () => {
-      void import("@/features/design/od-app").catch(() => undefined);
-      void import("@/features/automations/nerve-app").catch(() => undefined);
-      void import("@/features/chat/t3-chat").catch(() => undefined);
+    let cancelled = false;
+    const loaders = [
+      () => import("@/features/design/od-app"),
+      () => import("@/features/automations/nerve-app"),
+      () => import("@/features/chat/t3-chat"),
+    ];
+    const runNext = (i: number) => {
+      if (cancelled || i >= loaders.length) return;
+      const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 3000) as unknown as number);
+      ric(async () => {
+        if (cancelled) return;
+        await loaders[i]().catch(() => undefined);
+        runNext(i + 1);
+      });
     };
-    const t = setTimeout(warm, 2500);
-    return () => clearTimeout(t);
+    const t = setTimeout(() => runNext(0), 2500);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
   }, []);
   const threadsApi = useThreads();
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
@@ -1045,11 +1135,20 @@ export function AgentDashboard() {
     }
   }, [threadsApi.threads, activeThreadId]);
 
+  // Set the active-view flag synchronously, BEFORE React commits the new
+  // view: child effects (e.g. OD's first /api fetches on mount) run before
+  // this component's effects, so an effect-set flag routed Design's first
+  // fetches to Nerve's server while "Agents" was still the stale value.
+  function handleViewChange(next: HiveView) {
+    (window as unknown as { __hdActiveView?: string }).__hdActiveView = next;
+    setView(next);
+  }
+
   function openThread(id: string) {
     setActiveThreadId(id);
     setThreadsOpen(true);
     setSidePanel(null);
-    setView("chat");
+    handleViewChange("chat");
   }
 
   function askAIInThread(text: string) {
@@ -1178,14 +1277,15 @@ export function AgentDashboard() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-background text-foreground">
-      <GlobalNav view={view} onView={setView} runningCount={runningNow} />
+      <GlobalNav view={view} onView={handleViewChange} runningCount={runningNow} />
 
       {view === "today" && (
         <main className="flex min-w-0 flex-1 flex-col overflow-y-auto">
-          <Suspense fallback={null}>
-            <CorbelLanding
+          <ViewErrorBoundary>
+            <Suspense fallback={<ViewLoadingFallback />}>
+              <CorbelLanding
               onNavigate={(v) =>
-                setView(
+                handleViewChange(
                   v === "orders" || v === "email"
                     ? "chat"
                     : v === "messages" || v === "analytics"
@@ -1197,8 +1297,9 @@ export function AgentDashboard() {
                           : "automations",
                 )
               }
-            />
-          </Suspense>
+              />
+            </Suspense>
+          </ViewErrorBoundary>
         </main>
       )}
 
@@ -1209,9 +1310,11 @@ export function AgentDashboard() {
             display: view === "automations" || view === "activity" ? undefined : "none",
           }}
         >
-          <Suspense fallback={null}>
-            <NerveFullApp threadsApi={threadsApi} />
-          </Suspense>
+          <ViewErrorBoundary resetKey={view}>
+            <Suspense fallback={<ViewLoadingFallback />}>
+              <NerveFullApp threadsApi={threadsApi} />
+            </Suspense>
+          </ViewErrorBoundary>
         </main>
       )}
 
@@ -1220,17 +1323,23 @@ export function AgentDashboard() {
           className="flex min-w-0 flex-1 flex-col"
           style={{ display: view === "design" ? undefined : "none" }}
         >
-          <Suspense fallback={null}>
-            <ODFullApp />
-          </Suspense>
+          {/* resetKey=view: leaving and re-entering Design retries a failed
+              mount fresh instead of staying stuck on the fallback. */}
+          <ViewErrorBoundary resetKey={view}>
+            <Suspense fallback={<ViewLoadingFallback />}>
+              <ODFullApp />
+            </Suspense>
+          </ViewErrorBoundary>
         </main>
       )}
 
       {view === "browser" && (
         <main className="flex min-w-0 flex-1 flex-col">
-          <Suspense fallback={null}>
-            <ElectronBrowser onSendToChat={askAIInThread} />
-          </Suspense>
+          <ViewErrorBoundary>
+            <Suspense fallback={<ViewLoadingFallback />}>
+              <ElectronBrowser onSendToChat={askAIInThread} />
+            </Suspense>
+          </ViewErrorBoundary>
         </main>
       )}
 
@@ -1242,16 +1351,18 @@ export function AgentDashboard() {
             onSelectThread={setActiveThreadId}
           />
           <main className="flex min-w-0 flex-1 flex-col">
-            <Suspense fallback={null}>
-              <T3ChatView
-                threadsApi={threadsApi}
-                activeThreadId={activeThreadId}
-                onSelectThread={setActiveThreadId}
-                threadsOpen={threadsOpen}
-                onToggleThreads={() => setThreadsOpen((v) => !v)}
-                runningNow={runningNow}
-              />
-            </Suspense>
+            <ViewErrorBoundary>
+              <Suspense fallback={<ViewLoadingFallback />}>
+                <T3ChatView
+                  threadsApi={threadsApi}
+                  activeThreadId={activeThreadId}
+                  onSelectThread={setActiveThreadId}
+                  threadsOpen={threadsOpen}
+                  onToggleThreads={() => setThreadsOpen((v) => !v)}
+                  runningNow={runningNow}
+                />
+              </Suspense>
+            </ViewErrorBoundary>
           </main>
           {threadsOpen && (
             <T3ThreadPane
