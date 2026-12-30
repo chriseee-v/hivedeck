@@ -22,6 +22,24 @@ export default defineConfig({
     // the web SPA talks to the sibling Open Design daemon. Electron main
     // spawns it on OD_PORT (default 7456); in dev we proxy to it here.
     server: {
+      // The vendored OD daemon/data trees under src/ are runtime data, not
+      // app source: watching them caused constant HMR reload storms.
+      watch: {
+        ignored: [
+          "**/vendor/open-design/apps/daemon/**",
+          "**/vendor/open-design/packages/**",
+          "**/vendor/open-design/scripts/**",
+          "**/vendor/open-design/design-systems/**",
+          "**/vendor/open-design/design-templates/**",
+          "**/vendor/open-design/skills/**",
+          "**/vendor/open-design/prompt-templates/**",
+          "**/vendor/open-design/craft/**",
+          "**/vendor/open-design/assets/**",
+          "**/vendor/open-design/data/**",
+          "**/vendor/open-design/plugins/**",
+          "**/vendor/open-design/templates/**",
+        ],
+      },
       proxy: {
         "/api": "http://127.0.0.1:7456",
         "/artifacts": "http://127.0.0.1:7456",

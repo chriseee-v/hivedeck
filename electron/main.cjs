@@ -4,6 +4,21 @@ const path = require("path");
 const fs = require("fs");
 
 const isWin = process.platform === "win32";
+
+// Single instance: a second launch (e.g. via npm script while the app is
+// already open) must not spawn a duplicate window/daemon competing with
+// the first — focus the existing window instead.
+const gotSingleInstanceLock = app.requestSingleInstanceLock();
+if (!gotSingleInstanceLock) {
+  app.quit();
+} else {
+  app.on("second-instance", () => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.focus();
+    }
+  });
+}
 const DEV_URL = process.env.HIVEDCK_DEV_URL || "http://localhost:8080";
 
 // ---------- OpenCode CLI (the only model provider) ----------
@@ -653,6 +668,13 @@ async function ensureOdDaemonInner() {
   delete env.ELECTRON_RUN_AS_NODE;
   delete env.OPENCODE_SERVER_PASSWORD;
   env.OD_PORT = "7456";
+  // Prepend the opencode shim (translates the daemon's --dir/--variant
+  // run flags that opencode v2.7.0 rejects) so daemon agent runs work
+  // against the installed CLI without modifying upstream daemon code.
+  try {
+    const shimDir = path.join(__dirname, "od-bin");
+    env.PATH = shimDir + path.delimiter + (env.PATH || "");
+  } catch {}
   // The daemon rejects browser POSTs from non-allowlisted origins; the
   // app origin is the Vite dev URL (upstream sets its web port similarly).
   try {
@@ -926,6 +948,7 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  if (!gotSingleInstanceLock) return;
   createWindow();
   void ensureOdDaemon();
   void ensureNerveServer();
