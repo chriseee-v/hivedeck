@@ -6,11 +6,30 @@
 // SessionContextValue shape from its OpenCode threads: one session per
 // thread under the single `opencode` agent. Every component that reads
 // this context is byte-identical upstream code.
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { fetchModelCatalog, type ModelCatalogEntry } from '@/lib/opencode';
 import { useThreads } from '@/lib/threads';
 
+function threadIdForKey(key: string): string {
+  const parts = key.split(':');
+  return parts[parts.length - 1] ?? key;
+}
+
 export function useSessionContext() {
-  const { threads } = useThreads();
+  const { threads, createThread, removeThread, renameThread, markRead, markUnread, setThreadModel, setThreadThinking } =
+    useThreads();
+  const [catalog, setCatalog] = useState<ModelCatalogEntry[]>([]);
+  useEffect(() => {
+    let alive = true;
+    void fetchModelCatalog()
+      .then((c) => {
+        if (alive) setCatalog(c);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   return useMemo(() => {
     // Namespace isolation: Nerve shows only threads created through its own
@@ -32,6 +51,20 @@ export function useSessionContext() {
         lastActivityAt: t.updatedAt,
         createdAt: t.createdAt,
         model: t.model,
+        thinkingLevel: t.thinkingLevel,
+        ...(() => {
+          const cat = t.model
+            ? catalog.find((m) => m.id === t.model) ??
+              catalog.find((m) => m.id.endsWith('/' + t.model))
+            : undefined;
+          return cat?.thinkingLevels
+            ? {
+                thinkingLevels: cat.thinkingLevels,
+                thinkingOptions: cat.thinkingLevels.map((l) => l.id),
+                ...(cat.thinkingDefault ? { thinkingDefault: cat.thinkingDefault } : {}),
+              }
+            : {};
+        })(),
         state: running ? 'running' : 'idle',
         status: running ? 'running' : 'done',
         hasActiveRun: running,
@@ -40,14 +73,25 @@ export function useSessionContext() {
     });
     const anyRunning = nerveThreads.some((t) => t.status === 'running');
     const latest = nerveThreads[0];
+    const unreadSessions: Record<string, boolean> = {};
+    for (const t of nerveThreads) {
+      if (t.unread) unreadSessions[`agent:opencode:chat:${t.id}`] = true;
+    }
     return {
       sessions,
       sessionsStale: false,
+      roster: {
+        started: () => 1,
+        readAt: () => 1,
+        subscribe: () => () => {},
+      },
       sessionsLoading: false,
       sessionsReady: true,
       sessionsError: undefined,
+      sessionsErrorReason: null,
       sessionsUpdatedAt: latest?.updatedAt,
       currentSession: sessions[0]?.sessionKey ?? '',
+      finishOpeningHistory: () => {},
       busyState: { opencode: anyRunning },
       agentStatus: {
         opencode: {
@@ -56,15 +100,71 @@ export function useSessionContext() {
         },
       },
       streamedTokens: {},
+      unreadSessions,
       replyMarkers: undefined,
       refreshSessions: async () => {},
-      markSessionRead: () => {},
+      markSessionRead: (key: string) => markRead(threadIdForKey(key)),
+      markSessionUnread: (key: string) => markUnread(threadIdForKey(key)),
+      deleteSession: async (sessionKey: string) => {
+        removeThread(threadIdForKey(sessionKey));
+      },
+      deleteSessions: async (
+        sessionKeys: readonly string[],
+        opts?: { onProgress?: (done: number) => void; signal?: AbortSignal },
+      ) => {
+        let done = 0;
+        for (const key of sessionKeys) {
+          if (opts?.signal?.aborted) break;
+          removeThread(threadIdForKey(key));
+          done += 1;
+          opts?.onProgress?.(done);
+        }
+        return { deleted: done, failed: [], isCut: false };
+      },
+      removeAgent: async (agentId: string) => {
+        try {
+          const raw = JSON.parse(localStorage.getItem('hd.nerve.agents.v1') || '[]');
+          const list = (Array.isArray(raw) ? raw : []).filter((a) => a.id !== agentId);
+          localStorage.setItem('hd.nerve.agents.v1', JSON.stringify(list));
+        } catch {}
+      },
+      getAgentRemovalInfo: async () => null,
+      spawnSession: async (opts: {
+        kind: 'root' | 'subagent';
+        task: string;
+        model?: string;
+        thinking?: string;
+        label?: string;
+        parentSessionKey?: string;
+      }) => {
+        const id = createThread({
+          title: opts.label || opts.task.slice(0, 48) || 'New agent',
+          prompt: opts.task,
+          source: 'nerve',
+          ...(opts.model ? { model: opts.model } : {}),
+          ...(opts.kind === 'subagent' && opts.parentSessionKey
+            ? { parentThreadId: threadIdForKey(opts.parentSessionKey) }
+            : {}),
+        });
+        if (opts.thinking) setThreadThinking(id, opts.thinking);
+      },
+      renameSession: async (sessionKey: string, label: string) => {
+        renameThread(threadIdForKey(sessionKey), label);
+      },
+      updateSession: (sessionKey: string, updates: Record<string, unknown>) => {
+        const tid = threadIdForKey(sessionKey);
+        if (typeof updates.label === 'string') renameThread(tid, updates.label);
+        if (typeof updates.model === 'string' && updates.model) setThreadModel(tid, updates.model);
+        if (typeof updates.thinkingLevel === 'string' && updates.thinkingLevel) {
+          setThreadThinking(tid, updates.thinkingLevel);
+        }
+      },
       agentName: 'OpenCode',
       identityNames: {},
       defaultSessionKey: sessions[0]?.sessionKey ?? '',
       setCurrentSession: () => {},
     };
-  }, [threads]);
+  }, [threads, catalog, createThread, removeThread, renameThread, markRead, markUnread, setThreadModel, setThreadThinking]);
 }
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
