@@ -20,6 +20,15 @@ if (!gotSingleInstanceLock) {
   });
 }
 const DEV_URL = process.env.HIVEDCK_DEV_URL || "http://localhost:8080";
+// Origin the renderer actually runs on. Dev: the Vite URL. Built mode
+// (HIVEDCK_BUILT=1 or packaged): the local production server below, which
+// deliberately reuses http://localhost:8080 so localStorage (threads,
+// projects) carries over from dev. Daemon allowlists read this.
+let effectiveOrigin = DEV_URL;
+try {
+  effectiveOrigin = new URL(DEV_URL).origin;
+} catch {}
+const BUILT_MODE = process.env.HIVEDCK_BUILT === "1" || app.isPackaged;
 
 // ---------- OpenCode CLI (the only model provider) ----------
 function opencodeCmd() {
@@ -676,13 +685,15 @@ async function ensureOdDaemonInner() {
     env.PATH = shimDir + path.delimiter + (env.PATH || "");
   } catch {}
   // The daemon rejects browser POSTs from non-allowlisted origins; the
-  // app origin is the Vite dev URL (upstream sets its web port similarly).
+  // app origin is the dev URL or the built-mode server (upstream sets its
+  // web port similarly).
   try {
-    env.OD_ALLOWED_ORIGINS = new URL(DEV_URL).origin;
+    const originUrl = new URL(effectiveOrigin);
+    env.OD_ALLOWED_ORIGINS = originUrl.origin;
     // Some daemon routes validate the Host header against allowed ports
     // (daemon port + this); without it, proxied browser writes (delete!)
     // 403 as cross-origin. Upstream sets this to its web dev port.
-    env.OD_WEB_PORT = new URL(DEV_URL).port || "8080";
+    env.OD_WEB_PORT = originUrl.port || "8080";
   } catch {}
   try {
     env.OD_DATA_DIR = path.join(app.getPath("userData"), "open-design");
@@ -977,8 +988,146 @@ ipcMain.handle("browser:extractPrime", async () => {
   }
 });
 
+// ---------- Built (production) server ----------
+// The production build is a Nitro cloudflare-module worker (.output/server)
+// with static public assets — there is no index.html for loadFile, and
+// `vite preview` cannot serve it (expects dist/server). This tiny loopback
+// server is the wrangler-dev equivalent: /api|/artifacts|/frames proxy to
+// the OD daemon (dev does the same via Vite), everything else goes to the
+// worker with an ASSETS binding backed by .output/public. Prebuilt chunks
+// mean zero dev-transform cost on tab switches.
+const http = require("http");
+const { pathToFileURL } = require("url");
+let builtServer = null;
+const BUILT_MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".avif": "image/avif",
+  ".gif": "image/gif",
+  ".ico": "image/x-icon",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".wasm": "application/wasm",
+  ".txt": "text/plain; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
+};
+
+function proxyToDaemon(req, res) {
+  const headers = { ...req.headers, host: `127.0.0.1:${builtServer?.address()?.port || 8080}` };
+  const proxyReq = http.request(
+    { host: "127.0.0.1", port: 7456, path: req.url, method: req.method, headers },
+    (proxyRes) => {
+      res.writeHead(proxyRes.statusCode || 502, proxyRes.headers);
+      proxyRes.pipe(res);
+    },
+  );
+  proxyReq.on("error", () => {
+    if (!res.headersSent) res.writeHead(502, { "content-type": "text/plain" });
+    res.end("open-design daemon unavailable");
+  });
+  req.pipe(proxyReq);
+}
+
+async function startBuiltServer() {
+  if (builtServer) return effectiveOrigin;
+  const outDir = path.join(__dirname, "..", ".output");
+  const entryPath = path.join(outDir, "server", "index.mjs");
+  const publicDir = path.join(outDir, "public");
+  if (!fs.existsSync(entryPath) || !fs.existsSync(publicDir)) return null;
+  const mod = await import(pathToFileURL(entryPath).href);
+  const worker = mod.default;
+  if (!worker || typeof worker.fetch !== "function") return null;
+  const publicRoot = path.resolve(publicDir);
+  const env = {
+    ASSETS: {
+      fetch: async (request) => {
+        const url = new URL(request.url);
+        const rel = decodeURIComponent(url.pathname).replace(/^\/+/, "");
+        const filePath = path.resolve(publicRoot, rel);
+        if (!filePath.startsWith(publicRoot + path.sep) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+          return new Response("not found", { status: 404 });
+        }
+        const ext = path.extname(filePath).toLowerCase();
+        const headers = { "content-type": BUILT_MIME[ext] || "application/octet-stream" };
+        if (url.pathname.startsWith("/assets/")) headers["cache-control"] = "public, max-age=31536000, immutable";
+        return new Response(fs.readFileSync(filePath), { headers });
+      },
+    },
+  };
+  const ctx = { waitUntil: () => {}, passThroughOnException: () => {}, props: {} };
+  const server = http.createServer(async (req, res) => {
+    try {
+      const url = `http://localhost${req.url || "/"}`;
+      const pathname = new URL(url).pathname;
+      if (pathname === "/api" || pathname.startsWith("/api/") || pathname.startsWith("/artifacts/") || pathname.startsWith("/frames/")) {
+        proxyToDaemon(req, res);
+        return;
+      }
+      req.socket.setTimeout(0);
+      let body;
+      if (req.method && req.method !== "GET" && req.method !== "HEAD") {
+        const chunks = [];
+        for await (const chunk of req) chunks.push(chunk);
+        body = Buffer.concat(chunks);
+      }
+      const headers = {};
+      for (const [k, v] of Object.entries(req.headers)) {
+        if (v !== undefined) headers[k] = Array.isArray(v) ? v.join(", ") : v;
+      }
+      const webReq = new Request(url, { method: req.method || "GET", headers, body });
+      const webRes = await worker.fetch(webReq, env, ctx);
+      const outHeaders = {};
+      webRes.headers.forEach((v, k) => {
+        outHeaders[k] = v;
+      });
+      res.writeHead(webRes.status, outHeaders);
+      if (webRes.body) {
+        const reader = webRes.body.getReader();
+        req.on("close", () => reader.cancel().catch(() => {}));
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          res.write(Buffer.from(value));
+        }
+      }
+      res.end();
+    } catch (e) {
+      console.error("[hd] built server error:", e);
+      if (!res.headersSent) res.writeHead(500, { "content-type": "text/plain" });
+      res.end("built server error");
+    }
+  });
+  builtServer = server;
+  const preferredPort = Number(process.env.HIVEDCK_BUILT_PORT || 8080);
+  await new Promise((resolve, reject) => {
+    server.once("error", (e) => {
+      if (e.code === "EADDRINUSE" && preferredPort !== 0) {
+        server.listen(0, "127.0.0.1", resolve);
+      } else {
+        reject(e);
+      }
+    });
+    server.listen(preferredPort, "127.0.0.1", resolve);
+  });
+  const port = server.address().port;
+  effectiveOrigin = `http://localhost:${port}`;
+  console.log(`[hd] built server at ${effectiveOrigin}`);
+  return effectiveOrigin;
+}
+
 // ---------- Window ----------
-function createWindow() {
+function createWindow(builtUrl) {
   mainWindow = new BrowserWindow({
     width: 1500,
     height: 900,
@@ -997,7 +1146,17 @@ function createWindow() {
     return { action: "deny" };
   });
   const isDev = !app.isPackaged;
-  if (isDev) {
+  if (builtUrl) {
+    mainWindow.loadURL(builtUrl);
+    mainWindow.webContents.on("did-fail-load", (_e, errorCode, _desc, _url, isMainFrame) => {
+      if (!isMainFrame || errorCode === -3) return;
+      setTimeout(() => {
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.loadURL(builtUrl).catch(() => undefined);
+        }
+      }, 3000);
+    });
+  } else if (isDev) {
     // Dev only: never serve stale vendor CSS/JS from the HTTP cache after
     // vendored-tree refreshes (caused permanently unstyled Nerve views).
     void session.defaultSession.clearCache().catch(() => undefined);
@@ -1028,9 +1187,17 @@ function createWindow() {
   });
 }
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
   if (!gotSingleInstanceLock) return;
-  createWindow();
+  let builtUrl = null;
+  if (BUILT_MODE) {
+    try {
+      builtUrl = await startBuiltServer();
+    } catch (e) {
+      console.warn("[hd] built server failed, falling back:", e?.message || e);
+    }
+  }
+  createWindow(builtUrl);
   void ensureOdDaemon();
   void ensureNerveServer();
 });
