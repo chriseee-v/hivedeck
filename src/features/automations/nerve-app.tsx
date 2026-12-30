@@ -478,7 +478,39 @@ export function NerveFullApp({ threadsApi }: { threadsApi: ThreadsApi }) {
         }
       }
       if (!nerveActive && isApi) {
-        return originalFetch(input as never, init);
+        // Hidden Nerve (keep-alive) keeps polling its own routes; those
+        // must never fall through to the Vite proxy (OD daemon) — they
+        // 502/404 there and spam the console. Nerve-only prefixes get
+        // quiet local stub answers; shared/OD routes pass through.
+        const NERVE_ONLY_PREFIXES = [
+          "/api/calls",
+          "/api/auth/",
+          "/api/connect-defaults",
+          "/api/transcribe/",
+          "/api/upload-config",
+          "/api/workspace",
+          "/api/attention/",
+          "/api/crons",
+          "/api/kanban/",
+          "/api/memories",
+          "/api/scratchpad",
+          "/api/notes",
+          "/api/beads",
+          "/api/channels",
+          "/api/tokens",
+          "/api/chat-attachment",
+          "/api/gateway/",
+          "/api/files/",
+          "/api/push/",
+          "/api/model-settings",
+          "/api/server-info",
+          "/api/sessions",
+          "/api/skills",
+          "/api/voice",
+        ];
+        if (!NERVE_ONLY_PREFIXES.some((p) => apiPath.startsWith(p))) {
+          return originalFetch(input as never, init);
+        }
       }
       try {
         const handled = await handleApi(rawUrl, init);

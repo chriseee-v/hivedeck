@@ -679,6 +679,10 @@ async function ensureOdDaemonInner() {
   // app origin is the Vite dev URL (upstream sets its web port similarly).
   try {
     env.OD_ALLOWED_ORIGINS = new URL(DEV_URL).origin;
+    // Some daemon routes validate the Host header against allowed ports
+    // (daemon port + this); without it, proxied browser writes (delete!)
+    // 403 as cross-origin. Upstream sets this to its web dev port.
+    env.OD_WEB_PORT = new URL(DEV_URL).port || "8080";
   } catch {}
   try {
     env.OD_DATA_DIR = path.join(app.getPath("userData"), "open-design");
