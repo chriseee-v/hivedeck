@@ -28,6 +28,7 @@ contextBridge.exposeInMainWorld("hiveDeck", {
   browserReload: () => ipcRenderer.invoke("browser:reload"),
   browserToggleInspect: () => ipcRenderer.invoke("browser:toggleInspect"),
   browserGetPicked: () => ipcRenderer.invoke("browser:getPicked"),
+  browserExtractPrime: () => ipcRenderer.invoke("browser:extractPrime"),
   onBrowserState: (cb) => {
     const listener = (_e, state) => cb(state);
     ipcRenderer.on("browser:state", listener);

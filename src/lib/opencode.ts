@@ -61,6 +61,20 @@ export type PickedElement = {
   outerHTML: string;
   box: { x: number; y: number; width: number; height: number };
 };
+/** One title card scraped from a Prime Video search-results page. */
+export type PrimeExtractItem = {
+  title: string;
+  url: string;
+  image: string;
+  snippet: string;
+};
+export type PrimeExtractResult = {
+  url: string;
+  title: string;
+  items: PrimeExtractItem[];
+  /** Visible page text (trimmed), for sign-in / no-results diagnosis. */
+  text: string;
+};
 
 export type HiveDeckBridge = {
   isElectron: true;
@@ -100,6 +114,7 @@ export type HiveDeckBridge = {
   browserReload: () => Promise<BrowserState | null>;
   browserToggleInspect: () => Promise<BrowserState | null>;
   browserGetPicked: () => Promise<PickedElement | null>;
+  browserExtractPrime?: () => Promise<PrimeExtractResult | null>;
   onBrowserState: (cb: (s: BrowserState) => void) => () => void;
 };
 

@@ -909,6 +909,70 @@ ipcMain.handle("browser:getPicked", async () => {
   }
 });
 
+// Prime Movie Agent: scrape title cards from the rendered Prime Video
+// search page in the embedded browser. Prime is a client-rendered SPA
+// that lazy-loads cards on scroll, so nudge the scroll, then read every
+// anchor that links to a title detail page.
+ipcMain.handle("browser:extractPrime", async () => {
+  const view = ensureBrowserView();
+  if (!view) return null;
+  const wc = view.webContents;
+  try {
+    await wc.executeJavaScript(
+      "window.scrollBy(0, Math.floor(window.innerHeight * 0.9))",
+    ).catch(() => undefined);
+    await new Promise((r) => setTimeout(r, 700));
+    await wc.executeJavaScript(
+      "window.scrollBy(0, Math.floor(window.innerHeight * 0.9))",
+    ).catch(() => undefined);
+    await new Promise((r) => setTimeout(r, 500));
+    return await wc.executeJavaScript(`
+      (() => {
+        const clean = (s) => (s || '').replace(/\\s+/g, ' ').trim();
+        const seen = new Set();
+        const items = [];
+        const anchors = Array.from(document.querySelectorAll('a[href]'));
+        for (const a of anchors) {
+          const href = a.href || '';
+          if (!href) continue;
+          if (!/\\/(detail|title|movie|dp)\\/|\\/gp\\/video\\/detail\\//i.test(href)) continue;
+          if (/\\/(search|store|browse|club|signin|register|help)\\b/i.test(href)) continue;
+          const img = a.querySelector('img');
+          const card = a.closest('li') || a.closest('[data-testid]');
+          const cardText = clean(
+            (card && card.innerText) || a.innerText || a.getAttribute('aria-label') || '',
+          );
+          let title = clean((img && img.alt) || '');
+          if (!title) title = clean(a.getAttribute('aria-label') || '');
+          if (!title) {
+            const alt = card ? card.querySelector('img[alt]') : null;
+            title = clean((alt && alt.alt) || '') || cardText.split(/\\s{2,}|\\n/)[0] || '';
+          }
+          if (!title || title.length < 2) continue;
+          const key = href.split('?')[0];
+          if (seen.has(key)) continue;
+          seen.add(key);
+          items.push({
+            title: title.slice(0, 160),
+            url: href,
+            image: (img && (img.currentSrc || img.src)) || '',
+            snippet: cardText.slice(0, 300),
+          });
+          if (items.length >= 60) break;
+        }
+        return {
+          url: location.href,
+          title: document.title || '',
+          items,
+          text: clean((document.body && document.body.innerText) || '').slice(0, 4000),
+        };
+      })()
+    `);
+  } catch {
+    return null;
+  }
+});
+
 // ---------- Window ----------
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -931,6 +995,16 @@ function createWindow() {
   const isDev = !app.isPackaged;
   if (isDev) {
     mainWindow.loadURL(DEV_URL);
+    // If the dev server is down/restarting at launch, keep retrying instead
+    // of leaving a permanent error page.
+    mainWindow.webContents.on("did-fail-load", (_e, errorCode, _desc, _url, isMainFrame) => {
+      if (!isMainFrame || errorCode === -3) return;
+      setTimeout(() => {
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.loadURL(DEV_URL).catch(() => undefined);
+        }
+      }, 3000);
+    });
     mainWindow.webContents.openDevTools({ mode: "detach" });
   } else {
     const candidates = [

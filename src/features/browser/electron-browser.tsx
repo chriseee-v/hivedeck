@@ -10,6 +10,7 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { getBridge, type BrowserState, type PickedElement } from "@/lib/opencode";
+import { PrimeMovieAgent } from "./prime-movie-agent";
 
 // Embedded browser, Electron-first (WebContentsView from hive.ai desktop):
 // native Chromium pane positioned over the placeholder bounds, with the
@@ -197,6 +198,8 @@ export function ElectronBrowser({
           {picked.text.slice(0, 80)}”
         </div>
       )}
+
+      <PrimeMovieAgent onSendToChat={onSendToChat} onOpenUrl={(u) => void navigate(u)} />
 
       <div ref={slotRef} className="relative min-h-0 flex-1 bg-background">
         {!bridge && (
