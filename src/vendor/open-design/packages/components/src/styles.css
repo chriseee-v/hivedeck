@@ -30,8 +30,8 @@
  * 深色实心按钮 hover 时仍旧被刷成近白的 `--bg-subtle`。
  * (2026-08-27 就是这么漏的:改完 `primitives.css` 在真机上量,发现两条规则都还在。)
  */
-:where(.od-host-root button:hover:not(:disabled)) { background: var(--bg-subtle); border-color: var(--border-strong); }
-:where(.od-host-root button:active:not(:disabled)) { transform: translateY(1px); }
+:where(:where(.od-host-root) button:hover:not(:disabled)) { background: var(--bg-subtle); border-color: var(--border-strong); }
+:where(:where(.od-host-root) button:active:not(:disabled)) { transform: translateY(1px); }
 :where(.od-host-root) button:focus-visible { outline: var(--stroke-thin, 1px) solid var(--blue); outline-offset: 2px; }
 
 :where(.od-host-root) button.primary {
@@ -177,14 +177,14 @@
   background-size: 12px 12px;
 }
 :where(.od-host-root) select::-ms-expand { display: none; }
-[data-theme='dark'] select {
+[data-theme='dark'] :where(.od-host-root) select {
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%239a9690' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 5 6 8 9 5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 10px center;
   background-size: 12px 12px;
 }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme]) select {
+  html:not([data-theme]) :where(.od-host-root) select {
     background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%239a9690' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 5 6 8 9 5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 10px center;
