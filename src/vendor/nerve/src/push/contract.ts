@@ -9,26 +9,32 @@
  * tsconfig. Full description: docs/PWA.md ("Web push").
  */
 
-import {
-  CALL_ACTION_ANSWER,
-  CALL_ACTION_DECLINE,
-  CALL_ACTIONS,
-  PUSH_KINDS,
-  PUSH_PAYLOAD_VERSION,
-  type CallAction,
-  type PushAction,
-  type PushKind,
-  type PushMessage,
-} from './wire';
+// Inlined from server/lib/push/wire.ts (identical values): the host's
+// TanStack import-protection denies client imports from **/server/**.
+export const PUSH_PAYLOAD_VERSION = 1;
+export const PUSH_KINDS = ['call', 'notice', 'call-cancel'] as const;
+export type PushKind = (typeof PUSH_KINDS)[number];
+export const CALL_ACTION_ANSWER = 'answer';
+export const CALL_ACTION_DECLINE = 'decline';
+export const CALL_ACTIONS = [CALL_ACTION_ANSWER, CALL_ACTION_DECLINE] as const;
+export type CallAction = (typeof CALL_ACTIONS)[number];
+export interface PushAction {
+  action: string;
+  title: string;
+}
+export interface PushMessage {
+  kind: PushKind;
+  title: string;
+  body: string;
+  tag: string;
+  url: string;
+  data?: Record<string, unknown>;
+  actions?: PushAction[];
+  v: number;
+  sentAt?: number;
+}
 
-export {
-  CALL_ACTION_ANSWER,
-  CALL_ACTION_DECLINE,
-  CALL_ACTIONS,
-  PUSH_KINDS,
-  PUSH_PAYLOAD_VERSION,
-};
-export type { CallAction, PushAction, PushKind, PushMessage };
+// (Constants/types above are exported directly; no re-export block.)
 
 /**
  * Message the worker posts to an open Nerve window on `notificationclick`.

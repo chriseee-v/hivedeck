@@ -1019,6 +1019,13 @@ export function AgentDashboard() {
     // Nerve's fetch patch proxies /api only while Agents is active (OD
     // owns /api via the Vite proxy the rest of the time).
     (window as unknown as { __hdActiveView?: string }).__hdActiveView = view;
+    if (view === "design") {
+      // Open Design forces data-theme="light" on <html> (its only theme).
+      // Nerve's applyTheme overwrites it with its own scheme, which
+      // activates OD's partial dark token block and splits its theme
+      // (dark cards on a light page). Re-assert OD's forced theme.
+      document.documentElement.setAttribute("data-theme", "light");
+    }
     if (view !== "browser") {
       void getBridge()
         ?.browserHide?.()

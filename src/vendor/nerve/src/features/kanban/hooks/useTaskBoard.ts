@@ -115,7 +115,10 @@ export function useTaskBoard(opts?: {
 }): TaskBoard {
   const active = opts?.active ?? true;
   const [cards, setCards] = useState<LocalCard[]>(() => loadCards());
-  const [filters, setFilters] = useState<Record<string, string>>(opts?.initialFilters ?? {});
+  // New KanbanHeader expects KanbanFilters shape ({q, priority[], assignee, labels[]}).
+  const [filters, setFilters] = useState<Record<string, string>>(
+    opts?.initialFilters ?? ({ q: "", priority: [], assignee: "", labels: [] } as unknown as Record<string, string>),
+  );
 
   const reload = useCallback(() => {
     setCards(loadCards());

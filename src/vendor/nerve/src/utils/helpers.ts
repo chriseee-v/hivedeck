@@ -3,8 +3,8 @@
  * helpers.ts — markdown rendering, content extraction, and tool descriptions
  * 
  * For formatting utilities, import directly from:
- *   - @/vendor/nerve/src/lib/formatting (esc, timeAgo, fmtTokens, fmtK)
- *   - @/vendor/nerve/src/features/voice/audio-feedback (playPing, playWakePing, etc.)
+ *   - @/lib/formatting (esc, timeAgo, fmtTokens, fmtK)
+ *   - @/features/voice/audio-feedback (playPing, playWakePing, etc.)
  */
 import { esc } from '@/vendor/nerve/src/lib/formatting';
 import type { ContentBlock } from '@/vendor/nerve/src/types';

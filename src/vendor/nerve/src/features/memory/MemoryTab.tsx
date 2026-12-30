@@ -23,7 +23,7 @@ import { useMinute } from '@/vendor/nerve/src/hooks/useMinute';
 import { useGatewayLacks, useGatewayRouteUnsupported, useGatewayServesMemoryFiles } from '@/vendor/nerve/src/lib/gatewayMethods';
 import { isStill } from '@/vendor/nerve/src/lib/motion';
 import { dateOfNotes, groupDays, type DayNotes, type NotesDay } from './dailyNotes';
-import { DayStrip } from './DayStrip';
+import { DayStrip } from './DayStrip.tsx';
 import { addDays, dateAt, dayWords, mondayOf, WEEKS } from './dayStrip';
 import { LinesContext, type LinesPage } from './linesContext';
 import { preloadNotesMarkdown } from './loadNotesMarkdown';

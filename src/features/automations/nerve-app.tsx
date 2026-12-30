@@ -465,10 +465,13 @@ export function NerveFullApp({ threadsApi }: { threadsApi: ThreadsApi }) {
         apiPath.includes("/api/gateway/models") ||
         apiPath.includes("/api/model-settings") ||
         apiPath.includes("/api/skills") ||
-        apiPath.startsWith("/api/crons");
+        apiPath.startsWith("/api/crons") ||
+        // Vendored frontend expects the older kanban shape (with config);
+        // the current upstream server returns a leaner one and crashes it.
+        apiPath.startsWith("/api/kanban/");
       if (nerveActive && isApi && !localCatalogPath) {
         try {
-          const target = `http://127.0.0.1:39217${apiPath}${parsed?.search ?? ""}`;
+          const target = `http://localhost:39217${apiPath}${parsed?.search ?? ""}`;
           return await originalFetch(target, init);
         } catch {
           // Server unreachable: fall through to local shim responses.

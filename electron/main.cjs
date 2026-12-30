@@ -600,11 +600,44 @@ ipcMain.handle("opencode:questionReject", async (_e, req) => {
 // via `pnpm --filter @open-design/daemon... run build` in
 // src/vendor/open-design). Reuses an already-running daemon on 7456.
 let odDaemonChild = null;
-async function ensureOdDaemon() {
+let odDaemonEnsuring = null;
+let odWatchdogStarted = false;
+function startOdDaemonWatchdog() {
+  if (odWatchdogStarted) return;
+  odWatchdogStarted = true;
+  // The daemon can die mid-session (crash/OOM while indexing); respawn it
+  // instead of leaving the Design tab permanently offline.
+  setInterval(async () => {
+    try {
+      const r = await fetch("http://127.0.0.1:7456/api/health");
+      if (!r.ok) throw new Error("unhealthy");
+    } catch {
+      if (odDaemonChild) {
+        try {
+          odDaemonChild.kill();
+        } catch {}
+        odDaemonChild = null;
+      }
+      void ensureOdDaemon();
+    }
+  }, 30000);
+}
+function ensureOdDaemon() {
+  if (!odDaemonEnsuring) {
+    odDaemonEnsuring = ensureOdDaemonInner().finally(() => {
+      odDaemonEnsuring = null;
+    });
+  }
+  return odDaemonEnsuring;
+}
+async function ensureOdDaemonInner() {
   const base = "http://127.0.0.1:7456";
   try {
     const r = await fetch(base + "/api/health");
-    if (r.ok) return true;
+    if (r.ok) {
+      startOdDaemonWatchdog();
+      return true;
+    }
   } catch {}
   const daemonDir = path.join(__dirname, "..", "src", "vendor", "open-design", "apps", "daemon");
   const cliPath = path.join(daemonDir, "dist", "cli.js");
@@ -640,11 +673,14 @@ async function ensureOdDaemon() {
   } catch {
     return false;
   }
-  const deadline = Date.now() + 45000;
+  const deadline = Date.now() + 120000;
   while (Date.now() < deadline) {
     try {
       const r = await fetch(base + "/api/health");
-      if (r.ok) return true;
+      if (r.ok) {
+      startOdDaemonWatchdog();
+      return true;
+    }
     } catch {}
     await new Promise((r) => setTimeout(r, 600));
   }
@@ -702,7 +738,7 @@ async function ensureNerveServer() {
   } catch {
     return false;
   }
-  const deadline = Date.now() + 45000;
+  const deadline = Date.now() + 120000;
   while (Date.now() < deadline) {
     if (await healthy()) return true;
     await new Promise((r) => setTimeout(r, 600));

@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Both builds use these types. Keep the declaration free of browser runtime imports.
 // Bump the prefix when a new client needs a field that an older relay would omit.
 export type SessionListPrefix = 'nerve.sessions.v3:';

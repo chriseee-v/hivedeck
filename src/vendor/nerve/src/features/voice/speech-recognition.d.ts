@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Type declarations for the Web Speech API (SpeechRecognition).
  * Not included in TypeScript's default DOM lib types.
