@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * The base system prompt for OpenDesign.
  *

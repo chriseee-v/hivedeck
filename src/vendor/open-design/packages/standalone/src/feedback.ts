@@ -1,4 +1,3 @@
-// @ts-nocheck
 export const STANDALONE_FEEDBACK_SCHEMA = 1 as const;
 
 export type StandaloneFeedbackPhase =

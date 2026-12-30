@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Shared Markdown-context helpers used by both the streaming artifact parser
  * and the post-stream `<artifact>` stripper. The single source of truth for

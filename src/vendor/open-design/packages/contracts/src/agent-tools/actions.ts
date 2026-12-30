@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Action round-trip shapes — the request the daemon dispatches toward a browser
 // session, and the result the browser sends back. These are transport-agnostic:
 // they name no wire (SSE / AG-UI / MCP) and no execution model (BYOK daemon-loop

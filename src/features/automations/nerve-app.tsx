@@ -5,7 +5,8 @@ import { BackNavigationProvider } from "@/vendor/nerve/src/pwa/BackNavigationPro
 import { applyTheme, loadStoredTheme } from "@/vendor/nerve/src/lib/themes";
 import { loadPlexFonts } from "@/vendor/nerve/src/lib/fonts";
 import { getGatewayHost, setGatewayHost } from "@/vendor/nerve/src/contexts/GatewayContext";
-import { fetchModels } from "@/lib/opencode";
+import { fetchModelCatalog, fetchModels, type ModelCatalogEntry } from "@/lib/opencode";
+import OD_SKILLS_INDEX from "@/vendor/open-design-data/skills.json";
 import { uid } from "@/lib/store";
 import type { ThreadsApi } from "@/lib/threads";
 
@@ -107,6 +108,7 @@ const json = (body: unknown, status = 200) =>
 
 async function modelSettingsView() {
   const { models } = await fetchModels();
+  const catalog = getGatewayHost()?.modelCatalog;
   const defaultModel = models[0] ?? null;
   const choice = (model: string | null) => ({ model, effort: null });
   return {
@@ -129,7 +131,20 @@ async function modelSettingsView() {
       effort: null,
     })),
     otherCrons: 0,
-    models: models.map((id) => ({ id, label: id.split("/").pop() ?? id, levels: [] as string[] })),
+    models: (catalog?.length ? catalog : models.map((id) => ({ id }))).map((m) => {
+      const entry = m as ModelCatalogEntry;
+      const bare = "label" in entry && entry.label ? entry.label : entry.id.split("/").pop() ?? entry.id;
+      return {
+        id: entry.id,
+        label: bare,
+        ...(entry.name ? { name: entry.name } : {}),
+        ...("provider" in entry && entry.provider ? { provider: entry.provider } : {}),
+        ...(entry.providerName ? { providerName: entry.providerName } : {}),
+        ...(entry.runtime ? { runtime: entry.runtime } : {}),
+        levels: (entry.thinkingLevels ?? []).map((l) => l.id).filter((l) => l !== "off"),
+        ...(entry.thinkingDefault ? { thinkingDefault: entry.thinkingDefault } : {}),
+      };
+    }),
     modelEfforts: {},
     settled: true,
     partial: false,
@@ -168,12 +183,32 @@ async function handleApi(url: string, init?: RequestInit): Promise<Response | nu
     return json({ ok: true, version: "hivedeck-host", gatewayVersion: "host" });
   }
   if (path.includes("/api/gateway/models")) {
+    // Served locally in Nerve's gateway catalog shape from the OpenCode
+    // provider catalog (the real nerve server would ask the absent
+    // OpenClaw gateway for these).
+    const catalog = getGatewayHost()?.modelCatalog;
+    if (catalog?.length) {
+      return json({
+        models: catalog.map((m) => ({
+          id: m.id,
+          label: m.label,
+          ...(m.name ? { name: m.name } : {}),
+          provider: m.provider,
+          ...(m.providerName ? { providerName: m.providerName } : {}),
+          ...(m.runtime ? { runtime: m.runtime } : {}),
+          ...(m.thinkingLevels?.length ? { thinkingLevels: m.thinkingLevels } : {}),
+          ...(m.thinkingDefault ? { thinkingDefault: m.thinkingDefault } : {}),
+          reasoning: m.reasoning ?? false,
+        })),
+      });
+    }
     const { models } = await fetchModels();
     return json({
       models: models.map((id) => ({
         id,
         label: id.split("/").pop() ?? id,
         provider: id.split("/")[0] ?? "",
+        runtime: { id: "opencode", label: "OpenCode" },
       })),
     });
   }
@@ -338,7 +373,21 @@ async function handleApi(url: string, init?: RequestInit): Promise<Response | nu
   if (path.includes("/api/attention/day-summary")) return json({ summary: "" });
   if (path.includes("/api/attention/later")) return json({ items: [], ok: true });
   if (path.includes("/api/attention/seen")) return json({ seen: [] });
-  if (path.includes("/api/skills")) return json({ skills: [] });
+  if (path.includes("/api/skills")) {
+    // Real server shells out to the absent `openclaw` CLI for these; serve
+    // the Open Design skill registry in Nerve's skills shape instead.
+    const skills = (OD_SKILLS_INDEX as unknown as Array<Record<string, unknown>>).map((s) => ({
+      name: String(s["name"] ?? s["id"] ?? ""),
+      description: String(s["description"] ?? ""),
+      emoji: "",
+      eligible: true,
+      disabled: false,
+      blockedByAllowlist: false,
+      source: "open-design",
+      bundled: true,
+    }));
+    return json({ ok: true, skills });
+  }
   if (path.includes("/api/notes") || path.includes("/api/scratchpad")) return json([]);
   if (path.includes("/api/files") || path.includes("/api/workspace")) return json({ files: [], entries: [] });
   if (path.includes("/api/calls")) return json({ ok: true, calls: [] });
@@ -353,10 +402,15 @@ export function NerveFullApp({ threadsApi }: { threadsApi: ThreadsApi }) {
   }
   const [models, setModels] = useState<string[]>([]);
 
+  const [modelCatalog, setModelCatalog] = useState<ModelCatalogEntry[]>([]);
+
   useEffect(() => {
     let alive = true;
     void fetchModels().then((r) => {
       if (alive) setModels(r.models);
+    });
+    void fetchModelCatalog().then((c) => {
+      if (alive) setModelCatalog(c);
     });
     return () => {
       alive = false;
@@ -369,8 +423,9 @@ export function NerveFullApp({ threadsApi }: { threadsApi: ThreadsApi }) {
       threadsApi,
       ...(model ? { model } : {}),
       models,
+      modelCatalog,
     });
-  }, [models, threadsApi]);
+  }, [models, threadsApi, modelCatalog]);
 
   useEffect(() => {
     applyTheme(loadStoredTheme());
@@ -386,13 +441,43 @@ export function NerveFullApp({ threadsApi }: { threadsApi: ThreadsApi }) {
 
     const originalFetch = window.fetch.bind(window);
     const patched = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+      const rawUrl =
+        typeof input === "string"
+          ? input
+          : input instanceof URL
+            ? input.href
+            : input.url;
+      let parsed: URL | null = null;
       try {
-        const rawUrl =
-          typeof input === "string"
-            ? input
-            : input instanceof URL
-              ? input.href
-              : input.url;
+        parsed = new URL(rawUrl, window.location.origin);
+      } catch {}
+      const apiPath = parsed?.pathname ?? "";
+      const activeView = (
+        window as unknown as { __hdActiveView?: string }
+      ).__hdActiveView;
+      const nerveActive = activeView === "automations" || activeView === "activity";
+      const isApi = apiPath.startsWith("/api/");
+      // While Agents is the active tab, Nerve's HTTP backend is the real
+      // upstream server (spawned by Electron main on 39217). OD keeps the
+      // Vite proxy to its own daemon; catalog endpoints stay local because
+      // the nerve server would ask the absent OpenClaw gateway for them.
+      const localCatalogPath =
+        apiPath.includes("/api/gateway/models") ||
+        apiPath.includes("/api/model-settings") ||
+        apiPath.includes("/api/skills") ||
+        apiPath.startsWith("/api/crons");
+      if (nerveActive && isApi && !localCatalogPath) {
+        try {
+          const target = `http://127.0.0.1:39217${apiPath}${parsed?.search ?? ""}`;
+          return await originalFetch(target, init);
+        } catch {
+          // Server unreachable: fall through to local shim responses.
+        }
+      }
+      if (!nerveActive && isApi) {
+        return originalFetch(input as never, init);
+      }
+      try {
         const handled = await handleApi(rawUrl, init);
         if (handled) return handled;
       } catch {

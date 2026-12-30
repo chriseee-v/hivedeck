@@ -1,8 +1,7 @@
-// @ts-nocheck
 import { isAbsolute, join, resolve, sep } from "node:path";
 
-import { isReleaseChannel, RELEASE_CHANNELS, releaseChannelFromVersion, releaseChannelFromNamespace, type ReleaseChannel } from "@/vendor/open-design/packages/release/src/index";
-import { normalizeNamespace } from "@/vendor/open-design/packages/sidecar-proto/src/index";
+import { isReleaseChannel, RELEASE_CHANNELS, releaseChannelFromVersion, releaseChannelFromNamespace, type ReleaseChannel } from "@open-design/release";
+import { normalizeNamespace } from "@open-design/sidecar-proto";
 
 export const LAUNCHER_SCHEMA_VERSION = 1 as const;
 export const LAUNCHER_AFTER_QUIT_FLAG = "--od-launcher-after-quit" as const;
@@ -710,7 +709,7 @@ export {
   type LauncherHostSelection,
 } from "./host.js";
 
-export { normalizeNamespace } from "@/vendor/open-design/packages/sidecar-proto/src/index";
+export { normalizeNamespace } from "@open-design/sidecar-proto";
 
 export {
   validateLauncherHostEnvironment, validateLauncherApplicationArtifact,

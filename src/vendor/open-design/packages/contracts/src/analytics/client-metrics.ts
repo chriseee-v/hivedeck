@@ -1,10 +1,9 @@
-// @ts-nocheck
 import { z } from 'zod';
 import {
   responsivenessWindowFields, inputResponsivenessFields,
   scrollFrameFields, responsivenessRecoveryFields,
 } from './client-observability.js';
-import { releaseChannelFromVersion } from '@/vendor/open-design/packages/release/src/index';
+import { releaseChannelFromVersion } from '@open-design/release';
 import { updateStageMetricFields } from './update-lifecycle.js';
 
 /** Additive metric revision; historical event_schema_version 2/4 is never rewritten. */

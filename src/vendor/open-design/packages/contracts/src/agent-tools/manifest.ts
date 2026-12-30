@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Agent-tool list + search vocabulary — the "what can you do?" catalog a run or
 // frontend advertises, plus a paged search shape for progressive discovery over
 // a large registry. Pure types only: no runtime logic, no imports from

@@ -91,6 +91,7 @@ const ODFullApp = lazy(() =>
 const ElectronBrowser = lazy(() =>
   import("@/features/browser/electron-browser").then((m) => ({ default: m.ElectronBrowser })),
 );
+import { getBridge } from "@/lib/opencode";
 import { useThreads } from "@/lib/threads";
 import type { HiveView } from "@/features/views";
 
@@ -1010,6 +1011,20 @@ export function AgentDashboard() {
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
   const [threadsOpen, setThreadsOpen] = useState(true);
   const runningNow = threadsApi.threads.filter((t) => t.status === "running").length;
+
+  // The embedded browser is a native Electron view that paints above the
+  // DOM: explicitly hide it whenever its tab is not active (unmount
+  // cleanup alone has raced stale bounds syncs and left it covering tabs).
+  useEffect(() => {
+    // Nerve's fetch patch proxies /api only while Agents is active (OD
+    // owns /api via the Vite proxy the rest of the time).
+    (window as unknown as { __hdActiveView?: string }).__hdActiveView = view;
+    if (view !== "browser") {
+      void getBridge()
+        ?.browserHide?.()
+        .catch(() => undefined);
+    }
+  }, [view]);
 
   // If the active thread was deleted, clear the selection instead of
   // leaving the chat pane showing a stale conversation.

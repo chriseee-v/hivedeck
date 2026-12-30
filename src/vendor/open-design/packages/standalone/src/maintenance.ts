@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { randomUUID } from "node:crypto";
 import { mkdir, open, readFile, stat, unlink, type FileHandle } from "node:fs/promises";
 import { join } from "node:path";

@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { z } from 'zod';
 
 // PersistedAgentEvent plugin variants. Phase 1 ships the wire-format only

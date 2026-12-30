@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Release "what's new" contract. The daemon reads a single hosted highlights
 // document (a dedicated R2 object; see the daemon whats-new service) and
 // forwards its content to the web home surface so it can show a one-time

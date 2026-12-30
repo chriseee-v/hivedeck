@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   NormalizedAgentObservationV1Schema,
   type NormalizedAgentObservationV1,

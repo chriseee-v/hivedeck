@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { ChatRequest, ChatRunStatusResponse } from './api/chat';
 import type {
   AutomationCompressionReport,

@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Public params shared by every analytics event. Set automatically by the
 // capture helper; per-event properties merge on top.
 //

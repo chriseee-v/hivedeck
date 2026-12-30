@@ -1,4 +1,3 @@
-// @ts-nocheck
 export const DECK_PROTOCOL_VERSION = 1 as const;
 
 export const DECK_NAVIGATE_MESSAGE_TYPE = 'od:slide' as const;

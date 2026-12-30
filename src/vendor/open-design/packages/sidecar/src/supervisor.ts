@@ -1,10 +1,9 @@
-// @ts-nocheck
 import { spawn } from "node:child_process";
 
 import {
   captureProcessSnapshot,
   stopProcesses,
-} from "@/vendor/open-design/packages/platform/src/index";
+} from "@open-design/platform";
 
 import {
   readSidecarLaunchResources,

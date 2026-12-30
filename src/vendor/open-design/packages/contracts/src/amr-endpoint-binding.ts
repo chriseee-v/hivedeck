@@ -1,4 +1,3 @@
-// @ts-nocheck
 /** Portable, non-secret identity of a packaged integration environment. */
 export interface AmrEndpointBinding {
   profile: 'test';

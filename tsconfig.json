@@ -6,6 +6,17 @@
     "vitest.config.ts",
     "eslint.config.js"
   ],
+  "exclude": [
+    "src/vendor/open-design/apps/daemon",
+    "src/vendor/open-design/packages",
+    "src/vendor/open-design/tools",
+    "src/vendor/open-design/shells",
+    "src/vendor/open-design/e2e",
+    "src/vendor/nerve/server",
+    "src/vendor/nerve/integrations",
+    "src/vendor/nerve/config",
+    "src/vendor/nerve/skills"
+  ],
   "compilerOptions": {
     "target": "ES2022",
     "jsx": "react-jsx",

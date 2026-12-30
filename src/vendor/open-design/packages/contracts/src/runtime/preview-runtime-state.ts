@@ -1,4 +1,3 @@
-// @ts-nocheck
 export const PREVIEW_RUNTIME_STATE_VERSION = 1 as const;
 
 export const PREVIEW_RUNTIME_STATE_LIMITS = {

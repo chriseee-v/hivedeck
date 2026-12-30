@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { z } from 'zod';
 
 /** Opt-in shadow collection; no mode in this contract suppresses original events. */

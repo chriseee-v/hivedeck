@@ -1,4 +1,3 @@
-// @ts-nocheck
 /** Optional source facts for passive share analytics. No business validation or I/O. */
 export function publishReceiptObservation(value: unknown): { share_version?: number; published_at?: number } {
   try {

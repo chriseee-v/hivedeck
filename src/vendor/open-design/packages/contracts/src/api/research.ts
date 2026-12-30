@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Agent-callable research DTOs. The web/composer toggles `enabled`, the
  * daemon injects a command contract, and the agent may call

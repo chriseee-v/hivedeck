@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { COMMENT_IDENTITY_EDIT_DIRECTIVE } from './comment-identity.js';
 /**
  * Prompt composer. The base is the OD-adapted "expert designer" system

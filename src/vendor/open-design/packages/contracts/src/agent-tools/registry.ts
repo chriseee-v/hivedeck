@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Agent-tool registry PORT — a pure interface describing the boundary reviewers
 // evaluate now. This is TYPES ONLY. The IMPLEMENTATION is slice 2: it lives in a
 // new standalone `packages/agent-tools` package, is persisted in the daemon's

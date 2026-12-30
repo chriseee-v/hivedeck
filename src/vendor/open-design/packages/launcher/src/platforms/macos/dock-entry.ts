@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Derived from nexu-io/open-design PR #8574 (@Inference1); restricted to owned installation paths.
 import { execFile } from "node:child_process";
 import { posix } from "node:path";

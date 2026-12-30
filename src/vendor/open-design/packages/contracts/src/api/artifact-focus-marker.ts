@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * The artifact-focus marker — the agent's say in what this turn *shows*.
  *

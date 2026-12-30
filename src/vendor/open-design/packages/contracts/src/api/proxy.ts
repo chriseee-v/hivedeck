@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { ReasoningExecutionRequestFields } from './reasoningExecution';
 
 export type ProxyMessageRole = 'system' | 'user' | 'assistant' | 'tool';

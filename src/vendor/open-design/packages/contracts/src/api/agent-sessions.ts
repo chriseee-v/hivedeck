@@ -1,4 +1,3 @@
-// @ts-nocheck
 export const AGENT_SESSION_HANDLE_KINDS = [
   'opaque-id',
   'cli-thread-id',

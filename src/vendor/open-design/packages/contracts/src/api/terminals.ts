@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Interactive Terminal DTOs. The daemon spawns a PTY (node-pty) rooted at the
  * project working directory and reuses the existing SSE event-stream infra to

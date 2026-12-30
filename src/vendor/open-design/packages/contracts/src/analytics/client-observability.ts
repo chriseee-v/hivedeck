@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { z } from 'zod';
 // Typed shapes for the browser-side `client_*` safety-telemetry namespace.
 //

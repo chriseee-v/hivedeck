@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { HTMLAttributes, ReactNode } from 'react';
 
 import { joinClassNames } from './class-names';

@@ -1,5 +1,4 @@
-// @ts-nocheck
-import { parseAmrEndpointBinding, type AmrEndpointBinding } from "@/vendor/open-design/packages/contracts/src/index";
+import { parseAmrEndpointBinding, type AmrEndpointBinding } from "@open-design/contracts";
 import { lstatSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -7,7 +6,7 @@ import {
   LAUNCHER_SCHEMA_VERSION, resolveLauncherVersionPaths,
   validateLauncherApplicationArtifact, validateLauncherHostEnvironment,
   type LauncherHostEnvironment, type LauncherHostRunningCode, type LauncherPaths,
-} from "@/vendor/open-design/packages/launcher-proto/src/index";
+} from "@open-design/launcher-proto";
 
 export function within(root: string, path: string): boolean {
   const rel = relative(resolve(root), resolve(path));

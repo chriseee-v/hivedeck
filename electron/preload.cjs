@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld("hiveDeck", {
   platform: process.platform,
   opencodeStatus: () => ipcRenderer.invoke("opencode:status"),
   opencodeModels: () => ipcRenderer.invoke("opencode:models"),
+  opencodeModelCatalog: () => ipcRenderer.invoke("opencode:modelCatalog"),
   opencodeSessions: () => ipcRenderer.invoke("opencode:sessions"),
   runOpencode: (req) => ipcRenderer.invoke("opencode:run", req),
   hostInfo: () => ipcRenderer.invoke("host:info"),

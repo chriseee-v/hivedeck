@@ -1,4 +1,3 @@
-// @ts-nocheck
 const modalSelector = '[role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"]';
 
 type StackEntry = { element: HTMLElement; level: number };

@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Discovery + planning + huashu-philosophy directives.
  *

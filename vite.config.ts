@@ -18,6 +18,16 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
+    // Exact upstream topology (open-design apps/web next.config.ts rewrites):
+    // the web SPA talks to the sibling Open Design daemon. Electron main
+    // spawns it on OD_PORT (default 7456); in dev we proxy to it here.
+    server: {
+      proxy: {
+        "/api": "http://127.0.0.1:7456",
+        "/artifacts": "http://127.0.0.1:7456",
+        "/frames": "http://127.0.0.1:7456",
+      },
+    },
     resolve: {
       // Vendored T3 web app deep-imports Pierre subpaths that its packages
       // only expose via upstream pnpm patches / tsconfig paths. Alias them

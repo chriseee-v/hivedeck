@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * @module analytics/events/design-system-helpers
  * Design-system tracking bucket/slug helpers.

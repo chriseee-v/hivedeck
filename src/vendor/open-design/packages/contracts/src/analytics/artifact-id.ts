@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Stable, anonymized artifact identifier shared by the daemon and the web
 // bundle. The CSV tracking doc forbids raw file names; this helper hashes
 // the (projectId, fileName) pair into a 16-hex string so dashboards can

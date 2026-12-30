@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { ChatMessage } from '../api/chat.js';
 import { computeSkipRanges, isRealArtifactOpenAt, rangeContains, type Range } from './artifact-markdown-context.js';
 

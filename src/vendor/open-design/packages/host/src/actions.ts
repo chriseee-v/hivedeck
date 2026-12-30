@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { OPEN_DESIGN_HOST_UPDATER_ACTIONS } from "./protocol.js";
 import type {
   OpenDesignHostActionResult,

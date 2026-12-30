@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Global run notices (P0-24 N10).
  *

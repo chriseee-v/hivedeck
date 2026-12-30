@@ -1,4 +1,3 @@
-// @ts-nocheck
 /** Whether vela rejected the request because the membership's concurrency policy is full. */
 export function isMembershipConcurrencyLimitFailure(
   text: string | null | undefined,

@@ -1,4 +1,3 @@
-// @ts-nocheck
 /* ─────────────────────────────────────────────────────────────────────────
  * packages/contracts/src/design-systems/token-schema.ts
  *

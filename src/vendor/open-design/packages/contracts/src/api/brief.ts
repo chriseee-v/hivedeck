@@ -1,4 +1,3 @@
-// @ts-nocheck
 export const OPEN_DESIGN_BRIEF_ARTIFACT_TYPES = [
   'website',
   'product-prototype',

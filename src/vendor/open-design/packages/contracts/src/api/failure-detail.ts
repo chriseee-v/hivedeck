@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Closed-token failure classification that the daemon attaches to a failed
 // publish-public or deploy response as an optional `failure` field.
 //

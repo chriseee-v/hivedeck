@@ -1,10 +1,9 @@
-// @ts-nocheck
 import type {
   ContextItem,
   PluginManifest,
   PluginPipeline,
   ResolvedContext,
-} from '@/vendor/open-design/packages/contracts/src/index';
+} from '@open-design/contracts';
 
 // Pure context resolver. Given a parsed PluginManifest and a registry view
 // (skills/design-systems/craft already discovered by the daemon), turn

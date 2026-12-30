@@ -1,5 +1,4 @@
-// @ts-nocheck
-import type { LauncherHost } from "@/vendor/open-design/packages/launcher-proto/src/index";
+import type { LauncherHost } from "@open-design/launcher-proto";
 
 type ElectronApp = {
   getPath(name: "userData"): string;

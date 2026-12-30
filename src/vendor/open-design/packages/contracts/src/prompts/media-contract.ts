@@ -1,4 +1,3 @@
-// @ts-nocheck
 export const MEDIA_USER_REPLY_CONTRACT = `
 ### User-facing media completion (load-bearing)
 

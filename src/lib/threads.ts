@@ -46,6 +46,7 @@ export type Thread = {
   status: "running" | "idle" | "error";
   /** Interactive agent question awaiting the user's answer (serve form). */
   pendingQuestion?: PendingQuestion | undefined;
+  thinkingLevel?: string | undefined;
   createdAt: number;
   updatedAt: number;
   unread: boolean;
@@ -630,6 +631,10 @@ export function useThreads() {
     resetThreadMessages,
     replyToQuestion,
     rejectQuestion,
+    setThreadModel: (threadId: string, model: string) =>
+      patch(threadId, (t) => ({ ...t, model })),
+    setThreadThinking: (threadId: string, thinkingLevel: string) =>
+      patch(threadId, (t) => ({ ...t, thinkingLevel })),
   };
 }
 

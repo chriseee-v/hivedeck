@@ -1,4 +1,3 @@
-// @ts-nocheck
 const SENSITIVE_KEY_RE = /token|password|secret|key|dsn|authorization|cookie/i;
 
 const URL_QUERY_SECRET_RE = /([?&#])(token|password|secret|key|dsn|api[_-]?key|auth|access_token|refresh_token|id_token)(=)([^&\s#"']*)/gi;

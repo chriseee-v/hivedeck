@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { createJsonIpcServer, requestJsonIpc } from "./json-ipc.js";
 import {
   isCurrentSidecarLauncher,

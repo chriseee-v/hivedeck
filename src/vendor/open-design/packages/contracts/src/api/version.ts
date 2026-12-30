@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * What the daemon this client is talking to can actually do, as opposed to what
  * the client-side runtime looks like. Served per request and never persisted:

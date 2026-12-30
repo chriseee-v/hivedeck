@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { AgentInfo } from './registry.js';
 
 export type AgentCompanionSetupAction = 'already-compatible' | 'installed' | 'repaired';

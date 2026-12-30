@@ -1,4 +1,3 @@
-// @ts-nocheck
 export {
   DIAGNOSTICS_CONTENT_TYPE,
   DIAGNOSTICS_EXPORT_PATH,

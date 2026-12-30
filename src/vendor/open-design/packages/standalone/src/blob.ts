@@ -1,10 +1,9 @@
-// @ts-nocheck
 import { createHash, randomUUID } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { copyFile, mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 
-import { managedDownload } from "@/vendor/open-design/packages/download/src/index";
+import { managedDownload } from "@open-design/download";
 import JSZip from "jszip";
 
 import { canonicalJson, type StandaloneBlob, type StandaloneMaterialization } from "./protocol.js";

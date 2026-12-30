@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { findRealTagOffset, HTML_TAG_PATTERNS, prependAfterDoctype } from './html-injection-points';
 
 export const MOTION_PREVIEW_OUTPUT_HEADER = 'x-od-motion-output';

@@ -1,5 +1,4 @@
-// @ts-nocheck
-import type { PluginManifest } from '@/vendor/open-design/packages/contracts/src/index';
+import type { PluginManifest } from '@open-design/contracts';
 
 // Merge a sidecar `open-design.json` PluginManifest with one or more adapter
 // outputs. `open-design.json` always wins (spec §5.4); adapter values fill

@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { ChatSessionMode } from '../api/chat.js';
 import type { MediaExecutionMode, MediaSurface } from '../api/media.js';
 import type { StrategyTaskTypeV2 } from '../plugins/strategy-v2.js';

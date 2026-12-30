@@ -1,4 +1,3 @@
-// @ts-nocheck
 export const COMPONENTS_MANIFEST_SCHEMA_VERSION = 1 as const;
 
 export type ComponentsManifestSchemaVersion = typeof COMPONENTS_MANIFEST_SCHEMA_VERSION;

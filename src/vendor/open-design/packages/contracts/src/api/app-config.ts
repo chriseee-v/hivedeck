@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { OdNextRolloutMode } from './strategy-rollout.js';
 
 export interface AgentModelPrefs {

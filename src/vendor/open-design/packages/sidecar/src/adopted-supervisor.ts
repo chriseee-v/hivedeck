@@ -1,5 +1,4 @@
-// @ts-nocheck
-import { isProcessAlive } from "@/vendor/open-design/packages/platform/src/index";
+import { isProcessAlive } from "@open-design/platform";
 import { readCurrentSidecarArgvStamp, SIDECAR_ADOPT_PARENT_ARG } from "./stamp.js";
 
 // Parentage is an OS-enforced ownership proof, not permission to signal an

@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * `run_finished`'s artifact-focus fields — how often a turn actually declares
  * what it delivered, and what the host had to guess when it did not.

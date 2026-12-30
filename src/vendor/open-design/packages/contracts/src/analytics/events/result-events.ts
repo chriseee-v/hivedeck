@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * @module analytics/events/result-events
  * *_result event prop types (run, feedback, settings, packaged).
@@ -14,7 +13,7 @@ import type {
   TrackingRuntimeType,
 } from '../public-params.js';
 import type { StrategySettlementFactsV2 } from '../../plugins/strategy-v2.js';
-import type { ReleaseChannel } from '@/vendor/open-design/packages/release/src/index';
+import type { ReleaseChannel } from '@open-design/release';
 import type { ArtifactOriginEntrySurface, ArtifactOriginStatus } from '../../api/files.js';
 import type { AgentDiagnosticReason, AgentDiagnosticSeverity } from '../../api/registry.js';
 import type { TrackingDesignSystemEditSurface, TrackingDesignSystemKind, TrackingDesignSystemLengthBucket, TrackingDesignSystemOrigin, TrackingDesignSystemRunEntryFrom } from './design-systems.js';

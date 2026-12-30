@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { readFile, readdir } from "node:fs/promises";
 import { basename, join } from "node:path";
 

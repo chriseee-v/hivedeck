@@ -1,8 +1,7 @@
-// @ts-nocheck
 import {
   OPEN_DESIGN_PLUGIN_SPEC_VERSION,
   type PluginManifest,
-} from '@/vendor/open-design/packages/contracts/src/index';
+} from '@open-design/contracts';
 
 // Adapter from a `.claude-plugin/plugin.json` file to a synthesized
 // PluginManifest. Phase 1 keeps the mapping minimal — name / version /

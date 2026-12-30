@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Brand DTOs — the shared web/daemon contract for the Brands surface.
 //
 // A "brand" is a design system enriched with the parts that make styling into

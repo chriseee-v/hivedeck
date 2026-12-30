@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   captureStampedProcessSnapshot,
   captureStampedProcessSetSnapshot,
@@ -6,7 +5,7 @@ import {
   readProcessStampFromCommand,
   type ProcessSnapshot,
   type StampedProcessInvocationSnapshot,
-} from "@/vendor/open-design/packages/platform/src/index";
+} from "@open-design/platform";
 
 import {
   isSidecarLauncherCommand,

@@ -1,4 +1,3 @@
-// @ts-nocheck
 export type ModelCost = 'low' | 'medium' | 'high' | 'very_high';
 
 export type ModelCapability = 'standard' | 'advanced' | 'best_quality';

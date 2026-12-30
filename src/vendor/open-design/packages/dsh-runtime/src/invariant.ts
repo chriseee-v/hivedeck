@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { Context } from '@deepseek-ai/cordis';
 import type { InvariantInstaller } from '@deepseek-ai/dsh-invariants';
 

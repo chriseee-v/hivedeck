@@ -59,7 +59,7 @@ export function ODFullApp() {
     // delegated work shows up in the Design tab.
     void (async () => {
       try {
-        if (localStorage.getItem("hd.od.migrated-v1")) return;
+        if (localStorage.getItem("hd.od.migrated-v2")) return;
         const locals = JSON.parse(localStorage.getItem("hd.od.projects") || "[]") as Array<{
           id: string;
           name: string;
@@ -73,14 +73,18 @@ export function ODFullApp() {
           name?: string;
         }>;
         const existingNames = new Set(existingList.map((p) => p?.name).filter(Boolean));
+        let failed = false;
         for (const p of locals) {
           if (!p?.name || existingNames.has(p.name)) continue;
           const cr = await fetch("/api/projects", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name: p.name, metadata: p.metadata || { via: "chat" } }),
+            body: JSON.stringify({ id: p.id, name: p.name, metadata: p.metadata || { via: "chat" } }),
           });
-          if (!cr.ok) continue;
+          if (!cr.ok) {
+            failed = true;
+            continue;
+          }
           const cj = (await cr.json().catch(() => null)) as Record<string, unknown> | null;
           const proj = (cj?.["project"] ?? cj?.["data"] ?? cj) as
             | Record<string, unknown>
@@ -99,7 +103,8 @@ export function ODFullApp() {
             }).catch(() => null);
           }
         }
-        localStorage.setItem("hd.od.migrated-v1", new Date().toISOString());
+        // Only mark done when every import landed; failures retry next mount.
+        if (!failed) localStorage.setItem("hd.od.migrated-v2", new Date().toISOString());
       } catch {}
     })();
   }, []);

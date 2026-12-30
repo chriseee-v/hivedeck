@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Routines: scheduled, unattended agent sessions. Each routine fires on a
 // schedule, mints a conversation (in either an existing project or a freshly
 // created one), and runs the configured prompt as an agent task.

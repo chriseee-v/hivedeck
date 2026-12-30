@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { OkResponse } from '../common.js';
 import type { ProjectMetadata } from './projects.js';
 import type { ProjectSyncState } from './project-sync.js';

@@ -1,9 +1,8 @@
-// @ts-nocheck
 import {
   OPEN_DESIGN_PLUGIN_SPEC_VERSION,
   PluginManifestSchema,
   type PluginManifest,
-} from '@/vendor/open-design/packages/contracts/src/index';
+} from '@open-design/contracts';
 
 export interface ManifestParseSuccess {
   ok: true;

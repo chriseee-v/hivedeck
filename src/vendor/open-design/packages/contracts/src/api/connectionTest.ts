@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Result categories surfaced by the connection-test endpoint. The web UI
 // translates each kind into user-facing copy; the daemon picks one per test
 // and returns it inside a JSON envelope (always HTTP 200 — see notes in the

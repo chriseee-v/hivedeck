@@ -346,6 +346,82 @@ ipcMain.handle("opencode:models", async () => {
   const out = await execOpencode(["models"], 30000);
   return out.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
 });
+
+// Rich model catalog for Nerve's gateway models API shape: ids from the
+// CLI list (authoritative availability), enriched with display name,
+// provider name, and reasoning effort levels from the serve /api/config
+// providers document.
+let modelCatalogCache = null; // { at, entries }
+function prettifyModelId(id) {
+  return id
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+    .join(" ");
+}
+ipcMain.handle("opencode:modelCatalog", async () => {
+  const now = Date.now();
+  if (modelCatalogCache && now - modelCatalogCache.at < 60000) return modelCatalogCache.entries;
+  const ids = (await execOpencode(["models"], 30000))
+    .split(/\r?\n/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const byRef = new Map();
+  const byBare = new Map();
+  try {
+    if (await ensureServe()) {
+      const resp = await serveRequest("GET", "/api/config");
+      const docs = Array.isArray(resp.json) ? resp.json : [resp.json];
+      for (const doc of docs) {
+        const providers = (doc && doc.info && doc.info.providers) || {};
+        for (const [pid, p] of Object.entries(providers)) {
+          for (const [mid, m] of Object.entries((p && p.models) || {})) {
+            const reasoning = m && m.capabilities && m.capabilities.reasoning;
+            const efforts =
+              reasoning && reasoning.supported && Array.isArray(reasoning.effort)
+                ? reasoning.effort.map(String)
+                : [];
+            const entry = {
+              name: m && typeof m.name === "string" ? m.name : undefined,
+              providerName: p && typeof p.name === "string" ? p.name : undefined,
+              efforts,
+            };
+            byRef.set(`${pid}/${mid}`, entry);
+            if (!byBare.has(mid)) byBare.set(mid, entry);
+          }
+        }
+      }
+    }
+  } catch {}
+  const entries = ids.map((id) => {
+    const slash = id.indexOf("/");
+    const provider = slash > 0 ? id.slice(0, slash) : "";
+    const bare = slash > 0 ? id.slice(slash + 1) : id;
+    const info = byRef.get(id) || byBare.get(bare);
+    const efforts = (info && info.efforts) || [];
+    const levels = efforts.length ? ["off", ...efforts] : [];
+    return {
+      id,
+      label: prettifyModelId(bare),
+      ...(info && info.name ? { name: info.name } : {}),
+      provider,
+      ...(info && info.providerName ? { providerName: info.providerName } : {}),
+      runtime: { id: "opencode", label: "OpenCode" },
+      ...(levels.length
+        ? {
+            thinkingLevels: levels.map((l) => ({ id: l, label: l })),
+            thinkingOptions: levels,
+            thinkingDefault: efforts.includes("medium")
+              ? "medium"
+              : efforts[Math.floor(efforts.length / 2)],
+          }
+        : {}),
+      reasoning: efforts.length > 0,
+    };
+  });
+  modelCatalogCache = { at: now, entries };
+  return entries;
+});
 ipcMain.handle("opencode:sessions", async () => {
   const out = await execOpencode(["session", "list"], 30000);
   return out.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).slice(0, 100);
@@ -519,9 +595,129 @@ ipcMain.handle("opencode:questionReject", async (_e, req) => {
     return { ok: false, error: String(e && e.message ? e.message : e) };
   }
 });
+// ---------- Open Design daemon (exact upstream backend) ----------
+// Spawned from the vendored Open Design workspace (apps/daemon dist, built
+// via `pnpm --filter @open-design/daemon... run build` in
+// src/vendor/open-design). Reuses an already-running daemon on 7456.
+let odDaemonChild = null;
+async function ensureOdDaemon() {
+  const base = "http://127.0.0.1:7456";
+  try {
+    const r = await fetch(base + "/api/health");
+    if (r.ok) return true;
+  } catch {}
+  const daemonDir = path.join(__dirname, "..", "src", "vendor", "open-design", "apps", "daemon");
+  const cliPath = path.join(daemonDir, "dist", "cli.js");
+  if (!fs.existsSync(cliPath)) {
+    console.warn(
+      "[od] daemon dist missing — build it once: corepack pnpm install --filter @open-design/daemon... && corepack pnpm --filter @open-design/daemon... run build (in src/vendor/open-design)",
+    );
+    return false;
+  }
+  const env = { ...process.env };
+  // System Node, not Electron-as-node: Electron's bundled Node 20 cannot
+  // load some ESM deps of the daemon (pptxgenjs), system Node can.
+  delete env.ELECTRON_RUN_AS_NODE;
+  delete env.OPENCODE_SERVER_PASSWORD;
+  env.OD_PORT = "7456";
+  // The daemon rejects browser POSTs from non-allowlisted origins; the
+  // app origin is the Vite dev URL (upstream sets its web port similarly).
+  try {
+    env.OD_ALLOWED_ORIGINS = new URL(DEV_URL).origin;
+  } catch {}
+  try {
+    env.OD_DATA_DIR = path.join(app.getPath("userData"), "open-design");
+    fs.mkdirSync(env.OD_DATA_DIR, { recursive: true });
+  } catch {}
+  try {
+    odDaemonChild = spawn("node", [cliPath, "--no-open"], {
+      env,
+      cwd: daemonDir,
+      windowsHide: true,
+      stdio: "ignore",
+    });
+    odDaemonChild.on("error", () => {});
+  } catch {
+    return false;
+  }
+  const deadline = Date.now() + 45000;
+  while (Date.now() < deadline) {
+    try {
+      const r = await fetch(base + "/api/health");
+      if (r.ok) return true;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 600));
+  }
+  return false;
+}
+// ---------- Nerve server (exact upstream backend) ----------
+// Spawned from the vendored server build (src/vendor/nerve/server-dist,
+// built via `npm run build:server` there). Its HTTP routes (files, notes,
+// kanban, crons, attention, memories, skills, …) are served for real;
+// the gateway RPC layer stays our OpenCode shim (no OpenClaw gateway).
+let nerveServerChild = null;
+async function ensureNerveServer() {
+  const base = "http://127.0.0.1:39217";
+  const healthy = async () => {
+    for (const p of ["/api/version", "/health", "/api/health"]) {
+      try {
+        const r = await fetch(base + p);
+        if (r.ok) return true;
+      } catch {}
+    }
+    return false;
+  };
+  if (await healthy()) return true;
+  const nerveDir = path.join(__dirname, "..", "src", "vendor", "nerve");
+  const entry = path.join(nerveDir, "server-dist", "index.js");
+  if (!fs.existsSync(entry)) {
+    console.warn(
+      "[nerve] server-dist missing — build it once: npm install && npm run build:server (in src/vendor/nerve)",
+    );
+    return false;
+  }
+  const env = { ...process.env };
+  env.ELECTRON_RUN_AS_NODE = "1";
+  delete env.OPENCODE_SERVER_PASSWORD;
+  env.PORT = "39217";
+  env.HOST = "127.0.0.1";
+  env.NERVE_AUTH = "false";
+  try {
+    const baseDir = path.join(app.getPath("userData"), "nerve");
+    fs.mkdirSync(path.join(baseDir, "memory"), { recursive: true });
+    fs.mkdirSync(path.join(baseDir, "sessions"), { recursive: true });
+    env.MEMORY_PATH = path.join(baseDir, "MEMORY.md");
+    env.MEMORY_DIR = path.join(baseDir, "memory");
+    env.SESSIONS_DIR = path.join(baseDir, "sessions");
+    env.FILE_BROWSER_ROOT = path.join(__dirname, "..");
+  } catch {}
+  try {
+    nerveServerChild = spawn(process.execPath, [entry], {
+      env,
+      cwd: nerveDir,
+      windowsHide: true,
+      stdio: "ignore",
+    });
+    nerveServerChild.on("error", () => {});
+  } catch {
+    return false;
+  }
+  const deadline = Date.now() + 45000;
+  while (Date.now() < deadline) {
+    if (await healthy()) return true;
+    await new Promise((r) => setTimeout(r, 600));
+  }
+  return false;
+}
 app.on("before-quit", () => {
   try {
     ocServe?.child?.kill();
+  } catch {}
+  try {
+    odDaemonChild?.kill();
+  } catch {}
+  try {
+    nerveServerChild?.kill();
   } catch {}
 });
 
@@ -575,7 +771,12 @@ ipcMain.handle("browser:show", (_e, bounds) => {
   return true;
 });
 ipcMain.handle("browser:hide", () => {
-  if (browserView) browserView.setVisible(false);
+  if (browserView) {
+    browserView.setVisible(false);
+    // Belt and braces: a native view that ignores visibility (or is
+    // re-shown by a stale bounds sync) must not paint over other tabs.
+    browserView.setBounds({ x: 0, y: 0, width: 0, height: 0 });
+  }
   return true;
 });
 ipcMain.handle("browser:navigate", async (_e, url) => {
@@ -688,7 +889,11 @@ function createWindow() {
   });
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+  createWindow();
+  void ensureOdDaemon();
+  void ensureNerveServer();
+});
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();
 });

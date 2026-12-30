@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Hand-off surface: the daemon enumerates local apps the user can open
 // their design project folder in (Cursor, Zed, VS Code, Finder, etc.),
 // then spawns the chosen app with the project's resolvedDir as its

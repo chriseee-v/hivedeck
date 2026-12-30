@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { ApiFailureDetail } from './api/failure-detail.js';
 import type { JsonValue } from './common.js';
 

@@ -1,4 +1,3 @@
-// @ts-nocheck
 export type ExecutionProfile = 'filesystem' | 'text_artifact';
 
 export function executionProfileFromStreamFormat(

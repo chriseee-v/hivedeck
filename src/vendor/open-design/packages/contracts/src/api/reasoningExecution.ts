@@ -1,4 +1,3 @@
-// @ts-nocheck
 export type ReasoningExecutionMode = 'enabled' | 'disabled' | 'allowlist';
 
 export interface ReasoningExecutionPolicy {

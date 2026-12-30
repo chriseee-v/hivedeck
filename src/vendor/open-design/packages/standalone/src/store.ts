@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir, open, readFile, rename, stat, unlink, writeFile, type FileHandle } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";

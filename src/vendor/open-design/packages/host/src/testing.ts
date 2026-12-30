@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   OPEN_DESIGN_HOST_GLOBAL,
   OPEN_DESIGN_HOST_VERSION,

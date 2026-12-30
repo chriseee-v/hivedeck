@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Locating a real structural boundary in an HTML document, by source offset.
  *

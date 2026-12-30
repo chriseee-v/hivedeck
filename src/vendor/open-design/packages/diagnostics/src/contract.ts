@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * HTTP endpoint exposed by the daemon to stream a diagnostics zip back to
  * the caller. Body is `application/zip`; the response sets a

@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   findQuestionFormCloseTag,
   QUESTION_FORM_OPEN_RE,

@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { createHash, type Hash } from "node:crypto";
 import { lstat, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";

@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Pure renderer for the per-stage `## Active stage: <stageId>` block
  * spec §23.4 sketches:

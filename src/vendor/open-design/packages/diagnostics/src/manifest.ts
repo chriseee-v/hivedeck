@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { arch, platform, release, totalmem, type } from "node:os";
 
 import type { CollectedFile } from "./sources.js";

@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { JsonValue } from '../common.js';
 import type { RunContextSelection } from './context.js';
 import type { MemoryType } from './memory.js';

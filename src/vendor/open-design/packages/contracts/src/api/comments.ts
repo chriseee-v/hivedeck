@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { OkResponse } from '../common.js';
 
 export type PreviewCommentStatus =

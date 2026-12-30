@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Shared DTOs for `POST /api/projects/:id/handoff`. The endpoint
 // synthesizes a self-contained "first user message" prompt from a
 // project's chat transcript so a fresh conversation can resume work

@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * @module analytics/events/design-systems
  * Design-system analytics enums and lifecycle result prop types.

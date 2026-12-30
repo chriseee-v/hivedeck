@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { LiveArtifactRefreshStatus } from '../api/live-artifacts.js';
 import type {
   AgentEventPayloadTruncation,

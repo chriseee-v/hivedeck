@@ -1,4 +1,3 @@
-// @ts-nocheck
 export type StockProvider = string;
 /** Stable service-managed channel IDs; never URLs or credentials. */
 export const isStockProvider = (value: unknown): value is StockProvider => typeof value === 'string' && /^[a-z][a-z0-9_-]{0,63}$/.test(value);

@@ -1,10 +1,9 @@
-// @ts-nocheck
 import { createHash } from "node:crypto";
 import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
 
-import type { ProcessStampContract } from "@/vendor/open-design/packages/platform/src/index";
-import { readProcessStamp } from "@/vendor/open-design/packages/platform/src/index";
+import type { ProcessStampContract } from "@open-design/platform";
+import { readProcessStamp } from "@open-design/platform";
 
 export const SIDECAR_STAMP_FIELDS = ["channel", "namespace", "source", "mode", "app"] as const;
 

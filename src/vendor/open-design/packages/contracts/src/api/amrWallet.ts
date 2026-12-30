@@ -1,4 +1,3 @@
-// @ts-nocheck
 export type AmrWalletSnapshotStatus = 'signed_out' | 'available' | 'unavailable';
 
 export type AmrWalletSnapshotSource = 'vela_api' | 'daemon_cache' | 'unavailable';

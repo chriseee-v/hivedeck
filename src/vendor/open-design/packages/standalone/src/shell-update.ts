@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { compareVersions, type StandaloneShellIdentity, type StandaloneShellRequirement } from "./protocol.js";
 import type { GenerationRecord } from "./store.js";
 import type { LifecycleAttachment, LifecycleStatus } from "./launcher.js";

@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Cross-runtime protocol used by generated artifact previews to report
  * failures to the OpenDesign host. The bridge runs inside both srcDoc and

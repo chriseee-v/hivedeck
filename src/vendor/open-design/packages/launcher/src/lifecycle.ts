@@ -1,5 +1,4 @@
-// @ts-nocheck
-import { parseAmrEndpointBinding, type AmrEndpointBinding } from "@/vendor/open-design/packages/contracts/src/index";
+import { parseAmrEndpointBinding, type AmrEndpointBinding } from "@open-design/contracts";
 import {
   existsSync, mkdirSync, readFileSync, readdirSync, realpathSync,
   renameSync, rmSync, writeFileSync,
@@ -14,7 +13,7 @@ import {
   type LauncherAttemptDescriptor, type LauncherCleanupDescriptor, type LauncherHost,
   type LauncherHostEnvironment, type LauncherHostRunningCode, type LauncherHostSelection,
   type LauncherPaths, type LauncherRuntimeDescriptor, type LauncherVersionPointer,
-} from "@/vendor/open-design/packages/launcher-proto/src/index";
+} from "@open-design/launcher-proto";
 import { resolvePayload, within } from "./artifact.js";
 import type { LauncherPlatform } from "./platform.js";
 import type { LauncherEntry, LauncherEntryOptions } from "./types.js";

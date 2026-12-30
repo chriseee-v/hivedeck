@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Pure Markdown/protocol ownership shared by the web renderer and host detector.
 // The Markdown delimiters match the existing chat renderer; this is not a new
 // Markdown grammar. Form recognition is supplied by the existing form parser.

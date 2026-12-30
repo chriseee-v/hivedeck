@@ -1,4 +1,3 @@
-// @ts-nocheck
 // OD Library — global asset registry contracts.
 //
 // The library is the system-wide asset registration center: every asset that

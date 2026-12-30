@@ -1,4 +1,3 @@
-// @ts-nocheck
 export type AmrSessionState =
   | 'signed_out'
   | 'authenticated'

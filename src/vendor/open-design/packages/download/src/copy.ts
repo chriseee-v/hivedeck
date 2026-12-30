@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * @module copy
  *
@@ -14,7 +13,7 @@
 
 import { isAbsolute, resolve } from "node:path";
 
-import { atomicCopyFile } from "@/vendor/open-design/packages/platform/src/index";
+import { atomicCopyFile } from "@open-design/platform";
 
 import { MANAGED_DOWNLOAD_ERROR_CODES, ManagedDownloadError } from "./errors.js";
 import { hashFile, statFileSize } from "./fs-io.js";

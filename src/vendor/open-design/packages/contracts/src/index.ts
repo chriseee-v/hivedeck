@@ -1,4 +1,3 @@
-// @ts-nocheck
 export * from './common.js';
 export * from './amr-endpoint-binding.js';
 export * from './runtime/annotated-selector.js';

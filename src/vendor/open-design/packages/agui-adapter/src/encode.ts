@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Map an OpenDesign native event onto the AG-UI canonical wire shape.
 //
 // The OD native union covers more than AG-UI cares about (e.g. internal
@@ -9,7 +8,7 @@
 import type {
   GenUISurfaceEvent,
   PluginPipelineStageEvent,
-} from '@/vendor/open-design/packages/contracts/src/index';
+} from '@open-design/contracts';
 import type {
   AGUIAgentMessageEvent,
   AGUIEvent,

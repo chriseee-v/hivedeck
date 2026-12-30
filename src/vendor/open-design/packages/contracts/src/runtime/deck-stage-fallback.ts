@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { findRealTagOffset, HTML_TAG_PATTERNS } from './html-injection-points';
 import {
   DECK_PROTOCOL_V1_CAPABILITIES,

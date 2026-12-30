@@ -1,4 +1,3 @@
-// @ts-nocheck
 /** ACP extension. A cursor continues persisted work; it never authorizes prompt replay. */
 export const AMR_CONTINUATION_CAPABILITY = 'com.open-design.nativeSessionContinue';
 export const AMR_CONTINUATION_ERROR_CODE = 'OPENCODE_COMPACTION_CONTINUATION_INCOMPLETE';

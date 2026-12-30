@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { JsonPrimitive } from '../common';
 
 export type BoundedJsonValue =

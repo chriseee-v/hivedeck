@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Names of the in-app destinations that non-UI surfaces send users to.
 //
 // The daemon's provider errors and the agent's system prompt both tell users

@@ -16,13 +16,61 @@ import {
   useRef,
   type ReactNode,
 } from 'react';
-import { runPrompt } from '@/lib/opencode';
+import { runPrompt, type ModelCatalogEntry } from '@/lib/opencode';
 import type { Thread, ThreadsApi } from '@/lib/threads';
 
 export interface GatewayHostApi {
   threadsApi: ThreadsApi;
   model?: string;
   models?: string[];
+  modelCatalog?: ModelCatalogEntry[];
+}
+
+/** Methods this shim actually implements; the UI gates features on this set. */
+export const SHIM_METHODS: ReadonlySet<string> = new Set([
+  'sessions.list', 'sessions.subscribe', 'sessions.create', 'sessions.delete',
+  'sessions.patch', 'sessions.reset', 'sessions.get', 'sessions.describe',
+  'sessions.usage', 'sessions.usage.logs', 'sessions.processes.list',
+  'sessions.processes.stop', 'sessions.messages.subscribe',
+  'sessions.messages.unsubscribe', 'agents.list', 'agents.create',
+  'agents.delete', 'agents.files.list', 'agents.files.get', 'agents.files.set',
+  'chat.history', 'chat.send', 'chat.abort', 'chat.message.get',
+  'chat.pendingInputs.own', 'chat.pendingInputs.dismiss', 'chat.steerNow',
+  'models.list', 'config.get', 'config.patch', 'cron.list', 'cron.add',
+  'cron.runs', 'exec.approval.list', 'exec.approval.resolve',
+]);
+
+type CustomAgent = { id: string; name: string };
+
+function loadCustomAgents(): CustomAgent[] {
+  try {
+    const raw = JSON.parse(localStorage.getItem('hd.nerve.agents.v1') || '[]');
+    return Array.isArray(raw) ? raw : [];
+  } catch {
+    return [];
+  }
+}
+function saveCustomAgents(list: CustomAgent[]): void {
+  try {
+    localStorage.setItem('hd.nerve.agents.v1', JSON.stringify(list));
+  } catch {}
+}
+function loadAgentFiles(agentId: string): Record<string, string> {
+  try {
+    const raw = JSON.parse(localStorage.getItem(`hd.nerve.agentfiles.${agentId}`) || '{}');
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch {
+    return {};
+  }
+}
+function saveAgentFiles(agentId: string, files: Record<string, string>): void {
+  try {
+    localStorage.setItem(`hd.nerve.agentfiles.${agentId}`, JSON.stringify(files));
+  } catch {}
+}
+function catalogFor(catalog: ModelCatalogEntry[] | undefined, ref: string | undefined) {
+  if (!catalog || !ref) return undefined;
+  return catalog.find((m) => m.id === ref) ?? catalog.find((m) => m.id.endsWith('/' + ref));
 }
 
 let host: GatewayHostApi | null = null;
@@ -86,9 +134,10 @@ function threadIdForKey(key: string): string {
   return parts[parts.length - 1] ?? key;
 }
 
-function toSession(thread: Thread) {
+function toSession(thread: Thread, catalog?: ModelCatalogEntry[]) {
   const key = keyForThread(thread.id);
   const running = thread.status === 'running';
+  const cat = catalogFor(catalog, thread.model);
   return {
     sessionKey: key,
     key,
@@ -106,7 +155,11 @@ function toSession(thread: Thread) {
     hasActiveRun: running,
     activeRunIds: running ? [`${thread.id}-run`] : [],
     model: thread.model,
-    thinkingLevel: undefined,
+    thinkingLevel: thread.thinkingLevel,
+    ...(cat?.thinkingLevels
+      ? { thinkingLevels: cat.thinkingLevels, thinkingOptions: cat.thinkingLevels.map((l) => l.id) }
+      : {}),
+    ...(cat?.thinkingDefault ? { thinkingDefault: cat.thinkingDefault } : {}),
     createdAt: thread.createdAt,
     updatedAt: thread.updatedAt,
     lastActivityAt: thread.updatedAt,
@@ -299,21 +352,60 @@ export function GatewayProvider({ children }: { children: ReactNode }) {
         case 'sessions.list': {
           if (!api) return { sessions: [], count: 0, totalCount: 0, hasMore: false, nextOffset: null };
           const spawnedBy = params.spawnedBy as string | undefined;
-          const all = api.threads.filter((t) => t.source === 'nerve').map(toSession);
+          const all = api.threads.filter((t) => t.source === 'nerve').map((t) => toSession(t, host?.modelCatalog));
           const sessions = spawnedBy ? all.filter((s) => s.sessionKey === spawnedBy) : all;
           return { sessions, count: sessions.length, totalCount: sessions.length, hasMore: false, nextOffset: null };
         }
         case 'sessions.subscribe':
           return { subscribed: false };
-        case 'agents.list':
-          return {
-            agents: [
-              { id: 'opencode', identity: { name: 'OpenCode' }, workspace: '' },
-              { id: 'design-critic', identity: { name: 'Design Critic' }, workspace: '' },
-              { id: 'workflow-scout', identity: { name: 'Workflow Scout' }, workspace: '' },
-            ],
-            defaultId: 'opencode',
-          };
+        case 'agents.list': {
+          const base = [
+            { id: 'opencode', identity: { name: 'OpenCode' }, workspace: '' },
+            { id: 'design-critic', identity: { name: 'Design Critic' }, workspace: '' },
+            { id: 'workflow-scout', identity: { name: 'Workflow Scout' }, workspace: '' },
+          ];
+          const custom = loadCustomAgents().map((a) => ({
+            id: a.id,
+            identity: { name: a.name },
+            workspace: '',
+          }));
+          return { agents: [...base, ...custom], defaultId: 'opencode' };
+        }
+        case 'agents.create': {
+          const rawName = String(params.name ?? params.label ?? params.agentId ?? params.id ?? 'Agent');
+          const id =
+            String(params.agentId ?? params.id ?? '') ||
+            rawName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') ||
+            `agent-${Date.now()}`;
+          const list = loadCustomAgents();
+          if (!list.some((a) => a.id === id)) {
+            list.push({ id, name: rawName });
+            saveCustomAgents(list);
+          }
+          return { ok: true, id, agentId: id, agent: { id, name: rawName } };
+        }
+        case 'agents.delete': {
+          const id = String(params.agentId ?? params.id ?? '');
+          saveCustomAgents(loadCustomAgents().filter((a) => a.id !== id));
+          return { ok: true };
+        }
+        case 'agents.files.list': {
+          const agentId = String(params.agentId ?? params.id ?? 'opencode');
+          return { files: Object.keys(loadAgentFiles(agentId)).map((p) => ({ path: p })) };
+        }
+        case 'agents.files.get': {
+          const agentId = String(params.agentId ?? params.id ?? 'opencode');
+          const p = String(params.path ?? '');
+          return { path: p, content: loadAgentFiles(agentId)[p] ?? null };
+        }
+        case 'agents.files.set': {
+          const agentId = String(params.agentId ?? params.id ?? 'opencode');
+          const p = String(params.path ?? '');
+          const files = loadAgentFiles(agentId);
+          if (p) files[p] = String(params.content ?? '');
+          saveAgentFiles(agentId, files);
+          return { ok: true };
+        }
         case 'sessions.create': {
           if (!api) return {};
           const label = typeof params.label === 'string' ? params.label : undefined;
@@ -326,11 +418,88 @@ export function GatewayProvider({ children }: { children: ReactNode }) {
           return { deleted: true };
         }
         case 'sessions.patch': {
-          if (api && typeof params.label === 'string') {
-            api.renameThread(threadIdForKey(String(params.key ?? '')), params.label);
+          if (api) {
+            const tid = threadIdForKey(String(params.key ?? ''));
+            if (typeof params.label === 'string') api.renameThread(tid, params.label);
+            if (typeof params.model === 'string' && params.model) api.setThreadModel(tid, params.model);
+            if (typeof params.thinkingLevel === 'string' && params.thinkingLevel) {
+              api.setThreadThinking(tid, params.thinkingLevel);
+            }
           }
           return {};
         }
+        case 'sessions.describe': {
+          const thread = api?.threads.find((t) => t.id === threadIdForKey(String(params.key ?? '')));
+          return thread ? { ...toSession(thread, host?.modelCatalog), key: keyForThread(thread.id) } : {};
+        }
+        case 'sessions.get': {
+          const thread = api?.threads.find((t) => t.id === threadIdForKey(String(params.key ?? '')));
+          return thread ? toSession(thread, host?.modelCatalog) : {};
+        }
+        case 'sessions.usage': {
+          const thread = api?.threads.find((t) => t.id === threadIdForKey(String(params.key ?? '')));
+          return {
+            key: String(params.key ?? ''),
+            tokens: { input: thread?.tokensIn ?? 0, output: thread?.tokensOut ?? 0 },
+            cost: 0,
+            messages: thread?.messages.length ?? 0,
+          };
+        }
+        case 'sessions.usage.logs':
+          return { logs: [] };
+        case 'sessions.processes.list':
+          return { processes: [] };
+        case 'sessions.processes.stop': {
+          if (api) api.abortThread(threadIdForKey(String(params.key ?? params.sessionKey ?? '')));
+          return { ok: true };
+        }
+        case 'chat.message.get': {
+          const thread = api?.threads.find((t) => t.id === threadIdForKey(String(params.sessionKey ?? '')));
+          const row = thread
+            ? historyRows(thread).find((r) => r.__openclaw?.id === String(params.messageId ?? ''))
+            : undefined;
+          return row ?? {};
+        }
+        case 'chat.pendingInputs.own':
+          return { inputs: [] };
+        case 'chat.pendingInputs.dismiss':
+          return { ok: true };
+        case 'chat.steerNow': {
+          const text = String(params.text ?? params.message ?? '');
+          if (text) {
+            return sendChat({ sessionKey: String(params.sessionKey ?? ''), message: text });
+          }
+          return { ok: true };
+        }
+        case 'exec.approval.list':
+          return [];
+        case 'exec.approval.resolve':
+          return { ok: true };
+        case 'cron.list': {
+          try {
+            const r = await fetch('/api/crons');
+            const j = (await r.json().catch(() => null)) as Record<string, unknown> | null;
+            const arr = (j?.['result'] ?? j?.['crons'] ?? []) as unknown[];
+            return { jobs: arr, crons: arr };
+          } catch {
+            return { jobs: [], crons: [] };
+          }
+        }
+        case 'cron.add': {
+          try {
+            const r = await fetch('/api/crons', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(params),
+            });
+            const j = (await r.json().catch(() => null)) as Record<string, unknown> | null;
+            return j ?? { ok: r.ok };
+          } catch {
+            return { ok: false };
+          }
+        }
+        case 'cron.runs':
+          return { runs: [] };
         case 'sessions.reset': {
           if (api) api.resetThreadMessages(threadIdForKey(String(params.key ?? '')));
           return {};
@@ -366,16 +535,41 @@ export function GatewayProvider({ children }: { children: ReactNode }) {
           runsRef.current.get(String(params.runId ?? ''))?.cancel();
           return { ok: true };
         }
-        case 'models.list':
+        case 'models.list': {
+          if (host?.modelCatalog?.length) {
+            return {
+              models: host.modelCatalog.map((m) => ({
+                id: m.id,
+                label: m.label,
+                ...(m.name ? { name: m.name } : {}),
+                provider: m.provider,
+                ...(m.providerName ? { providerName: m.providerName } : {}),
+                ...(m.runtime ? { runtime: m.runtime } : {}),
+                ...(m.thinkingLevels?.length ? { thinkingLevels: m.thinkingLevels } : {}),
+                ...(m.thinkingDefault ? { thinkingDefault: m.thinkingDefault } : {}),
+                reasoning: m.reasoning ?? false,
+              })),
+            };
+          }
           return {
             models: (host?.models ?? []).map((id) => ({
               id,
               label: id.split('/').pop() ?? id,
               provider: id.split('/')[0] ?? '',
+              runtime: { id: 'opencode', label: 'OpenCode' },
             })),
           };
+        }
         case 'config.get':
           return {};
+        case 'config.patch': {
+          try {
+            const cur = JSON.parse(localStorage.getItem('hd.nerve.config.v1') || '{}');
+            const patch = (params.patch ?? params) as Record<string, unknown>;
+            localStorage.setItem('hd.nerve.config.v1', JSON.stringify({ ...cur, ...patch }));
+          } catch {}
+          return { ok: true };
+        }
         default:
           return {};
       }
@@ -399,7 +593,7 @@ export function GatewayProvider({ children }: { children: ReactNode }) {
       connectError: '',
       reconnectAttempt: 0,
       attachmentPolicy: null,
-      methods: null,
+      methods: SHIM_METHODS,
       model: host?.model ?? '',
       thinking: '',
       reportSessions: () => {},

@@ -1,5 +1,4 @@
-// @ts-nocheck
-import type { ReleaseChannel } from "@/vendor/open-design/packages/release/src/index";
+import type { ReleaseChannel } from "@open-design/release";
 
 /**
  * @module protocol

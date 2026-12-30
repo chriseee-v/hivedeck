@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { z } from 'zod';
 import { ContextItemSchema, ResolvedContextSchema, type ContextItem } from './context.js';
 import {

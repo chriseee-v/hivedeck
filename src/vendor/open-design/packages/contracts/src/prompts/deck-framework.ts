@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { DECK_PROTOCOL_V1_INLINE_RUNTIME } from '../runtime/deck-protocol.js';
 
 /**

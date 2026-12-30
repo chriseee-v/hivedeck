@@ -1,5 +1,4 @@
-// @ts-nocheck
-import { RELEASE_CHANNELS, type ReleaseChannel } from "@/vendor/open-design/packages/release/src/index";
+import { RELEASE_CHANNELS, type ReleaseChannel } from "@open-design/release";
 
 export const APP_KEYS = Object.freeze({
   DAEMON: "daemon",

@@ -1,5 +1,4 @@
-// @ts-nocheck
-import { PluginManifestSchema, type PluginManifest } from '@/vendor/open-design/packages/contracts/src/index';
+import { PluginManifestSchema, type PluginManifest } from '@open-design/contracts';
 
 export interface ValidateResult {
   ok: boolean;

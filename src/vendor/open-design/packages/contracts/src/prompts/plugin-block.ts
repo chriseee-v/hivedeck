@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Pure renderer for the `## Active plugin` / `## Plugin inputs` / `## Plugin atoms`
  * blocks injected into `composeSystemPrompt()` (spec §11.8 PB1).

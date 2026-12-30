@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Spec §23.3.3 — bundled-scenario pipeline fallback.
 //
 // When a consumer plugin omits `od.pipeline`, the runtime consults the
@@ -11,7 +10,7 @@
 // This module is pure — no fs, no SQLite, no network — so the daemon's
 // apply path stays pure even when the fallback fires.
 
-import type { PluginManifest, PluginPipeline } from '@/vendor/open-design/packages/contracts/src/index';
+import type { PluginManifest, PluginPipeline } from '@open-design/contracts';
 import type { ScenarioRegistryEntry } from './resolve.js';
 
 export interface ResolvePipelineInput {

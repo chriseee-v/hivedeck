@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { renderArtifactFocusInstruction } from '../api/artifact-focus-marker.js';
 import { renderDoneMarker } from '../api/done-marker.js';
 import { renderOdNextProductionReadyInstructions } from './od-next-production-marker.js';

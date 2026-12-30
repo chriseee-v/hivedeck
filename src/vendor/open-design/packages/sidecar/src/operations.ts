@@ -1,8 +1,7 @@
-// @ts-nocheck
 import type { ChildProcess } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-import type { SpawnProcessRequest } from "@/vendor/open-design/packages/platform/src/index";
+import type { SpawnProcessRequest } from "@open-design/platform";
 import {
   captureProcessSnapshotsByPids,
   createProcessStampArgs,
@@ -12,7 +11,7 @@ import {
   spawnBackgroundProcess,
   spawnLoggedProcess,
   stopProcesses,
-} from "@/vendor/open-design/packages/platform/src/index";
+} from "@open-design/platform";
 
 import { requestJsonIpc } from "./json-ipc.js";
 import {

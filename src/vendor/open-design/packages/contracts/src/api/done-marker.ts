@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * The turn-completion marker — the boundary between a turn's *process* and its
  * *conclusion*.

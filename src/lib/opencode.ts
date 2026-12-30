@@ -32,6 +32,20 @@ export type OpenCodeEvent = {
   questionId?: string;
 };
 
+/** Rich catalog row (Nerve gateway models shape), enriched in Electron main. */
+export type ModelCatalogEntry = {
+  id: string;
+  label: string;
+  name?: string;
+  provider: string;
+  providerName?: string;
+  runtime?: { id: string; label: string };
+  thinkingLevels?: { id: string; label: string }[];
+  thinkingOptions?: string[];
+  thinkingDefault?: string;
+  reasoning?: boolean;
+};
+
 export type BrowserBounds = { x: number; y: number; width: number; height: number };
 export type BrowserState = {
   url: string;
@@ -53,6 +67,7 @@ export type HiveDeckBridge = {
   platform: string;
   opencodeStatus: () => Promise<{ ok: boolean; version?: string; error?: string; account?: string }>;
   opencodeModels: () => Promise<string[]>;
+  opencodeModelCatalog?: () => Promise<ModelCatalogEntry[]>;
   opencodeSessions: () => Promise<string[]>;
   runOpencode: (req: {
     runId?: string;
@@ -128,6 +143,28 @@ export async function fetchModels(): Promise<{ models: string[]; live: boolean }
     }
   }
   return { models: FALLBACK_MODELS, live: false };
+}
+
+export async function fetchModelCatalog(): Promise<ModelCatalogEntry[]> {
+  const bridge = getBridge();
+  if (bridge?.opencodeModelCatalog) {
+    try {
+      const catalog = await bridge.opencodeModelCatalog();
+      if (Array.isArray(catalog) && catalog.length) return catalog;
+    } catch {
+      /* fall through to derived catalog */
+    }
+  }
+  const { models } = await fetchModels();
+  return models.map((id) => {
+    const slash = id.indexOf("/");
+    return {
+      id,
+      label: (slash > 0 ? id.slice(slash + 1) : id).replace(/[-_]+/g, " "),
+      provider: slash > 0 ? id.slice(0, slash) : "",
+      runtime: { id: "opencode", label: "OpenCode" },
+    };
+  });
 }
 
 export async function fetchStatus(): Promise<{ ok: boolean; version?: string; error?: string; account?: string; live: boolean }> {

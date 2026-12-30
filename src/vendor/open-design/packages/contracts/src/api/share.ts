@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Share + external-comment contract (P0).
  *

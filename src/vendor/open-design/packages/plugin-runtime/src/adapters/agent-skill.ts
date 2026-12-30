@@ -1,9 +1,8 @@
-// @ts-nocheck
 import {
   OPEN_DESIGN_PLUGIN_SPEC_VERSION,
   type InputField,
   type PluginManifest,
-} from '@/vendor/open-design/packages/contracts/src/index';
+} from '@open-design/contracts';
 import { parseFrontmatter, type FrontmatterObject, type FrontmatterValue } from '../parsers/frontmatter.js';
 
 // Adapter from a portable SKILL.md (with optional `od:` frontmatter, see

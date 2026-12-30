@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * @module target
  *
@@ -13,7 +12,7 @@
 import { createHash } from "node:crypto";
 import { isAbsolute, resolve } from "node:path";
 
-import { pathContains } from "@/vendor/open-design/packages/platform/src/index";
+import { pathContains } from "@open-design/platform";
 
 import { LOCK_DIR, PARTIAL_DIR, STATE_DIR } from "./constants.js";
 import { MANAGED_DOWNLOAD_ERROR_CODES, ManagedDownloadError } from "./errors.js";

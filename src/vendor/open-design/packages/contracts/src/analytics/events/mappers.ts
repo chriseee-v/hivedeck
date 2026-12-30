@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * @module analytics/events/mappers
  * Enum mapping helpers (code <-> CSV wire format).

@@ -1,4 +1,3 @@
-// @ts-nocheck
 export * from './descriptor.js';
 export * from './actions.js';
 export * from './manifest.js';

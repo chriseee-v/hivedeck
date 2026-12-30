@@ -1,12 +1,11 @@
-// @ts-nocheck
-import type { ProcessSnapshot, StopProcessesOptions, StopProcessesResult } from "@/vendor/open-design/packages/platform/src/index";
+import type { ProcessSnapshot, StopProcessesOptions, StopProcessesResult } from "@open-design/platform";
 import {
   captureProcessSnapshot,
   isProcessAlive,
   matchesStampedProcess,
   signalProcesses,
   stopProcesses,
-} from "@/vendor/open-design/packages/platform/src/index";
+} from "@open-design/platform";
 
 import { collectSidecarGenerationPids } from "./process-tree.js";
 import { SIDECAR_STAMP_CONTRACT, type SidecarStamp } from "./stamp.js";
