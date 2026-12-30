@@ -4,6 +4,10 @@ import { ErrorBoundary } from "@/vendor/nerve/src/components/ErrorBoundary";
 import { BackNavigationProvider } from "@/vendor/nerve/src/pwa/BackNavigationProvider";
 import { applyTheme, loadStoredTheme } from "@/vendor/nerve/src/lib/themes";
 import { loadPlexFonts } from "@/vendor/nerve/src/lib/fonts";
+// Static (not effect-dynamic): a rejected dynamic CSS import in Electron
+// left Nerve permanently unstyled (raw stacked text). Static import rides
+// the chunk and applies before first paint, like OD's globals.
+import "@/vendor/nerve/src/index.css";
 import { getGatewayHost, setGatewayHost } from "@/vendor/nerve/src/contexts/GatewayContext";
 import { fetchModelCatalog, fetchModels, type ModelCatalogEntry } from "@/lib/opencode";
 import OD_SKILLS_INDEX from "@/vendor/open-design-data/skills.json";
@@ -437,7 +441,6 @@ export function NerveFullApp({ threadsApi }: { threadsApi: ThreadsApi }) {
     delete document.documentElement.dataset["world"];
     document.documentElement.style.removeProperty("color-scheme");
     loadPlexFonts();
-    void import("@/vendor/nerve/src/index.css");
 
     const originalFetch = window.fetch.bind(window);
     const patched = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {

@@ -1,4 +1,4 @@
-const { app, BrowserWindow, WebContentsView, ipcMain, shell } = require("electron");
+const { app, BrowserWindow, WebContentsView, ipcMain, session, shell } = require("electron");
 const { spawn, execFile } = require("child_process");
 const path = require("path");
 const fs = require("fs");
@@ -998,6 +998,9 @@ function createWindow() {
   });
   const isDev = !app.isPackaged;
   if (isDev) {
+    // Dev only: never serve stale vendor CSS/JS from the HTTP cache after
+    // vendored-tree refreshes (caused permanently unstyled Nerve views).
+    void session.defaultSession.clearCache().catch(() => undefined);
     mainWindow.loadURL(DEV_URL);
     // If the dev server is down/restarting at launch, keep retrying instead
     // of leaving a permanent error page.
