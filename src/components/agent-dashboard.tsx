@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentType, type KeyboardEvent, type ReactNode } from "react";
 import {
   Activity,
   AtSign,
@@ -85,7 +85,7 @@ import { T3Sidebar } from "@/features/chat/t3-sidebar";
 // rewrites/resolves literal dynamic-import specifiers; a variable or
 // template specifier (e.g. `@/x?retry=2`) reaches the browser unresolved
 // and fails every attempt, erroring the whole shell.
-function lazyWithRetry<T extends object>(
+function lazyWithRetry<T extends ComponentType<any>>(
   factory: () => Promise<{ default: T }>,
 ) {
   return lazy(async () => {
@@ -128,20 +128,20 @@ class ViewErrorBoundary extends Component<
   { children: ReactNode; resetKey?: string },
   { failed: boolean }
 > {
-  state = { failed: false };
+  override state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
   }
-  componentDidUpdate(prevProps: { resetKey?: string }) {
+  override componentDidUpdate(prevProps: { resetKey?: string }) {
     // Retry a failed mount when the view is re-entered (resetKey changes).
     if (this.state.failed && prevProps.resetKey !== this.props.resetKey) {
       this.setState({ failed: false });
     }
   }
-  componentDidCatch(error: unknown) {
+  override componentDidCatch(error: unknown) {
     console.error("[hivedeck] view failed to load", error);
   }
-  render() {
+  override render() {
     if (!this.state.failed) return this.props.children;
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
@@ -1087,7 +1087,8 @@ export function AgentDashboard() {
       const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 3000) as unknown as number);
       ric(async () => {
         if (cancelled) return;
-        await loaders[i]().catch(() => undefined);
+        const load = loaders[i];
+        if (load) await load().catch(() => undefined);
         runNext(i + 1);
       });
     };
@@ -1284,7 +1285,7 @@ export function AgentDashboard() {
           <ViewErrorBoundary>
             <Suspense fallback={<ViewLoadingFallback />}>
               <CorbelLanding
-              onNavigate={(v) =>
+              onNavigate={(v: string) =>
                 handleViewChange(
                   v === "orders" || v === "email"
                     ? "chat"
@@ -1303,13 +1304,11 @@ export function AgentDashboard() {
         </main>
       )}
 
-      {(visitedViews.has("automations") || visitedViews.has("activity")) && (
-        <main
-          className="flex min-w-0 flex-1 flex-col"
-          style={{
-            display: view === "automations" || view === "activity" ? undefined : "none",
-          }}
-        >
+      {/* Design/Nerve unmount when hidden: their background polling/SSE on
+          the single UI thread made tab switches feel stuck. Remount is fast
+          now that chunks are cached and backends are real processes. */}
+      {(view === "automations" || view === "activity") && (
+        <main className="flex min-w-0 flex-1 flex-col">
           <ViewErrorBoundary resetKey={view}>
             <Suspense fallback={<ViewLoadingFallback />}>
               <NerveFullApp threadsApi={threadsApi} />
@@ -1318,11 +1317,8 @@ export function AgentDashboard() {
         </main>
       )}
 
-      {visitedViews.has("design") && (
-        <main
-          className="flex min-w-0 flex-1 flex-col"
-          style={{ display: view === "design" ? undefined : "none" }}
-        >
+      {view === "design" && (
+        <main className="flex min-w-0 flex-1 flex-col">
           {/* resetKey=view: leaving and re-entering Design retries a failed
               mount fresh instead of staying stuck on the fallback. */}
           <ViewErrorBoundary resetKey={view}>

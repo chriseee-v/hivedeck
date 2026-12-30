@@ -69,19 +69,33 @@ let sharedThreads: Thread[] = [];
 let sharedHydrated = false;
 const sharedListeners = new Set<() => void>();
 
-function setSharedThreads(
-  updater: Thread[] | ((prev: Thread[]) => Thread[]),
-) {
+let persistTimer: ReturnType<typeof setTimeout> | null = null;
+let lastPersistAt = 0;
+function persistSharedThreads() {
+  lastPersistAt = Date.now();
+  persistTimer = null;
+  try {
+    window.localStorage.setItem("hd.t3threads", JSON.stringify(sharedThreads));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+function setSharedThreads(updater: Thread[] | ((prev: Thread[]) => Thread[])) {
   const next =
     typeof updater === "function"
       ? (updater as (prev: Thread[]) => Thread[])(sharedThreads)
       : updater;
   if (next === sharedThreads) return;
   sharedThreads = next;
-  try {
-    window.localStorage.setItem("hd.t3threads", JSON.stringify(next));
-  } catch {
-    /* storage unavailable */
+  // Streamed tokens patch the store many times per second; stringifying the
+  // whole thread list to localStorage on every patch saturates the UI
+  // thread. Coalesce writes (leading + trailing throttle).
+  const since = Date.now() - lastPersistAt;
+  if (since > 400) {
+    persistSharedThreads();
+  } else if (!persistTimer) {
+    persistTimer = setTimeout(persistSharedThreads, 400 - since);
   }
   for (const listener of [...sharedListeners]) listener();
 }
