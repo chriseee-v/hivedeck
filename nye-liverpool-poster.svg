@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070b1f"/>
+      <stop offset="0.6" stop-color="#141c45"/>
+      <stop offset="1" stop-color="#1f2a5c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b8912f"/>
+      <stop offset="0.5" stop-color="#f7dc8a"/>
+      <stop offset="1" stop-color="#b8912f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="1200" fill="url(#sky)"/>
+
+  <g stroke="url(#gold)" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.9">
+    <line x1="200" y1="520" x2="200" y2="430"/>
+    <line x1="200" y1="520" x2="264" y2="456"/>
+    <line x1="200" y1="520" x2="290" y2="520"/>
+    <line x1="200" y1="520" x2="264" y2="584"/>
+    <line x1="200" y1="520" x2="200" y2="610"/>
+    <line x1="200" y1="520" x2="136" y2="584"/>
+    <line x1="200" y1="520" x2="110" y2="520"/>
+    <line x1="200" y1="520" x2="136" y2="456"/>
+
+    <line x1="600" y1="440" x2="600" y2="360"/>
+    <line x1="600" y1="440" x2="657" y2="383"/>
+    <line x1="600" y1="440" x2="680" y2="440"/>
+    <line x1="600" y1="440" x2="657" y2="497"/>
+    <line x1="600" y1="440" x2="600" y2="520"/>
+    <line x1="600" y1="440" x2="543" y2="497"/>
+    <line x1="600" y1="440" x2="520" y2="440"/>
+    <line x1="600" y1="440" x2="543" y2="383"/>
+
+    <line x1="400" y1="300" x2="400" y2="190"/>
+    <line x1="400" y1="300" x2="478" y2="222"/>
+    <line x1="400" y1="300" x2="510" y2="300"/>
+    <line x1="400" y1="300" x2="478" y2="378"/>
+    <line x1="400" y1="300" x2="400" y2="410"/>
+    <line x1="400" y1="300" x2="322" y2="378"/>
+    <line x1="400" y1="300" x2="290" y2="300"/>
+    <line x1="400" y1="300" x2="322" y2="222"/>
+  </g>
+
+  <g fill="url(#gold)">
+    <circle cx="200" cy="430" r="4"/><circle cx="264" cy="456" r="4"/><circle cx="290" cy="520" r="4"/><circle cx="264" cy="584" r="4"/><circle cx="200" cy="610" r="4"/><circle cx="136" cy="584" r="4"/><circle cx="110" cy="520" r="4"/><circle cx="136" cy="456" r="4"/>
+    <circle cx="600" cy="360" r="4"/><circle cx="657" cy="383" r="4"/><circle cx="680" cy="440" r="4"/><circle cx="657" cy="497" r="4"/><circle cx="600" cy="520" r="4"/><circle cx="543" cy="497" r="4"/><circle cx="520" cy="440" r="4"/><circle cx="543" cy="383" r="4"/>
+    <circle cx="400" cy="190" r="4"/><circle cx="478" cy="222" r="4"/><circle cx="510" cy="300" r="4"/><circle cx="478" cy="378" r="4"/><circle cx="400" cy="410" r="4"/><circle cx="322" cy="378" r="4"/><circle cx="290" cy="300" r="4"/><circle cx="322" cy="222" r="4"/>
+  </g>
+
+  <text x="400" y="120" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" letter-spacing="12" fill="#f7dc8a">NYE PARTY</text>
+  <text x="400" y="250" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="104" letter-spacing="-2" fill="#ffffff">NEW YEAR,</text>
+  <text x="400" y="350" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="300" font-size="66" letter-spacing="8" fill="url(#gold)">NEW LIVERPOOL</text>
+
+  <g fill="#0a0f26" opacity="0.95">
+    <rect x="0" y="1000" width="800" height="200"/>
+    <rect x="340" y="860" width="46" height="140"/>
+    <rect x="414" y="860" width="46" height="140"/>
+    <ellipse cx="363" cy="860" rx="23" ry="16"/>
+    <ellipse cx="437" cy="860" rx="23" ry="16"/>
+    <rect x="300" y="940" width="200" height="60"/>
+    <rect x="120" y="960" width="90" height="40"/>
+    <rect x="560" y="945" width="110" height="55"/>
+    <rect x="680" y="970" width="60" height="30"/>
+  </g>
+
+  <line x1="120" y1="1010" x2="680" y2="1010" stroke="url(#gold)" stroke-width="1" opacity="0.6"/>
+
+  <text x="400" y="1080" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" letter-spacing="6" fill="#f7dc8a">DEC 31 · 9PM TILL LATE</text>
+  <text x="400" y="1130" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="4" fill="#e8e6f0">DOORS OPEN 9PM · LIVERPOOL</text>
+</svg>

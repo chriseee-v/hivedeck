@@ -269,12 +269,55 @@ export function useThreads() {
 
       const thread = threads.find((t) => t.id === threadId);
       const runModel = model ?? thread?.model;
+      const designIntent =
+        /\b(poster|flyer|banner|logo|landing page|mockup|thumbnail|invitation|pitch deck|slide deck|cover art)\b/i.test(
+          trimmed,
+        );
       // Tell the main agent about design delegation (it has no other way to
       // know the DESIGN_TASK: marker exists): design deliverables are routed
-      // to the Open Design agent instead of being improvised here.
-      const modelPrompt =
-        trimmed +
-        "\n\n[Routing note: if this request is for a design deliverable (poster, logo, landing page, deck, banner, flyer, mockup, illustration), do not generate it yourself (no image tools) and do not just forward the user's sentence. There IS a Design tab in this app, and the one-line marker below is exactly how you send work there: the host routes it to the Open Design service automatically. Never tell the user to paste a prompt into the Design tab themselves, and never claim you cannot reach it. First use your question tool to ask about any missing details that matter (subject/business name, exact text or headline to show, style/tone, colors, audience, size/aspect ratio, must-include elements). Then reply with exactly one line `DESIGN_TASK: <detailed brief>` and nothing else, where the brief spells out everything Open Design needs: subject, exact on-design text (quoted verbatim), style and palette, layout/format, and constraints, incorporating the user's answers and this conversation's context.]";
+      // to the Open Design service instead of being improvised here. For a
+      // detected design request the instruction leads the prompt (agents
+      // skimp on trailing notes) and generation tools are hard-blocked
+      // host-side below — the agent cannot drift into image/SVG work.
+      const routingNote =
+        "[Routing note: if this request is for a design deliverable (poster, logo, landing page, deck, banner, flyer, mockup, illustration), do not generate it yourself (no image tools) and do not just forward the user's sentence. There IS a Design tab in this app, and the one-line marker below is exactly how you send work there: the host routes it to the Open Design service automatically. Never tell the user to paste a prompt into the Design tab themselves, and never claim you cannot reach it. First use your question tool to ask about any missing details that matter (subject/business name, exact text or headline to show, style/tone, colors, audience, size/aspect ratio, must-include elements). Then reply with exactly one line `DESIGN_TASK: <detailed brief>` and nothing else, where the brief spells out everything Open Design needs: subject, exact on-design text (quoted verbatim), style and palette, layout/format, and constraints, incorporating the user's answers and this conversation's context.]";
+      const modelPrompt = designIntent
+        ? "[Design task — mandatory routing] This is a design deliverable: delegate it to the Open Design service (Design tab) via the DESIGN_TASK: marker described below. Do NOT use image generation, execute, bash, shell, write, or edit tools for this request, and do not build an SVG substitute yourself. Ask via your question tool first if details are missing.\n\n" +
+          trimmed +
+          "\n\n" +
+          routingNote
+        : trimmed + "\n\n" + routingNote;
+      const handleRef: { current: { cancel: () => void } | null } = { current: null };
+      const delegateDesignFallback = () => {
+        const key = `${threadId}:fallback:${trimmed}`;
+        if (delegatedDesignTasks.current.has(key)) return;
+        delegatedDesignTasks.current.add(key);
+        const threadNow = threadsRef.current.find((t) => t.id === threadId);
+        const contextLines = (threadNow?.messages ?? [])
+          .filter((m) => m.role === "user" || m.role === "assistant")
+          .filter(
+            (m) =>
+              !m.text.includes("[Routing note:") &&
+              !m.text.includes("DESIGN_TASK:") &&
+              !/don't have a design tab|do not have a design tab|ready-to-paste|paste.*prompt.*design tab/i.test(
+                m.text,
+              ),
+          )
+          .slice(-6)
+          .map((m) => `${m.role === "user" ? "User" : "Assistant"}: ${m.text}`)
+          .join("\n");
+        const fallbackBrief = `Design request: ${trimmed}\n\nConversation context (honor every detail and answer given):\n${contextLines}`;
+        appendMessage(threadId, "tool", "Open Design");
+        startDesignDelegation(fallbackBrief, ({ projectName, html }) => {
+          appendMessage(
+            threadId,
+            "system",
+            html
+              ? `Open Design created "${projectName}" - open the Design tab to view it.`
+              : `Open Design failed for "${projectName}".`,
+          );
+        });
+      };
       const handle = runPrompt(
         modelPrompt,
         {
@@ -296,6 +339,21 @@ export function useThreads() {
             streamText(targetId, event.text, "thinking");
           } else if (event.type === "tool") {
             const toolName = event.tool ?? "tool call";
+            // Hard routing for design requests: if the agent reaches for
+            // generation/execution tools instead of delegating, cancel the
+            // run and delegate host-side with conversation context.
+            if (
+              designIntent &&
+              targetId === threadId &&
+              (/image|execute|bash|shell|generate|draw|render/i.test(toolName) ||
+                toolName === "write" ||
+                toolName === "edit")
+            ) {
+              handleRef.current?.cancel();
+              delegateDesignFallback();
+              patch(threadId, (t) => ({ ...t, status: "idle", pendingQuestion: undefined }));
+              return;
+            }
             const isSubagentTool =
               /subagent|task/i.test(toolName) || /subagent/i.test(event.text ?? "");
             if (isSubagentTool && targetId === threadId) {
@@ -399,53 +457,28 @@ export function useThreads() {
                   );
                 });
               }
-            } else if (
-              /\b(poster|flyer|banner|logo|landing page|mockup|thumbnail|invitation|pitch deck|slide deck|cover art)\b/i.test(
-                trimmed,
-              )
-            ) {
+            } else if (designIntent) {
               // Fallback: the agent improvised/refused instead of emitting
-              // DESIGN_TASK:. Delegate anyway with a context-rich brief
-              // assembled host-side from this conversation (request +
-              // questions/answers and prior turns), so the work still
-              // reaches Open Design with proper context.
-              const key = `${threadId}:fallback:${trimmed}`;
-              if (!delegatedDesignTasks.current.has(key)) {
-                delegatedDesignTasks.current.add(key);
-                const contextLines = (threadNow?.messages ?? [])
-                  .filter((m) => m.role === "user" || m.role === "assistant")
-                  .filter(
-                    (m) =>
-                      !m.text.includes("[Routing note:") &&
-                      !m.text.includes("DESIGN_TASK:") &&
-                      !/don't have a design tab|ready-to-paste|paste.*prompt.*design tab/i.test(
-                        m.text,
-                      ),
-                  )
-                  .slice(-6)
-                  .map((m) => `${m.role === "user" ? "User" : "Assistant"}: ${m.text}`)
-                  .join("\n");
-                const fallbackBrief = `Design request: ${trimmed}\n\nConversation context (honor every detail and answer given):\n${contextLines}`;
-                appendMessage(threadId, "tool", "Open Design");
-                startDesignDelegation(fallbackBrief, ({ projectName, html }) => {
-                  appendMessage(
-                    threadId,
-                    "system",
-                    html
-                      ? `Open Design created "${projectName}" - open the Design tab to view it.`
-                      : `Open Design failed for "${projectName}".`,
-                  );
-                });
-              }
+              // DESIGN_TASK:. Delegate anyway with conversation context.
+              delegateDesignFallback();
             }
           } else if (event.type === "error") {
             streamedTextByThread.current.delete(threadId);
             cancels.current.delete(threadId);
             patch(targetId, (t) => ({ ...t, status: "error", pendingQuestion: undefined }));
-            appendMessage(targetId, "system", `Run failed: ${event.error ?? "unknown error"}`);
+            // A run we cancelled to delegate to Open Design is not a failure.
+            if (
+              !(
+                designIntent &&
+                delegatedDesignTasks.current.has(`${threadId}:fallback:${trimmed}`)
+              )
+            ) {
+              appendMessage(targetId, "system", `Run failed: ${event.error ?? "unknown error"}`);
+            }
           }
         },
       );
+      handleRef.current = handle;
       cancels.current.set(threadId, handle.cancel);
     },
     [appendMessage, patch, streamText, threads, resolveEventThread, findOrCreateChildThread],
