@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Shared DTOs for the programmatic export capability (HTML / PDF / image / PPTX).
 //
 // Both surfaces speak this shape: the web UI's Download menu and the

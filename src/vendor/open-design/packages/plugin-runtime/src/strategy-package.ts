@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { createHash } from 'node:crypto';
 
 const STRATEGY_PACKAGE_IDENTITY_SCHEMA = 'open-design.strategy-package-identity/v1';

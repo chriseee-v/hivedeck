@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { WorkspaceJourneySurfaceProps } from './workspace.js';
 /**
  * @module analytics/events/surface-view

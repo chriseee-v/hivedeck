@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { LauncherRuntimeDescriptor, LauncherVersionPointer } from "./index.js";
 
 /** Main-process-only contract. Its absence preserves the historical entry path. */

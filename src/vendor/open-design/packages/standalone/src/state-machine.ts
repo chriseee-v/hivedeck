@@ -1,3 +1,4 @@
+// @ts-nocheck
 export const STANDALONE_GENERATION_STATE_SCHEMA = 4 as const;
 
 export class StandaloneStateConflictError extends Error {

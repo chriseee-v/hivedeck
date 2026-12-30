@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { isAbsolute, join, resolve, sep } from "node:path";
 
 import { isReleaseChannel, RELEASE_CHANNELS, releaseChannelFromVersion, releaseChannelFromNamespace, type ReleaseChannel } from "@open-design/release";

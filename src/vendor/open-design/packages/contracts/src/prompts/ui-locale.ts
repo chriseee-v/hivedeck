@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * The run's UI locale, as prompt text.
  *

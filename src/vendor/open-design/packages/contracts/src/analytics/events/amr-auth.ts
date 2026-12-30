@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { TrackingAmrEntrySource } from './shared-enums.js';
 import type { TrackingPageName } from './event-names.js';
 

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { isAbsolute } from "node:path";
 
 import {

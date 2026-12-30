@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * How the supervisor should end once its target has exited.
  *

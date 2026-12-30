@@ -1,3 +1,4 @@
+// @ts-nocheck
 // AG-UI ↔ OpenDesign adapter package.
 // Spec §10.3.5 / Phase 4. See `./encode.ts` and `./types.ts`.
 

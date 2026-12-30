@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { startLauncher } from "./lifecycle.js";
 import { createMacLauncherPlatform } from "./platforms/macos/index.js";
 

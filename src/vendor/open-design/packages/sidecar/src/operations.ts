@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ChildProcess } from "node:child_process";
 import { fileURLToPath } from "node:url";
 

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ProjectFileVersion } from './files.js';
 
 /** Explicit source edit. The caller must first settle local drafts and generation. */

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { JsonValue } from '../common.js';
 
 export type ArtifactKind =

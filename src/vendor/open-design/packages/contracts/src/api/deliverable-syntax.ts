@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Parse-only validation for the canonical Web deliverable. These DTOs are
 // shared by the run-scoped HTTP tool, CLI/MCP wrappers, run status, and SSE so
 // evaluators do not have to infer the repair lifecycle from daemon internals.

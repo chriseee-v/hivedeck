@@ -1,3 +1,4 @@
+// @ts-nocheck
 import {
   OPEN_DESIGN_PLUGIN_SPEC_VERSION,
   PluginManifestSchema,

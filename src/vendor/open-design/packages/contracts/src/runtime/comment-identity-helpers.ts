@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { commentSelectorClaimsIdentity } from './comment-identity-selector.js';
 
 /** Comment-only helpers; serialized as a complete closure into both preview bridges.

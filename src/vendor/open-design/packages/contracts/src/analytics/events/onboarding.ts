@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * @module analytics/events/onboarding
  * Onboarding analytics event prop types.

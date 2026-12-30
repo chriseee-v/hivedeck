@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { LAUNCHER_HOST_CONTRACT_VERSION } from "./host.js";
 
 export type LauncherHostEnvironment = Readonly<{

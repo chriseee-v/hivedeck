@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * The unfinished-work handoff block — the one channel that carries "what was
  * still open when the previous turn ended" back to the agent.

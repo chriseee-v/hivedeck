@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { PluginManifest } from '@open-design/contracts';
 
 // Merge a sidecar `open-design.json` PluginManifest with one or more adapter

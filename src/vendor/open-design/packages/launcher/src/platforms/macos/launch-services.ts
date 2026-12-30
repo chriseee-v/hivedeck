@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Derived from nexu-io/open-design PR #8574 (@Inference1).
 import { execFile } from "node:child_process";
 import { readdir, realpath } from "node:fs/promises";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ApiErrorCode } from '../errors.js';
 
 // Team-edition resource foundation (地基 — owned by the C/the orchestrator summary lane, per

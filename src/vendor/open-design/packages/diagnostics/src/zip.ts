@@ -1,3 +1,4 @@
+// @ts-nocheck
 import JSZip from "jszip";
 
 import { redactJsonValue, type RedactionOptions } from "./redaction.js";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { createHash } from "node:crypto";
 import { createServer, type Server } from "node:net";
 import { userInfo } from "node:os";

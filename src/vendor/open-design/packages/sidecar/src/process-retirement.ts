@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ProcessSnapshot, StopProcessesOptions, StopProcessesResult } from "@open-design/platform";
 import {
   captureProcessSnapshot,

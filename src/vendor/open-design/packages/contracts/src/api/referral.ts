@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Account-owned projection from GET /api/v1/referrals/me. Unknown data is never eligibility. */
 export interface ReferralSummary {
 	serverTime: string;

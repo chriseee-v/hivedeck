@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { lstat, rm } from "node:fs/promises";
 import { createConnection } from "node:net";
 

@@ -1,3 +1,4 @@
+// @ts-nocheck
 // File-system markdown memory store.
 //
 // One .md file per fact under <dataDir>/memory/, plus an index file at

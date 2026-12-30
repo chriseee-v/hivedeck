@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Content-free stock-photo telemetry, independent of paid media generation. */
 export const MEDIA_STOCK_BATCH_LIMITS = { events: 240, bytes: 512 * 1024 } as const;
 export type MediaStockProvider = string;

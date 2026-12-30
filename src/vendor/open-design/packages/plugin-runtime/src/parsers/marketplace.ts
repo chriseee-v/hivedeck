@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { MarketplaceManifestSchema, type MarketplaceManifest } from '@open-design/contracts';
 
 export interface MarketplaceParseSuccess {

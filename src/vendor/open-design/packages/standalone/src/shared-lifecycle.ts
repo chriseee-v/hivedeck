@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { validateShellIdentity, type StandaloneShellIdentity } from "./protocol.js";
 import type { LifecycleAttachment, LifecycleReadiness, LifecycleScope, LifecycleStatus } from "./launcher.js";
 

@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Project sync contract for team-edition resource sharing. Describes whether a
 // project's content is synced to the shared team store, and the intent events
 // emitted when a project's visibility changes so the sync trigger can react.

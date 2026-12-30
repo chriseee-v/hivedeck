@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { renderDoneMarker } from './done-marker.js';
 import { emittedRenderableQuestionForm } from './question-form-markup.js';
 

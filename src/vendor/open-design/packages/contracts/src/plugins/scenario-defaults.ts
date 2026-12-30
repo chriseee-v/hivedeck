@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Default scenario plugin bindings (plan §3.3 of plugin-driven-flow-plan).
 //
 // Both the web client (`EntryShell.handleCreate`) and the daemon

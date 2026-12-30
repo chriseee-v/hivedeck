@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Agent-tool descriptor — the shared, product-neutral shape that declares one
 // capability the assistant can invoke. Pure transport/capability shape only: no
 // UI-component fields (no button/panel/React props), no runtime logic, and no

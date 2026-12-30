@@ -1,3 +1,4 @@
+// @ts-nocheck
 export const TASK_STATES = [
   'queued',
   'starting',

@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface OpenDesignDiscordPresenceResponse {
   inviteCode: string;
   inviteUrl: string;

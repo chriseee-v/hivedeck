@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { build } from "esbuild";
 
 const entryPoints = ["./src/index.ts"];

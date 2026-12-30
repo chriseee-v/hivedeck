@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { rm } from 'node:fs/promises';
 
 await Promise.all([

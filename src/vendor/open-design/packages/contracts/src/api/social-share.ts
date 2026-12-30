@@ -1,3 +1,4 @@
+// @ts-nocheck
 export const OPEN_DESIGN_GITHUB_REPO_URL = 'https://github.com/nexu-io/open-design';
 
 export type SocialShareTargetKind = 'open-design-repo' | 'project-html';

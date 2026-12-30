@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { z } from 'zod';
 import type { Project } from '../api/projects.js';
 import { PluginManifestSchema } from './manifest.js';

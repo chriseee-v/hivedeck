@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { parseAmrEndpointBinding, type AmrEndpointBinding } from "@open-design/contracts";
 import { lstatSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";

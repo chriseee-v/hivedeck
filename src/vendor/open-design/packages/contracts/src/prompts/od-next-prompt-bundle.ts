@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { StrategyInputStageV2 } from '../plugins/strategy-v2.js';
 
 export const OD_NEXT_PROMPT_BUNDLE_SCHEMA_V1 =

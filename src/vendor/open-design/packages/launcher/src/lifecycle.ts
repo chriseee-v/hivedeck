@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { parseAmrEndpointBinding, type AmrEndpointBinding } from "@open-design/contracts";
 import {
   existsSync, mkdirSync, readFileSync, readdirSync, realpathSync,

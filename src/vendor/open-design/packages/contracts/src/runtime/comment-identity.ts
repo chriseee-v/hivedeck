@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Comment-only identity. Never substitute text, position, or tool IDs for it. */
 export const COMMENT_ID_ATTRIBUTE = 'data-od-comment-id';
 export const COMMENT_ID_PREFIX = 'cmt:';

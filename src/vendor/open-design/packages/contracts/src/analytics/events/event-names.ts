@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * @module analytics/events/event-names
  * Analytics event-name and page-name string-literal unions.

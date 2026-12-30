@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Typed catalog for the v2 analytics schema. The wire format collapses to
 // four core event names (`page_view`, `ui_click`, `surface_view`, plus the
 // `*_result` family) and identifies the surface through the

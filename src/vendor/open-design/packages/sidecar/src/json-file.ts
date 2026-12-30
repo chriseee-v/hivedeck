@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * @module json-file
  *

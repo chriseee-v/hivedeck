@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ClientDisplayRefreshProps } from './result-events.js';
 import type { ClientMetricEventPayload } from '../client-metrics.js';
 import type { UpdateLifecycleObservedProps } from '../update-lifecycle.js';

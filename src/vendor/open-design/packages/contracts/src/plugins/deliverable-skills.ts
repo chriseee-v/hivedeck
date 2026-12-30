@@ -1,3 +1,4 @@
+// @ts-nocheck
 export const DELIVERABLE_SKILL_CATALOG_VERSION = '2.2.9';
 
 /** Main deliverable catalog. Describes outputs; never a machine-plan admission gate. */

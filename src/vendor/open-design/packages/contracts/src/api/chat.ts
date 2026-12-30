@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ProjectFile, ProjectFileKind } from './files';
 import type { RunResultPackageResponse, RunWorkspace } from './workspaces.js';
 import type {

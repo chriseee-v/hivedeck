@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** The only scenario accepted by the test touchpoint runtime. */
 export type TestRuntimeScenario = 'realtime';
 

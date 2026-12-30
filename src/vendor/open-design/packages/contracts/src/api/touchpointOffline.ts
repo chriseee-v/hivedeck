@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * OPEND-3436 — the daemon/web contract for showing a cached production
  * touchpoint while the CMS runtime is unreachable.

@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Agent task — a project-agnostic, durable unit of work that owns a goal across
 // many steps AND across many projects. The same shape answers two deferred needs
 // at once: cross-project work and long-horizon (multi-step) work — a task simply

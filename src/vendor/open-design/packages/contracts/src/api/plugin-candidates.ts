@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { PluginShareAction } from '../plugins/share-actions.js';
 
 export type SkillPluginCandidateSourceKind = 'file' | 'url';

@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Figma import — shared DTOs for the offline `.fig` decode pipeline.
 //
 // The daemon decodes a `.fig` (offline, no Figma account) or a Figma URL

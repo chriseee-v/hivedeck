@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { LauncherHostEnvironment, LauncherPaths, LauncherVersionPointer } from "@open-design/launcher-proto";
 
 export type LauncherRelaunch = { predecessorPid: number; target: LauncherVersionPointer | null };

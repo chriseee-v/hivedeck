@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Spec §23.3.3 — bundled-scenario pipeline fallback.
 //
 // When a consumer plugin omits `od.pipeline`, the runtime consults the

@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Single source of truth for the public marketplace URL scheme of a plugin.
 //
 // Both surfaces that link to a plugin's public detail page derive their URLs

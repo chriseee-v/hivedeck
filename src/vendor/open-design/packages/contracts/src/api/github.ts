@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface OpenDesignGithubRepoResponse {
   repo: string;
   stargazers_count: number;

@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * The next-step marker — the agent's three follow-up suggestions for the turn
  * it just finished.

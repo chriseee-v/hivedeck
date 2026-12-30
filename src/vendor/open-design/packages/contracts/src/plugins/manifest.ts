@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { z } from 'zod';
 
 // `open-design.json` schema (v1). Mirrors docs/schemas/open-design.plugin.v1.json

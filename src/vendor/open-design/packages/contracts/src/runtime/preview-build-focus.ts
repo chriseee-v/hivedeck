@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * Cross-runtime protocol used by a live artifact preview to tell the Open
  * Design host WHERE in the rendered page the agent is currently working, so the

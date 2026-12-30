@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { BoundedJsonObject, BoundedJsonValue } from './live-artifacts';
 
 export type ConnectorStatus = 'available' | 'connected' | 'error' | 'disabled';

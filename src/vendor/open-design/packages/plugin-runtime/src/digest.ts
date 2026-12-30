@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { createHash } from 'node:crypto';
 import type { PluginManifest } from '@open-design/contracts';
 

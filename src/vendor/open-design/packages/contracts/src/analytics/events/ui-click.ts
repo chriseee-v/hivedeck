@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { WorkspaceJourneyClickProps } from './workspace.js';
 /**
  * @module analytics/events/ui-click

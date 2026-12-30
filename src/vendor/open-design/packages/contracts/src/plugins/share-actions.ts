@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { Project } from '../api/projects.js';
 
 export const PLUGIN_SHARE_ACTIONS = [

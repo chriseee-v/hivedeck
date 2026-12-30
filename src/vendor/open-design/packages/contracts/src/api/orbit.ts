@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface OrbitRunSummary {
   id?: string;
   startedAt?: string;

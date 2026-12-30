@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * @module analytics/events/workspace
  * Incremental analytics contract for the Workspace information architecture.

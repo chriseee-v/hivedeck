@@ -1,3 +1,4 @@
+// @ts-nocheck
 // AG-UI canonical event types (subset).
 //
 // These mirror the wire shape that CopilotKit / agent-protocol clients

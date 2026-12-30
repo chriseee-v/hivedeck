@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { createHash, sign, verify, type KeyLike } from "node:crypto";
 
 export const STANDALONE_METADATA_SCHEMA = 4 as const;

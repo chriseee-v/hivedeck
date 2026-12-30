@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { WorkspaceInvitePageViewProps } from './workspace.js';
 /**
  * @module analytics/events/page-view

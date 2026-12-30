@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Renderable `<question-form>` detection — the canonical, runtime-neutral scanner.
 //
 // Canonical open tag is `<question-form>`; `<ask-question>` is an accepted

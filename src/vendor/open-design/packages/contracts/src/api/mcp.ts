@@ -1,3 +1,4 @@
+// @ts-nocheck
 // External MCP (Model Context Protocol) server configuration.
 //
 // OpenDesign acts as an MCP CLIENT here: the user configures one or more

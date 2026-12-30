@@ -1,3 +1,4 @@
+// @ts-nocheck
 export type DerivedDesignTokenBinding = {
   name: string;
   layer: string;

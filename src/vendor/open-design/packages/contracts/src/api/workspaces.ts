@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ArtifactManifest } from './artifacts.js';
 import type { StrategyTaskProjectionV2 } from '../plugins/strategy-v2.js';
 

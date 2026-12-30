@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Artifact lint — the anti-slop linter's wire contract.
 //
 // The daemon has served POST /api/artifacts/lint (and returned the same

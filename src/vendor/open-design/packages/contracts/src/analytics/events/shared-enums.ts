@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * @module analytics/events/shared-enums
  * Shared tracking enums and value unions used across analytics events.

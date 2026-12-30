@@ -1,3 +1,4 @@
+// @ts-nocheck
 export const ATTRIBUTION_CLAIM_PATH = '/api/attribution/claim';
 
 export type AttributionClaimSource =

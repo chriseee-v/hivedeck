@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { isProcessAlive } from "@open-design/platform";
 import { readCurrentSidecarArgvStamp, SIDECAR_ADOPT_PARENT_ARG } from "./stamp.js";
 

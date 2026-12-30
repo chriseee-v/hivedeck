@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { rmSync } from 'node:fs';
 
 import { build } from 'esbuild';

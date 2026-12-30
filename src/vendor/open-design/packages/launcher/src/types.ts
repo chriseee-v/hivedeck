@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { LauncherHost } from "@open-design/launcher-proto";
 
 type ElectronApp = {

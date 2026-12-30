@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Pure parser + payload types for inline <od-card>…</od-card> blocks.
 //
 // `<od-card>` is the display-only sibling of `<question-form>` (see

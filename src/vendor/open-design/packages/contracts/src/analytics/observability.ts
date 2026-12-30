@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Wire shape for the cross-process safety-event bridge.
 //
 // Used by `POST /api/observability/event` so non-renderer surfaces

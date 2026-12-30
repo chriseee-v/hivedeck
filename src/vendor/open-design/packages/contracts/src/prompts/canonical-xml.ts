@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * Deterministic canonical XML tree for prompt payloads.
  *

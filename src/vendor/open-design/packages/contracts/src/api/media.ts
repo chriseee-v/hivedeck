@@ -1,3 +1,4 @@
+// @ts-nocheck
 export const MEDIA_EXECUTION_MODES = [
   'enabled',
   'disabled',

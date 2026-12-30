@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { Context } from '@deepseek-ai/cordis';
 import { parseCmdline } from '@deepseek-ai/dsh-cmdline';
 import { Command } from 'commander';

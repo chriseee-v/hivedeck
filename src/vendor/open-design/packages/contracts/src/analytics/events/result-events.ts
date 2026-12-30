@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * @module analytics/events/result-events
  * *_result event prop types (run, feedback, settings, packaged).

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { spawn } from "node:child_process";
 import { lstat, realpath } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Minimal YAML front-matter parser. Mirrors the subset accepted by
 // `apps/daemon/src/frontmatter.ts` so the plugin-runtime package can decode
 // SKILL.md frontmatter without leaving the pure-TS contract layer. Handles:

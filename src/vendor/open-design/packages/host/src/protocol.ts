@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { ReleaseChannel } from "@open-design/release";
 
 /**

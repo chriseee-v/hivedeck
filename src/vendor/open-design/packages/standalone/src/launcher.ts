@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { compareVersions, StandaloneBootstrapError, type StandaloneScope, type StandaloneShellIdentity } from "./protocol.js";
 import type { GenerationRecord, StandaloneStore } from "./store.js";
 import { StandaloneFeedbackEmitter, type StandaloneFeedbackHandler } from "./feedback.js";

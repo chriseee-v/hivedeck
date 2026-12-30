@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * Cross-runtime preview guard constants plus daemon-safe script builders.
  *

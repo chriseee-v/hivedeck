@@ -1,3 +1,4 @@
+// @ts-nocheck
 export { Button } from './button';
 export type { ButtonProps, ButtonSize, ButtonVariant } from './button';
 export { Input, Select, Textarea } from './form-controls';

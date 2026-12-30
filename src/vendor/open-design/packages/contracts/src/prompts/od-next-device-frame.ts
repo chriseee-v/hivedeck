@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * OD Next handheld device shell ("phone frame") resolution.
  *

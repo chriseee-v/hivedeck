@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Collab realtime — hop-2 (daemon → web) thin invalidation events.
 //
 // These are SIGNALS, not payloads. An event says only "something of type X
