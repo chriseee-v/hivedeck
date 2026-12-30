@@ -1,5 +1,6 @@
 {
   "name": "hivedeck",
+  "version": "0.1.0",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -11,6 +12,7 @@
     "preview": "vite preview",
     "electron": "electron .",
     "electron:dev": "node scripts/electron-dev.mjs",
+    "electron:prod": "node scripts/electron-prod.mjs",
     "electron:build": "npm run build && electron-builder",
     "lint": "eslint .",
     "format": "prettier --write .",
