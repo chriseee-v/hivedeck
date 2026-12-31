@@ -13,7 +13,7 @@
     "electron": "electron .",
     "electron:dev": "node scripts/electron-dev.mjs",
     "electron:prod": "node scripts/electron-prod.mjs",
-    "electron:build": "npm run build && electron-builder",
+    "electron:build": "npm run build && node scripts/prepare-od-resources.mjs && electron-builder",
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
@@ -26,10 +26,22 @@
       "electron/**",
       "dist/**",
       ".output/**",
-      "package.json"
+      "package.json",
+      "!**/node_modules/**"
+    ],
+    "extraResources": [
+      {
+        "from": "packaging/open-design",
+        "to": "open-design"
+      },
+      {
+        "from": "packaging/nerve",
+        "to": "nerve"
+      }
     ],
     "win": {
-      "target": "nsis"
+      "target": "nsis",
+      "signAndEditExecutable": false
     },
     "mac": {
       "target": "dmg"
