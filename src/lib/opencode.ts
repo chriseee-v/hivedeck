@@ -215,8 +215,21 @@ export function runPrompt(
   const bridge = getBridge();
   if (bridge) {
     let runId = `run-${Date.now()}`;
-    const off = bridge.onOpencodeEvent((e) => {
-      if (e.runId === runId) onEvent(e);
+    // Unsubscribe on terminal events, not only on cancel: previously every
+    // completed run leaked its bridge listener (and closure) for the life
+    // of the window. Covers host chat and Nerve-embedded runs alike.
+    let off: () => void = () => undefined;
+    let offCalled = false;
+    const offOnce = () => {
+      if (!offCalled) {
+        offCalled = true;
+        off();
+      }
+    };
+    off = bridge.onOpencodeEvent((e) => {
+      if (e.runId !== runId) return;
+      onEvent(e);
+      if (e.type === "done" || e.type === "error") offOnce();
     });
     bridge
       .runOpencode({ runId, prompt, ...opts })
@@ -227,18 +240,19 @@ export function runPrompt(
           runId = r.runId;
         }
       })
-      .catch((err) =>
+      .catch((err) => {
         onEvent({
           runId,
           type: "error",
           error: err instanceof Error ? err.message : String(err),
-        }),
-      );
+        });
+        offOnce();
+      });
     return {
       runId,
       cancel: () => {
         void bridge.abortOpencode(runId).catch(() => undefined);
-        off();
+        offOnce();
       },
     };
   }

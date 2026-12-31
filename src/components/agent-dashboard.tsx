@@ -1071,14 +1071,14 @@ export function AgentDashboard() {
       return next;
     });
   }, [view]);
-  // Warm the heavy lazy chunks after first paint so the first click on
-  // Design/Agents/Chat is instant too. Sequential (not parallel): firing
-  // all three graphs at Vite at once thrashes transform/CPU and made the
-  // first clicked tab the slowest. One at a time on idle.
+  // Warm the Nerve/Chat lazy chunks after first paint so first clicks are
+  // instant too. Sequential (not parallel): firing all graphs at Vite at
+  // once thrashes transform/CPU. Design is deliberately NOT warmed: its
+  // chunk is a ~14 MB monolith that would be parsed into the renderer heap
+  // on every cold load even if never opened (first click is ~0.5 s in prod).
   useEffect(() => {
     let cancelled = false;
     const loaders = [
-      () => import("@/features/design/od-app"),
       () => import("@/features/automations/nerve-app"),
       () => import("@/features/chat/t3-chat"),
     ];

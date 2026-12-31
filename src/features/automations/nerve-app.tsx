@@ -422,6 +422,15 @@ export function NerveFullApp({ threadsApi }: { threadsApi: ThreadsApi }) {
   }, []);
 
   useEffect(() => {
+    // Nerve server starts lazily on first Agents/Activity visit rather
+    // than at app launch (saves its ~74 MB baseline when unused).
+    const bridge = (
+      window as unknown as { hiveDeck?: { ensureNerveServer?: () => Promise<unknown> } }
+    ).hiveDeck;
+    void bridge?.ensureNerveServer?.()?.catch(() => undefined);
+  }, []);
+
+  useEffect(() => {
     const model = threadsApi.threads[0]?.model ?? models[0];
     setGatewayHost({
       threadsApi,
