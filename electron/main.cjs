@@ -1,5 +1,5 @@
 const { app, BrowserWindow, WebContentsView, ipcMain, session, shell } = require("electron");
-const { spawn, execFile } = require("child_process");
+const { spawn, execFile, execFileSync } = require("child_process");
 const path = require("path");
 const fs = require("fs");
 
@@ -34,6 +34,40 @@ const BUILT_MODE = process.env.HIVEDCK_BUILT === "1" || app.isPackaged;
 function opencodeCmd() {
   return isWin ? "opencode.cmd" : "opencode";
 }
+// Kill a child AND its whole tree. On Windows, child.kill() only ends the
+// direct child — when opencode is spawned via shell through opencode.cmd,
+// that child is a cmd.exe wrapper and the real opencode.exe (its child)
+// survives as an orphan (~145 MB each; this leaked 23 serves on this
+// machine). taskkill /T walks the tree.
+function killTree(child) {
+  if (!child) return;
+  if (isWin && child.pid != null) {
+    try {
+      execFileSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { timeout: 8000, windowsHide: true });
+      return;
+    } catch {}
+  }
+  try {
+    child.kill();
+  } catch {}
+}
+
+// Resolve the real opencode.exe (npm global install) so we can spawn it
+// directly without a shell/cmd wrapper. Direct spawn + killTree makes the
+// serve process reliably reapable. Falls back to the .cmd shim + shell.
+let cachedOpencodeExe;
+function resolveOpencodeExe() {
+  if (cachedOpencodeExe !== undefined) return cachedOpencodeExe;
+  cachedOpencodeExe = null;
+  if (isWin && process.env.APPDATA) {
+    const candidate = path.join(process.env.APPDATA, "npm", "node_modules", "@opencode", "cli", "bin", "opencode.exe");
+    try {
+      if (fs.existsSync(candidate)) cachedOpencodeExe = candidate;
+    } catch {}
+  }
+  return cachedOpencodeExe;
+}
+
 function spawnOpencode(args, opts = {}) {
   // stdin must be ignored: with an open pipe stdin, `opencode run` waits
   // for EOF before emitting anything (the prompt travels via argv instead).
@@ -42,6 +76,10 @@ function spawnOpencode(args, opts = {}) {
   const stdio = ["ignore", "pipe", "pipe"];
   // .cmd shims on Windows need a shell; args are quoted for cmd.exe.
   if (isWin) {
+    const exe = resolveOpencodeExe();
+    if (exe) {
+      return spawn(exe, args, { cwd: opts.cwd || process.cwd(), windowsHide: true, stdio, env });
+    }
     const quoted = args.map((a) => (/[\s"]/.test(String(a)) ? `"${String(a).replace(/"/g, '\\"')}"` : a));
     return spawn([opencodeCmd(), ...quoted].join(" "), {
       cwd: opts.cwd || process.cwd(),
@@ -67,6 +105,51 @@ function execOpencode(args, timeout = 20000) {
 }
 
 const runs = new Map(); // runId -> child
+
+// Reap leaked `opencode serve` processes from previous crashed/hard-killed
+// instances: each serve is ~145 MB and orphans accumulate across restarts
+// when Electron main is force-killed (before-quit never runs). A serve
+// whose parent process no longer exists is unreachable by any live app
+// (T3's own serves have a live parent), so killing it is safe.
+function sweepOrphanOpencodeServes() {
+  if (!isWin) return;
+  execFile(
+    "powershell.exe",
+    [
+      "-NoProfile",
+      "-Command",
+      "Get-CimInstance Win32_Process -Filter \"Name='opencode.exe'\" | Select-Object ProcessId,ParentProcessId | ConvertTo-Json -Compress",
+    ],
+    { timeout: 15000 },
+    (err, stdout) => {
+      if (err || !stdout) return;
+      let rows;
+      try {
+        rows = JSON.parse(stdout);
+      } catch {
+        return;
+      }
+      if (!Array.isArray(rows)) rows = [rows];
+      for (const row of rows) {
+        const pid = Number(row.ProcessId);
+        const ppid = Number(row.ParentProcessId);
+        if (!pid || pid === ocServe?.child?.pid) continue;
+        let parentAlive = true;
+        try {
+          process.kill(ppid, 0);
+        } catch (e) {
+          parentAlive = e?.code !== "ESRCH";
+        }
+        if (!parentAlive) {
+          try {
+            process.kill(pid, "SIGKILL");
+            console.log(`[hd] reaped orphan opencode serve pid=${pid}`);
+          } catch {}
+        }
+      }
+    },
+  );
+}
 
 // ---------- OpenCode serve (preferred run path) ----------
 // Long-lived `opencode serve` gives us the HTTP/SSE API the CLI run mode
@@ -113,11 +196,24 @@ function freePort() {
   });
 }
 
+let serveStarting = null;
 async function ensureServe() {
   if (ocServe) {
     if (await ocServe.ready) return ocServe;
     ocServe = null;
   }
+  // Assign the in-flight promise synchronously: concurrent callers (a run
+  // plus a model-catalog fetch) previously both passed the ocServe check,
+  // spawned two serves, and leaked the first (unreachable) one.
+  if (!serveStarting) {
+    serveStarting = ensureServeInner().finally(() => {
+      serveStarting = null;
+    });
+  }
+  return serveStarting;
+}
+
+async function ensureServeInner() {
   const password = crypto.randomBytes(24).toString("base64url");
   let port;
   try {
@@ -135,6 +231,15 @@ async function ensureServe() {
   } catch {
     return null;
   }
+  // Drain serve stdout/stderr: an undrained pipe stalls the serve once its
+  // buffer fills with logs. Clear the singleton if the serve dies
+  // mid-session so the next run respawns it instead of silently falling
+  // back to spawning a fresh CLI process per message.
+  child.stdout?.on("data", () => {});
+  child.stderr?.on("data", () => {});
+  child.on("exit", () => {
+    if (ocServe?.child === child) ocServe = null;
+  });
   const base = `http://127.0.0.1:${port}`;
   const ready = (async () => {
     const deadline = Date.now() + 20000;
@@ -150,9 +255,7 @@ async function ensureServe() {
       } catch {}
       await new Promise((r) => setTimeout(r, 400));
     }
-    try {
-      child.kill();
-    } catch {}
+    killTree(child);
     return false;
   })();
   ocServe = { base, password, child, ready };
@@ -160,12 +263,14 @@ async function ensureServe() {
 }
 
 function connectServeEvents(base, password) {
-  (async () => {
+  let delay = 1000;
+  const attempt = async () => {
     try {
       const res = await fetch(base + "/api/event", {
         headers: { Authorization: serveAuth(password), Accept: "text/event-stream" },
       });
-      if (!res.ok || !res.body) return;
+      if (!res.ok || !res.body) throw new Error(`event stream ${res.status}`);
+      delay = 1000;
       const reader = res.body.getReader();
       const dec = new TextDecoder();
       let buf = "";
@@ -173,6 +278,7 @@ function connectServeEvents(base, password) {
         const { done, value } = await reader.read();
         if (done) break;
         buf += dec.decode(value, { stream: true });
+        if (buf.length > 1_000_000) buf = ""; // frame never terminated; resync
         let idx;
         while ((idx = buf.indexOf("\n\n")) >= 0) {
           const frame = buf.slice(0, idx);
@@ -189,7 +295,16 @@ function connectServeEvents(base, password) {
         }
       }
     } catch {}
-  })();
+    // Stream ended or errored: reconnect with backoff while this serve is
+    // still the live one (a dropped SSE otherwise loses terminal events
+    // and leaves runs hanging forever).
+    if (ocServe && ocServe.base === base) {
+      await new Promise((r) => setTimeout(r, delay));
+      delay = Math.min(delay * 2, 15000);
+      if (ocServe && ocServe.base === base) void attempt();
+    }
+  };
+  void attempt();
 }
 
 function routeServeEvent(evt) {
@@ -230,6 +345,7 @@ function routeServeEvent(evt) {
   } else if (type === "session.reasoning.ended" && typeof props.text === "string" && props.text) {
     const key = `${sessionId}:${props.assistantMessageID}:${props.ordinal ?? 0}`;
     if (!reasoningSeen.has(key)) send({ type: "thinking", text: props.text, sessionId });
+    reasoningSeen.delete(key);
   } else if (type === "session.tool.input.started" && props.id) {
     if (props.name) serveToolNames.set(props.id, props.name);
     send({ type: "tool", tool: props.name || "tool", toolCallId: props.id, sessionId });
@@ -506,9 +622,7 @@ ipcMain.handle("opencode:run", async (event, req) => {
         const message =
           (obj.error && (obj.error.message || obj.error.type)) || "OpenCode run failed";
         send({ type: "error", error: String(message), sessionId });
-        try {
-          child.kill();
-        } catch {}
+        killTree(child);
       }
     } else if (/tool/.test(type)) {
       send({
@@ -589,12 +703,8 @@ ipcMain.handle("opencode:abort", async (_e, runId) => {
   }
   const child = runs.get(runId);
   if (!child) return false;
-  try {
-    child.kill();
-    return true;
-  } catch {
-    return false;
-  }
+  killTree(child);
+  return true;
 });
 ipcMain.handle("opencode:questionReply", async (_e, req) => {
   try {
@@ -636,10 +746,9 @@ function startOdDaemonWatchdog() {
       const r = await fetch("http://127.0.0.1:7456/api/health");
       if (!r.ok) throw new Error("unhealthy");
     } catch {
+      console.warn("[od] daemon unhealthy or unreachable - respawning (see logs/od-daemon.log)");
       if (odDaemonChild) {
-        try {
-          odDaemonChild.kill();
-        } catch {}
+        killTree(odDaemonChild);
         odDaemonChild = null;
       }
       void ensureOdDaemon();
@@ -663,7 +772,13 @@ async function ensureOdDaemonInner() {
       return true;
     }
   } catch {}
-  const daemonDir = path.join(__dirname, "..", "src", "vendor", "open-design", "apps", "daemon");
+  // Packaged: daemon ships in extraResources (resources/open-design) in
+  // workspace-root layout, which is what its PROJECT_ROOT-relative data
+  // dir fallbacks expect (../../ from apps/daemon/dist).
+  const packagedOdRoot = app.isPackaged ? path.join(process.resourcesPath, "open-design") : null;
+  const daemonDir = packagedOdRoot
+    ? path.join(packagedOdRoot, "apps", "daemon")
+    : path.join(__dirname, "..", "src", "vendor", "open-design", "apps", "daemon");
   const cliPath = path.join(daemonDir, "dist", "cli.js");
   if (!fs.existsSync(cliPath)) {
     console.warn(
@@ -681,7 +796,17 @@ async function ensureOdDaemonInner() {
   // run flags that opencode v2.7.0 rejects) so daemon agent runs work
   // against the installed CLI without modifying upstream daemon code.
   try {
-    const shimDir = path.join(__dirname, "od-bin");
+    let shimDir = path.join(__dirname, "od-bin");
+    if (app.isPackaged) {
+      // cmd.exe cannot execute .cmd shims from inside app.asar — copy the
+      // shim to userData first (reading from asar works fine).
+      const dest = path.join(app.getPath("userData"), "od-bin");
+      fs.mkdirSync(dest, { recursive: true });
+      for (const f of fs.readdirSync(shimDir)) {
+        fs.copyFileSync(path.join(shimDir, f), path.join(dest, f));
+      }
+      shimDir = dest;
+    }
     env.PATH = shimDir + path.delimiter + (env.PATH || "");
   } catch {}
   // The daemon rejects browser POSTs from non-allowlisted origins; the
@@ -700,13 +825,54 @@ async function ensureOdDaemonInner() {
     fs.mkdirSync(env.OD_DATA_DIR, { recursive: true });
   } catch {}
   try {
-    odDaemonChild = spawn("node", [cliPath, "--no-open"], {
+    // Capture daemon output to userData/logs/od-daemon.log (rotated at
+    // 5 MB). This used to be stdio:"ignore", so a daemon crash/boot
+    // failure left no trace whatsoever — undebuggable empty Design tabs.
+    let logStream = null;
+    const logChunk = (tag, chunk) => {
+      if (!logStream) return;
+      const ts = new Date().toISOString();
+      const text = String(chunk).replace(/\r?\n$/, "");
+      for (const line of text.split(/\r?\n/)) {
+        logStream.write(`[${ts}] ${tag} ${line}\n`);
+      }
+    };
+    try {
+      const logDir = path.join(app.getPath("userData"), "logs");
+      fs.mkdirSync(logDir, { recursive: true });
+      const logPath = path.join(logDir, "od-daemon.log");
+      try {
+        if (fs.existsSync(logPath) && fs.statSync(logPath).size > 5 * 1024 * 1024) {
+          fs.renameSync(logPath, logPath + ".1");
+        }
+      } catch {}
+      logStream = fs.createWriteStream(logPath, { flags: "a" });
+      logStream.write(`\n===== od daemon spawn ${new Date().toISOString()} =====\n`);
+    } catch {}
+    // Packaged builds bundle a real Node (resources/open-design/bin) so the
+    // daemon does not depend on a system Node being installed.
+    const bundledNode = packagedOdRoot ? path.join(packagedOdRoot, "bin", isWin ? "node.exe" : "node") : null;
+    const nodeBin = bundledNode && fs.existsSync(bundledNode) ? bundledNode : "node";
+    odDaemonChild = spawn(nodeBin, [cliPath, "--no-open"], {
       env,
       cwd: daemonDir,
       windowsHide: true,
-      stdio: "ignore",
+      stdio: ["ignore", "pipe", "pipe"],
     });
-    odDaemonChild.on("error", () => {});
+    const child = odDaemonChild;
+    logChunk("od", `spawned pid=${child.pid}`);
+    child.stdout?.on("data", (d) => logChunk("od-out", d));
+    child.stderr?.on("data", (d) => logChunk("od-err", d));
+    child.on("error", (err) =>
+      logChunk("od-err", `spawn error: ${err && err.message ? err.message : err}`),
+    );
+    child.on("exit", (code, signal) => {
+      logChunk("od", `daemon exited code=${code} signal=${signal}`);
+      try {
+        logStream?.end();
+      } catch {}
+      if (odDaemonChild === child) odDaemonChild = null;
+    });
   } catch {
     return false;
   }
@@ -741,7 +907,9 @@ async function ensureNerveServer() {
     return false;
   };
   if (await healthy()) return true;
-  const nerveDir = path.join(__dirname, "..", "src", "vendor", "nerve");
+  const nerveDir = app.isPackaged
+    ? path.join(process.resourcesPath, "nerve")
+    : path.join(__dirname, "..", "src", "vendor", "nerve");
   const entry = path.join(nerveDir, "server-dist", "index.js");
   if (!fs.existsSync(entry)) {
     console.warn(
@@ -762,7 +930,7 @@ async function ensureNerveServer() {
     env.MEMORY_PATH = path.join(baseDir, "MEMORY.md");
     env.MEMORY_DIR = path.join(baseDir, "memory");
     env.SESSIONS_DIR = path.join(baseDir, "sessions");
-    env.FILE_BROWSER_ROOT = path.join(__dirname, "..");
+    env.FILE_BROWSER_ROOT = app.isPackaged ? process.resourcesPath : path.join(__dirname, "..");
   } catch {}
   try {
     nerveServerChild = spawn(process.execPath, [entry], {
@@ -782,21 +950,19 @@ async function ensureNerveServer() {
   }
   return false;
 }
+// Nerve server starts lazily on first Agents/Activity visit instead of at
+// launch (saves its ~74 MB baseline for Chat/Today-only sessions).
+ipcMain.handle("nerve:ensure", () => ensureNerveServer());
 app.on("before-quit", () => {
-  try {
-    ocServe?.child?.kill();
-  } catch {}
-  try {
-    odDaemonChild?.kill();
-  } catch {}
-  try {
-    nerveServerChild?.kill();
-  } catch {}
+  killTree(ocServe?.child);
+  killTree(odDaemonChild);
+  killTree(nerveServerChild);
 });
 
 // ---------- Embedded browser (WebContentsView, from hive.ai desktop) ----------
 let mainWindow = null;
 let browserView = null;
+let browserHideTimer = null;
 let inspectEnabled = false;
 
 function browserState() {
@@ -831,6 +997,10 @@ function ensureBrowserView() {
 }
 
 ipcMain.handle("browser:show", (_e, bounds) => {
+  if (browserHideTimer) {
+    clearTimeout(browserHideTimer);
+    browserHideTimer = null;
+  }
   const view = ensureBrowserView();
   if (!view) return false;
   view.setVisible(true);
@@ -849,6 +1019,25 @@ ipcMain.handle("browser:hide", () => {
     // Belt and braces: a native view that ignores visibility (or is
     // re-shown by a stale bounds sync) must not paint over other tabs.
     browserView.setBounds({ x: 0, y: 0, width: 0, height: 0 });
+    // A hidden view still holds a full renderer (~250 MB). Destroy it
+    // after a grace period so quick tab flips stay cheap but a long-unused
+    // browser costs nothing; re-showing recreates it (page state is lost).
+    if (browserHideTimer) clearTimeout(browserHideTimer);
+    browserHideTimer = setTimeout(() => {
+      browserHideTimer = null;
+      if (browserView && !browserView.webContents.isDestroyed()) {
+        try {
+          browserView.webContents.close();
+        } catch {}
+        try {
+          mainWindow?.contentView.removeChildView(browserView);
+        } catch {}
+        browserView = null;
+        inspectEnabled = false;
+        sendBrowserState();
+      }
+    }, 45000);
+    browserHideTimer?.unref?.();
   }
   return true;
 });
@@ -1189,6 +1378,7 @@ function createWindow(builtUrl) {
 
 app.whenReady().then(async () => {
   if (!gotSingleInstanceLock) return;
+  sweepOrphanOpencodeServes();
   let builtUrl = null;
   if (BUILT_MODE) {
     try {
@@ -1199,7 +1389,8 @@ app.whenReady().then(async () => {
   }
   createWindow(builtUrl);
   void ensureOdDaemon();
-  void ensureNerveServer();
+  // Nerve server is lazy: started by the renderer's "nerve:ensure" bridge
+  // call on first Agents/Activity visit (see ipcMain.handle above).
 });
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();
